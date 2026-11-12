@@ -1549,3 +1549,31 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .hero3d .h3d-title{font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.04em;margin:14px 0 18px;color:#fff}
 .hero3d .h3d-copy{max-width:600px}
 @media (max-width:560px){.hero3d .h3d-title{font-size:clamp(30px,8.6vw,40px)}}
+
+/* =====================================================================
+   Type refresh (2026-11-13): Poppins stays for headings, buttons and nav
+   (brand match with itoppavers.com); body and UI text in Inter, which
+   reads far better at paragraph sizes. Headlines lighter and less tight.
+   ===================================================================== */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/inter-var.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-family:var(--f-body);font-optical-sizing:auto;font-feature-settings:"cv05","cv11";letter-spacing:-.006em;text-rendering:optimizeLegibility}
+p,li,dd,figcaption{text-wrap:pretty}
+h1,h2,h3,.display{text-wrap:balance;font-feature-settings:normal}
+/* headings: Poppins 600 with gentler tracking (700 + tight tracking made big lines look cramped) */
+.display{font-weight:600;letter-spacing:-.03em}
+h2.display{letter-spacing:-.032em;line-height:1.08}
+.phx h1{font-weight:600;letter-spacing:-.04em;line-height:1}
+.hero3d .h3d-title,.rshot-copy h2.display,.tcap h2{font-weight:600;letter-spacing:-.035em}
+h3,h4,.svc h3,.step h3,.qa summary{font-family:var(--f-display);font-weight:600;letter-spacing:-.012em}
+/* brand voice stays Poppins on the interactive bits */
+.btn,.top .mainnav a,.top .mainnav button,.mega a,.mbar a,.seg button,.chip,.tlink,.ex-title,.ex-h,.eyebrow,.h3d-stats b,.big:not(.ticks),.tn{font-family:var(--f-display)}
+.btn{letter-spacing:-.005em}
+.eyebrow{letter-spacing:.005em}
+/* paragraphs and supporting text */
+.lede{font-size:17px;line-height:1.62;letter-spacing:-.008em}
+.phx .lede,.hero3d .lede{font-size:18px;line-height:1.6}
+.h3d-stats b,.big:not(.ticks),.tn,.fd-n{font-variant-numeric:tabular-nums lining-nums}
+small,.fd-note,.map-note{letter-spacing:0}
+@media (max-width:560px){.lede,.phx .lede,.hero3d .lede{font-size:16px}}
