@@ -88,7 +88,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#152239">
+<meta name="theme-color" content="#0f1b30">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BIZ['name']}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{U(og_img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iTOP Pavers, paver contractor in Northeast Florida">
@@ -861,7 +861,7 @@ def write_files():
             '## Key pages', f'- [Home]({U("/")})', f'- [All services]({U("/services/")})', f'- [Paver styles, patterns and material comparison]({U("/styles/")})', f'- [Projects]({U("/projects/")})',
             f'- [About]({U("/about/")})', f'- [Service area]({U("/service-area/")})', f'- [FAQ]({U("/faq/")})', f'- [Free estimate]({U("/get-a-quote/")})', f'- [Contact]({U("/contact/")})', '']
     (D / 'llms.txt').write_text('\n'.join(llms), encoding='utf-8')
-    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#152239', 'theme_color': '#152239',
+    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#0f1b30', 'theme_color': '#0f1b30',
         'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1), encoding='utf-8')
     vercel = {'trailingSlash': True,
               'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS],

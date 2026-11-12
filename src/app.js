@@ -567,7 +567,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   const col=h=>new T.Color(h).convertSRGBToLinear(), scol=h=>new T.Color(h);
   const TOD=[
     {skyTop:scol('#7aa0cf'),skyMid:scol('#e6ecef'),skyBot:scol('#8c8f78'),fog:col('#d5dcdf'),fN:80,fF:240,hS:col('#e6f2ff'),hG:col('#5a4a3a'),hI:.8,sC:col('#fff3e0'),sI:2.4,sP:new T.Vector3(18,32,16),lawn:col('#e4e8d6'),hedge:col('#8e9663'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
-    {skyTop:scol('#13244a'),skyMid:scol('#c48460'),skyBot:scol('#24355a'),fog:col('#34466c'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.95,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#b4c6bc'),hedge:col('#7a8c6c'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
+    {skyTop:scol('#0e1c3c'),skyMid:scol('#c48460'),skyBot:scol('#1c2b4c'),fog:col('#2b3b5e'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.95,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#b4c6bc'),hedge:col('#7a8c6c'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
   ];
   const tc=new T.Color(); let fogK=1;
   function applyTod(v){
