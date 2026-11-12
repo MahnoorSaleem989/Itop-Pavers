@@ -306,17 +306,17 @@ if(explore){
   $$('[data-tod]').forEach(b=>b.addEventListener('click',()=>{$$('[data-tod]').forEach(x=>x.setAttribute('aria-pressed',x===b));heroApi.tod&&heroApi.tod(+b.dataset.tod);}));
 }
 /* ---------------- 3D: Three.js is loaded only when a 3D canvas is near the viewport ---------------- */
-function no3d(){document.documentElement.classList.add('no3d');$$('#buildCanvas,#sxCanvas,#heroCanvas').forEach(c=>c.style.visibility='hidden');sxPhoto();}
+function no3d(){document.documentElement.classList.add('no3d');const h3=$('.hero3d');h3&&h3.classList.remove('tour-on');$$('#buildCanvas,#sxCanvas,#heroCanvas').forEach(c=>c.style.visibility='hidden');sxPhoto();}
 const canvases3d=$$('canvas[data-3d]');
 if(canvases3d.length){
   let gl=false; try{const t=document.createElement('canvas');gl=!!(t.getContext('webgl')||t.getContext('experimental-webgl'));}catch(_){}
+  if(gl&&!reduce){const h=$('.hero3d');h&&h.classList.add('tour-on');}
   if(!gl)no3d();
   else{let loaded=false;const load=()=>{if(loaded)return;loaded=true;const s=document.createElement('script');s.src='/assets/vendor/three.min.js';s.async=true;
       s.onload=()=>{try{run3D();document.documentElement.classList.add('has3d');requestAnimationFrame(onScroll);}catch(err){no3d();}};s.onerror=no3d;document.head.appendChild(s);};
     let near=false,intent=false;const tryLoad=()=>{if(near&&intent)load();};
     const mark=()=>{intent=true;tryLoad();['scroll','pointerdown','keydown','touchstart','mousemove'].forEach(ev=>removeEventListener(ev,mark));};
     ['scroll','pointerdown','keydown','touchstart','mousemove'].forEach(ev=>addEventListener(ev,mark,{passive:true,once:true}));
-    if($('[data-hero3d]')){const go=()=>setTimeout(mark,250);if(document.readyState==='complete')go();else addEventListener('load',go);}
     if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();near=true;tryLoad();}},{rootMargin:'600px 0px'});canvases3d.forEach(c=>io.observe(c));}else{near=true;tryLoad();}}
 }
 requestAnimationFrame(onScroll);
@@ -612,10 +612,17 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   const snap=()=>({t:orbit.t.clone(),r:orbit.r,az:orbit.az,el:orbit.el});
   function flyTo(to,dur,done){const a=snap();let az=to.az;while(az-a.az>Math.PI)az-=Math.PI*2;while(a.az-az>Math.PI)az+=Math.PI*2;
     tw={a,b:{t:to.t.clone?to.t.clone():new T.Vector3(...to.t),r:to.r,az,el:to.el},start:performance.now(),dur:reduce?1:dur,done};st.kick();}
-  {const o=overview();
-   if(!reduce){orbit.t.copy(o.t);orbit.r=o.r*2;orbit.az=orbit.tAz=o.az+1.1;orbit.el=orbit.tEl=1.12;
-     setTimeout(()=>!touring&&flyTo(overview(),3200,()=>{introDone=true;pinsEl.classList.add('ready');}),150);}
-   else{orbit.r=o.r;orbit.el=orbit.tEl=o.el;}}
+  let introStarted=reduce;
+  {const o=overview();orbit.t.copy(o.t);orbit.r=o.r;orbit.el=orbit.tEl=o.el;}
+  function startIntro(){
+    if(introStarted)return;introStarted=true;const o=overview();
+    fields.forEach(f=>{f.start=performance.now()+200;});
+    if(!touring){orbit.t.copy(o.t);orbit.r=o.r*2;orbit.az=orbit.tAz=o.az+1.1;orbit.el=orbit.tEl=1.12;
+      setTimeout(()=>!touring&&flyTo(overview(),3200,()=>{introDone=true;pinsEl.classList.add('ready');}),150);}
+    else{introDone=true;pinsEl.classList.add('ready');}
+    st.kick();}
+  if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();startIntro();}},{threshold:.3});io.observe(canvas);}
+  else{introStarted=true;introDone=true;}
   orbit.onUser=()=>{if(tw&&!spot&&introDone)tw=null;};
   heroApi.view=id=>{const v=id==='aerial'?null:SPOTS.find(x=>x.id===id);if(touring)return;heroApi.show(v?v.id:null);};
   heroApi.focus=s=>{
@@ -644,7 +651,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     if(!touring&&was)flyTo(overview(),700);
     st.kick();}
   function enableTour(){
-    if(reduce||tourOn||!capEls.length||scrollY>40)return;
+    if(reduce||tourOn||!capEls.length)return;
     tourOn=true;heroEl.classList.add('tour-on');st.resize();fogK=narrow?1.9:1;applyTod(todV);
     if(tw&&!introDone){const o=overview();tw.b.t=o.t;tw.b.r=o.r;tw.b.el=o.el;}
     addEventListener('scroll',readTour,{passive:true});addEventListener('resize',readTour);readTour();}
@@ -668,8 +675,8 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     else if(!reduce&&!spot&&!orbit.drag&&introDone){orbit.idle+=dt;if(orbit.idle>2.5)orbit.tAz+=dt*.028;}
     if(orbit.apply(cam,dt))more=true;
     if(Math.abs(todV-todT)>.002){todV+=todRate<1?Math.sign(todT-todV)*Math.min(Math.abs(todT-todV),dt*todRate*(.35+Math.abs(todT-todV))):(todT-todV)*Math.min(1,dt*todRate);applyTod(todV);more=true;}
-    fields.forEach(f=>{if(f.tick(now))more=true;});
-    rising.forEach(r=>{const t=clamp(((now-fields[0].start)/1000-r.delay)/.7,0,1);if(t<1&&!reduce)more=true;const e=t<1?1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2):1;r.g.scale.setScalar(reduce?1:Math.max(1e-4,e));});
+    if(introStarted)fields.forEach(f=>{if(f.tick(now))more=true;});
+    if(introStarted)rising.forEach(r=>{const t=clamp(((now-fields[0].start)/1000-r.delay)/.7,0,1);if(t<1&&!reduce)more=true;const e=t<1?1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2):1;r.g.scale.setScalar(reduce?1:Math.max(1e-4,e));});
     if(!reduce){const tt=now/1000;
       for(let i=0;i<wPos.count;i++){const x=wBase[i*3],z=wBase[i*3+2];wPos.setY(i,.028*Math.sin(x*2.1+tt*1.3)+.02*Math.sin(z*3.3-tt*1.7)+.012*Math.sin((x+z)*4.2+tt*2.1));}
       wPos.needsUpdate=true;wGeo.computeVertexNormals();
@@ -677,7 +684,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
       fp.update(tt);fireL.intensity=fireBase*fl;
     }else fireL.intensity=fireBase;
     st.renderer.render(scene,cam);
-    if(!heroEl.classList.contains('drawn')){heroEl.classList.add('drawn');enableTour();}
+    if(introStarted&&!heroEl.classList.contains('drawn')){heroEl.classList.add('drawn');enableTour();}
     updatePins();
     return more;
   };

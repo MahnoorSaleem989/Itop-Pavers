@@ -349,7 +349,7 @@ HERO_SPOTS = [
 ]
 
 # Full-bleed photo moment right under the 3D hero (scroll grows the photo to full screen).
-REVEAL_SHOT = dict(img='driveway-gated', pre='That was 3D. This is a real iTOP job.',
+REVEAL_SHOT = dict(img='driveway-gated', pre='No renders. A real iTOP job.',
                    eyebrow='Recent iTOP job', h2='Built to be the first thing you see.',
                    sub='Gated entry driveway: tumbled pavers with a charcoal soldier course.',
                    alt='Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers')
@@ -358,3 +358,10 @@ REVEAL_SHOT = dict(img='driveway-gated', pre='That was 3D. This is a real iTOP j
 TOUR_HINT = 'Scroll to walk through the yard'
 TOUR_END = dict(h='Your backyard, built by one crew.',
                 text='Patios, pool decks, kitchens and fire features from one licensed local team. Free on-site estimate, detailed and in writing.')
+
+# Home hero (2026-11-13): real job photos laid like a paver field in perspective; the 3D yard moved further down.
+HERO = dict(eyebrow='Paver contractor · Northeast Florida',
+            lede='Paver patios, driveways, pool decks and complete outdoor living across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you and built by our own crew.',
+            cta2='Tour a yard in 3D')
+STUDIO = dict(eyebrow='3D yard tour', h2='Walk through a finished backyard.',
+              lede='Patio, pool deck, outdoor kitchen and fire pit: see how the pieces fit together. Drag to look around, or keep scrolling to tour each feature.')

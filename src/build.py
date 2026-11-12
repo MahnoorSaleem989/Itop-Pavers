@@ -574,10 +574,29 @@ def p_home():
     n = len(HERO_SPOTS)
     caps = ''.join(f'<li class="tcap" data-i="{i + 1}"><span class="tn">{i + 1:02d}<i>/ {n:02d}</i></span><h2>{e(sp["name"])}</h2><p>{e(sp["text"])}</p><a class="tlink" href="/get-a-quote/" data-q="{e(sp["type"])}">Price this feature {ARROW}</a></li>' for i, sp in enumerate(HERO_SPOTS))
     caps += f'<li class="tcap tend" data-i="{n + 1}"><h2>{e(TOUR_END["h"])}</h2><p>{e(TOUR_END["text"])}</p><div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ["phone_e164"]}">Call {e(BIZ["phone"])}</a></div></li>'
-    main = f'''<section class="hero3d" aria-labelledby="h1">
+    # photo field: 4 courses of real job photos, each course offset half a "paver" (running bond) and doubled for a seamless drift
+    def course(k):
+        order = PROJ[k * 3:] + PROJ[:k * 3]
+        tiles = ''.join(f'<div class="phx-tile" style="--d:{k * 90 + j * 60}"><img src="{img(pj["img"])}" alt="" decoding="async" draggable="false"><span>{e(pj["title"])}</span></div>' for j, pj in enumerate(order + order))
+        return f'<div class="phx-row">{tiles}</div>'
+    field = ''.join(course(k) for k in range(4))
+    hero = f'''<section class="phx" aria-labelledby="h1">
+    <div class="phx-field" aria-hidden="true"><div class="phx-plane">{field}</div></div>
+    <div class="phx-shade" aria-hidden="true"></div>
+    <div class="wrap phx-grid">
+      <div class="phx-copy">
+        {eyebrow(HERO['eyebrow'])}
+        <h1 id="h1" class="display">Crafting unique <em>outdoor</em> spaces.</h1>
+        <p class="lede">{e(HERO['lede'])}</p>
+        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#yard3d">{e(HERO['cta2'])} {ic('i-down')}</a></div>
+        <ul class="h3d-stats"><li><b>{BIZ['experience']}</b><span>building outdoor spaces</span></li><li><b>Licensed</b><span>Florida {BIZ['licence']}</span></li><li><b>One crew</b><span>pavers to pools</span></li><li><b>Free</b><span>on-site estimate</span></li></ul>
+      </div>
+    </div>
+  </section>'''
+    main = f'''<section class="hero3d" id="yard3d" aria-labelledby="h3d-h">
     <div class="h3d-pin">
     <div class="h3d-stage" id="heroStage">
-      <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
+      <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" loading="lazy" decoding="async"></picture>
       <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
       <div class="pins" id="heroPins"></div>
       <div class="h3d-chips" aria-label="3D view"><span class="live"><i></i>Live 3D</span><div class="cam" id="camChips" role="group" aria-label="Camera"><button type="button" data-cam="aerial" aria-pressed="true">Aerial</button><button type="button" data-cam="patio" aria-pressed="false">Patio</button><button type="button" data-cam="pool" aria-pressed="false">Pool deck</button></div></div>
@@ -586,11 +605,10 @@ def p_home():
     <div class="h3d-shade" aria-hidden="true"></div>
     <div class="wrap h3d-grid">
       <div class="h3d-copy">
-        {eyebrow('Paver contractor · Northeast Florida')}
-        <h1 id="h1" class="display">Crafting unique <em>outdoor</em> spaces.</h1>
-        <p class="lede">Paver patios, driveways, pool decks and complete outdoor living across Jacksonville, St.&nbsp;Augustine and St.&nbsp;Johns County. Planned with you and built by our own crew.</p>
-        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Design yours in 3D {ic('i-down')}</a></div>
-        <ul class="h3d-stats"><li><b>{BIZ['experience']}</b><span>building outdoor spaces</span></li><li><b>Licensed</b><span>Florida {BIZ['licence']}</span></li><li><b>One crew</b><span>pavers to pools</span></li><li><b>Free</b><span>on-site estimate</span></li></ul>
+        {eyebrow(STUDIO['eyebrow'])}
+        <h2 id="h3d-h" class="display h3d-title">{e(STUDIO['h2'])}</h2>
+        <p class="lede">{e(STUDIO['lede'])}</p>
+        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Choose your pavers {ic('i-down')}</a></div>
       </div>
     </div>
     <aside class="h3d-explore" id="explore" aria-label="Explore the 3D backyard">
@@ -609,12 +627,14 @@ def p_home():
     <div class="tour-bar" aria-hidden="true"><i></i></div>
     </div>
   
-  </section>
-  {reveal_shot()}
+  </section>'''
+    main = f'''{hero}
   {services_section()}
+  {main}
   {styles_explorer()}
   {finder_section()}
   {build_section()}
+  {reveal_shot()}
   <section id="projects" class="light" aria-labelledby="proj-h">
     <div class="wrap">
       {sec_head('Recent work', 'Real yards. Real Northeast Florida.', 'Driveways, pool decks, patios and entries built by our own crew. Tap any photo to see it larger.', 'proj-h')}
