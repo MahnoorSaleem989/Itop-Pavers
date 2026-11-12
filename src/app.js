@@ -277,6 +277,9 @@ function sxPhoto(){const st=$('.sx-stage');if(!st)return;st.classList.remove('m3
   sec.style.setProperty('--p',0);sec.classList.add('live');
   addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f);},{passive:true});addEventListener('resize',f);f();})();
 
+/* hero camera chips (Aerial / Patio / Pool deck): only meaningful once the 3D runs */
+(function(){const bar=$('#camChips');if(!bar)return;bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  $$('#camChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));heroApi.view&&heroApi.view(b.dataset.cam);});})();
 /* ---------------- 3D backyard hero: explore panel (works on the static HTML; the 3D scene hooks in via heroApi) ---------------- */
 const heroApi={}; let curSpot=null;
 const explore=$('#explore');
@@ -285,6 +288,7 @@ if(explore){
   const SPOTS=$$('#exList [data-spot]').map(b=>({id:b.dataset.spot,name:b.textContent.replace(/^\d+/,'').trim(),type:b.dataset.type,text:b.dataset.text}));
   heroApi.spots=SPOTS;
   heroApi.show=function showSpot(id){
+    $$('#camChips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cam===(id||'aerial')));
     const sp=SPOTS.find(x=>x.id===id); curSpot=sp||null; exitView.hidden=!sp;
     if(!sp){explore.classList.remove('detail');heroApi.focus&&heroApi.focus(null);return;}
     explore.classList.add('detail');
@@ -427,9 +431,9 @@ function firePit(parent,x,z,r,mat,capMat){
   return {g,update};
 }
 function canvasTex(size,draw,{rep=1,wrap=true}={}){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);const t=new T.CanvasTexture(c);if(wrap){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);}t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;}
-function grassTex(dry,rep){return canvasTex(512,(g,S)=>{g.fillStyle=dry?'#5f6a3e':'#3a4f2d';g.fillRect(0,0,S,S);
+function grassTex(dry,rep){return canvasTex(512,(g,S)=>{g.fillStyle=dry?'#5f6a3e':'#5b8a3a';g.fillRect(0,0,S,S);
   for(let i=0;i<34000;i++){const x=Math.random()*S,y=Math.random()*S,l=2+Math.random()*5,a=-Math.PI/2+(Math.random()-.5)*1.1;
-    const r=dry?78+Math.random()*62:42+Math.random()*34,gg=dry?88+Math.random()*46:62+Math.random()*44,b=dry?44+Math.random()*22:30+Math.random()*18;
+    const r=dry?78+Math.random()*62:66+Math.random()*50,gg=dry?88+Math.random()*46:112+Math.random()*58,b=dry?44+Math.random()*22:34+Math.random()*26;
     g.strokeStyle=`rgba(${r|0},${gg|0},${b|0},.6)`;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}},{rep});}
 function grassClump(parent,x,z,h,n,mat,spread=.12,lean0=.25){
   const pos=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=Math.random()*spread,bx=Math.cos(a)*r,bz=Math.sin(a)*r,hh=h*(.55+Math.random()*.45),lean=lean0*(.6+Math.random()*.9),la=a+(Math.random()-.5)*.8,w=.016+Math.random()*.012;
@@ -566,8 +570,8 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   /* time of day */
   const col=h=>new T.Color(h).convertSRGBToLinear(), scol=h=>new T.Color(h);
   const TOD=[
-    {skyTop:scol('#7aa0cf'),skyMid:scol('#e6ecef'),skyBot:scol('#8c8f78'),fog:col('#d5dcdf'),fN:80,fF:240,hS:col('#e6f2ff'),hG:col('#5a4a3a'),hI:.8,sC:col('#fff3e0'),sI:2.4,sP:new T.Vector3(18,32,16),lawn:col('#e4e8d6'),hedge:col('#8e9663'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
-    {skyTop:scol('#0e1c3c'),skyMid:scol('#c48460'),skyBot:scol('#1c2b4c'),fog:col('#2b3b5e'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.95,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#b4c6bc'),hedge:col('#7a8c6c'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
+    {skyTop:scol('#3f86e0'),skyMid:scol('#d9ecfb'),skyBot:scol('#9bb7c9'),fog:col('#cfe3f2'),fN:90,fF:260,hS:col('#dcecff'),hG:col('#5a4a38'),hI:.72,sC:col('#fff4e2'),sI:2.15,sP:new T.Vector3(18,32,16),lawn:col('#dfe8d2'),hedge:col('#9aa86a'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
+    {skyTop:scol('#0e1c3c'),skyMid:scol('#c48460'),skyBot:scol('#1c2b4c'),fog:col('#2b3b5e'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.62,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#3e5146'),hedge:col('#46523e'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
   ];
   const tc=new T.Color(); let fogK=1;
   function applyTod(v){
@@ -585,8 +589,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     M.lamp.emissiveIntensity=lerp(a.lamp,b.lamp,ll);
   }
   /* intro: starts in late-afternoon light, the sun sets while the camera swoops in and the yard lights up */
-  let fireBase=0, todV=reduce?1:.12, todT=todV, todRate=3.2; applyTod(todV);
-  if(!reduce)setTimeout(()=>{todT=1;todRate=.55;st.kick();},900);
+  let fireBase=0, todV=0, todT=0, todRate=3.2; applyTod(todV);
   heroApi.tod=v=>{todT=v;todRate=3.2;if(reduce){todV=v;applyTod(v);}st.kick();};
 
   /* camera */
@@ -614,8 +617,9 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
      setTimeout(()=>!touring&&flyTo(overview(),3200,()=>{introDone=true;pinsEl.classList.add('ready');}),150);}
    else{orbit.r=o.r;orbit.el=orbit.tEl=o.el;}}
   orbit.onUser=()=>{if(tw&&!spot&&introDone)tw=null;};
+  heroApi.view=id=>{const v=id==='aerial'?null:SPOTS.find(x=>x.id===id);if(touring)return;heroApi.show(v?v.id:null);};
   heroApi.focus=s=>{
-    spot=s; pinEls.forEach(p=>p.classList.toggle('on',!!s&&p.dataset.spot===s.id));
+    s=s&&SPOTS.find(x=>x.id===s.id)||null; spot=s; pinEls.forEach(p=>p.classList.toggle("on",!!s&&p.dataset.spot===s.id));
     if(s)flyTo(s.view,1300);else flyTo(overview(),1300);
   };
 
@@ -651,7 +655,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     pinEls.forEach((el,i)=>{const s=SPOTS[i];pv.set(...s.pos).project(cam);const x=(pv.x+1)/2*st.w,y=(1-pv.y)/2*st.h;
       const cr=canvas.getBoundingClientRect(),er=explore.getBoundingClientRect(),under=!narrow&&x+cr.left>er.left-24&&y+cr.top>er.top-24;
       const onS=pv.z<1&&x>20&&x<st.w-20&&y>20&&y<st.h-20;
-      const show=touring?chap===i+1&&onS:introDone&&!under&&onS&&(narrow?!tourOn||y<st.h*.42:x>st.w*.47||spot);
+      const show=touring?chap===i+1&&onS:introDone&&!under&&onS&&(narrow?!tourOn||y<st.h*.42:x>st.w*.53||spot);
       el.classList.toggle('off',!show);if(show)el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;});
   }
 

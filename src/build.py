@@ -10,7 +10,6 @@ import datetime, hashlib, html, json, pathlib, re, shutil, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / 'src'))
 from site_data import *  # noqa: E402,F401,F403
-from themes import THEMES, theme_css, THEME_HEAD, THEME_SWITCHER, BASE_SWITCHER_CSS  # temporary colour previews
 
 D = R / 'dist'
 TODAY = datetime.date.today().isoformat()
@@ -97,7 +96,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" id="site-css" href="/assets/site.css?v={VER}">{THEME_HEAD}
+<link rel="stylesheet" href="/assets/site.css?v={VER}">
 {ld(nodes)}
 </head>'''
 
@@ -210,7 +209,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {footer()}
 {LIGHTBOX if 'id="projGrid"' in main else ''}
 {js_data}
-{THEME_SWITCHER}<script src="/assets/app.js?v={VER}" defer></script>
+<script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -581,6 +580,7 @@ def p_home():
       <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
       <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
       <div class="pins" id="heroPins"></div>
+      <div class="h3d-chips" aria-label="3D view"><span class="live"><i></i>Live 3D</span><div class="cam" id="camChips" role="group" aria-label="Camera"><button type="button" data-cam="aerial" aria-pressed="true">Aerial</button><button type="button" data-cam="patio" aria-pressed="false">Patio</button><button type="button" data-cam="pool" aria-pressed="false">Pool deck</button></div></div>
       <button class="exit-view" id="exitView" type="button" hidden>{ic('i-right')}Back to whole yard<kbd>Esc</kbd></button>
     </div>
     <div class="h3d-shade" aria-hidden="true"></div>
@@ -590,12 +590,12 @@ def p_home():
         <h1 id="h1" class="display">Crafting unique <em>outdoor</em> spaces.</h1>
         <p class="lede">Paver patios, driveways, pool decks and complete outdoor living across Jacksonville, St.&nbsp;Augustine and St.&nbsp;Johns County. Planned with you and built by our own crew.</p>
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Design yours in 3D {ic('i-down')}</a></div>
-        <ul class="h3d-proof"><li>Licensed <b>{BIZ['licence']}</b></li><li><b>{BIZ['experience']}</b> building outdoor spaces</li><li>Free on-site estimates</li></ul>
+        <ul class="h3d-stats"><li><b>{BIZ['experience']}</b><span>building outdoor spaces</span></li><li><b>Licensed</b><span>Florida {BIZ['licence']}</span></li><li><b>One crew</b><span>pavers to pools</span></li><li><b>Free</b><span>on-site estimate</span></li></ul>
       </div>
     </div>
     <aside class="h3d-explore" id="explore" aria-label="Explore the 3D backyard">
       <div class="ex-head"><p class="ex-title">Explore the yard</p>
-        <div class="seg" role="group" aria-label="Time of day"><button type="button" data-tod="1" aria-pressed="true">{ic('i-moon')}Dusk</button><button type="button" data-tod="0" aria-pressed="false">{ic('i-sun')}Day</button></div></div>
+        <div class="seg" role="group" aria-label="Lighting"><button type="button" data-tod="0" aria-pressed="true">{ic('i-sun')}Day</button><button type="button" data-tod=".58" aria-pressed="false">Sunset</button><button type="button" data-tod="1" aria-pressed="false">{ic('i-moon')}Night</button></div></div>
       <ul class="ex-list" id="exList">{spots}</ul>
       <div class="ex-detail" id="exDetail" aria-live="polite">
         <div class="ex-nav"><button class="ex-back" type="button" id="exBack">{ic('i-right')}Whole yard</button><button class="ex-next" type="button" id="exNext">Next {ic('i-right')}</button></div>
@@ -874,8 +874,7 @@ def write_files():
 BRAND_ROOT = {'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'}
 def copy_assets():
     for sub in ('assets/fonts', 'assets/vendor', 'img/pavers'): (D / sub).mkdir(parents=True, exist_ok=True)
-    (D / 'assets' / 'site.css').write_text(CSS + BASE_SWITCHER_CSS, encoding='utf-8')
-    for t in THEMES: (D / 'assets' / f'site-{t}.css').write_text(theme_css(CSS + BASE_SWITCHER_CSS, t), encoding='utf-8')
+    (D / 'assets' / 'site.css').write_text(CSS, encoding='utf-8')
     (D / 'assets' / 'app.js').write_text(APP, encoding='utf-8')
     for f in (R / 'assets' / 'fonts').glob('*.woff2'): shutil.copy2(f, D / 'assets' / 'fonts' / f.name)
     shutil.copy2(R / 'assets' / 'vendor' / 'three.min.js', D / 'assets' / 'vendor' / 'three.min.js')
