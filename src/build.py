@@ -87,7 +87,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#131313">
+<meta name="theme-color" content="#152239">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BIZ['name']}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{U(og_img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iTOP Pavers, paver contractor in Northeast Florida">
@@ -313,10 +313,10 @@ def map_svg():
         x, y = P(la, lo); return f'<text x="{x:.1f}" y="{y:.1f}" fill="{c}" font-size="11" text-anchor="middle" font-family="Poppins, sans-serif"{extra}>{t}</text>'
     rv = ' '.join(f(P(a, b)) for a, b in river)
     return (f'<svg viewBox="0 0 {W} {H + T + 10}" role="img" aria-label="Map of the iTOP Pavers service area in Northeast Florida: {e(towns_inline())}, with the office in Jacksonville.">'
-            '<defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#16232a"/><stop offset="1" stop-color="#0f171b"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1a18"/><stop offset="1" stop-color="#262320"/></linearGradient></defs>'
-            f'<polygon points="{f(sw)} {f(se)} {se[0]:.1f},{se[1] + T:.1f} {sw[0]:.1f},{sw[1] + T:.1f}" fill="#0a0a0a"/>'
+            '<defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#16232a"/><stop offset="1" stop-color="#0f171b"/></linearGradient><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#192743"/><stop offset="1" stop-color="#223049"/></linearGradient></defs>'
+            f'<polygon points="{f(sw)} {f(se)} {se[0]:.1f},{se[1] + T:.1f} {sw[0]:.1f},{sw[1] + T:.1f}" fill="#111b2d"/>'
             f'<polygon points="{" ".join(f(P(a, b)) for a, b in [(A1, L0), (A1, L1), (A0, L1), (A0, L0)])}" fill="url(#og)"/>'
-            f'<polygon points="{land}" fill="url(#lg)" stroke="#4a443d" stroke-width="1.2"/><g stroke="rgba(234,104,15,.08)" stroke-width="1">{grid}</g>'
+            f'<polygon points="{land}" fill="url(#lg)" stroke="#364b72" stroke-width="1.2"/><g stroke="rgba(234,104,15,.08)" stroke-width="1">{grid}</g>'
             f'<polyline points="{rv}" fill="none" stroke="#1e3a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<polyline points="{rv}" fill="none" stroke="#2c5866" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
             + lbl(30.47, -81.27, 'ATLANTIC', '#3d5560', ' font-weight="700" letter-spacing="3"') + lbl(30.43, -81.27, 'OCEAN', '#3d5560', ' font-weight="700" letter-spacing="3"')
@@ -860,7 +860,7 @@ def write_files():
             '## Key pages', f'- [Home]({U("/")})', f'- [All services]({U("/services/")})', f'- [Paver styles, patterns and material comparison]({U("/styles/")})', f'- [Projects]({U("/projects/")})',
             f'- [About]({U("/about/")})', f'- [Service area]({U("/service-area/")})', f'- [FAQ]({U("/faq/")})', f'- [Free estimate]({U("/get-a-quote/")})', f'- [Contact]({U("/contact/")})', '']
     (D / 'llms.txt').write_text('\n'.join(llms), encoding='utf-8')
-    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#131313', 'theme_color': '#131313',
+    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#152239', 'theme_color': '#152239',
         'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1), encoding='utf-8')
     vercel = {'trailingSlash': True,
               'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS],

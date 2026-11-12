@@ -463,7 +463,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   const POS={patio:{pos:[-1.2,.35,-4.8],view:{t:[-1.5,0,-4.6],r:20,az:.3,el:.58}},pool:{pos:[6.6,.4,1.8],view:{t:[6.6,0,1.8],r:19,az:.9,el:.55}},kitchen:{pos:[-6.8,1.7,-7.4],view:{t:[-7.1,1.1,-7],r:13.5,az:.55,el:.1}},fire:{pos:[-5.2,1.15,1.8],view:{t:[-5.2,.4,1.4],r:14.5,az:-.45,el:.5}}};
   const SPOTS=heroApi.spots.map(x=>Object.assign({},x,POS[x.id]||POS.patio));
   const scene=new T.Scene(), cam=new T.PerspectiveCamera(33,1,.1,700);
-  const M={stucco:std(0xe7e1d6,.95),trim:std(0x1c1b1a,.55),roof:std(0x2b2927,.8),base:std(0xb3a280,1),lawn:new T.MeshStandardMaterial({color:0xffffff,roughness:1}),fence:std(0x3b3029,.82),metal:std(0x2b2927,.45,.35),
+  const M={stucco:std(0xe7e1d6,.95),trim:std(0x2c3646,.55),roof:std(0x4a5466,.8),base:std(0xb3a280,1),lawn:new T.MeshStandardMaterial({color:0xffffff,roughness:1}),fence:std(0x3b3029,.82),metal:std(0x2b2927,.45,.35),
     stone:std(0x8c8174,.95),block:std(0xd6cdbf,.9),cap:std(0x3a3633,.7),granite:std(0x1d1d1d,.3),steel:std(0xc0c4c8,.3,.85),coping:std(0xece6db,.75),
     white:std(0xf1eee8,.8),wood:std(0x7a5a3f,.75),canvas:std(0xd8d0c2,.95),trunk:std(0x80705f,1),border:std(0x34322f,.8),hedge:new T.MeshStandardMaterial({color:0x7c8656,roughness:.9,side:T.DoubleSide}),
     leaf:new T.MeshStandardMaterial({color:0x5a6a42,roughness:.9,side:T.DoubleSide}),leaf2:new T.MeshStandardMaterial({color:0x4b5a37,roughness:.9,side:T.DoubleSide}),
@@ -567,7 +567,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   const col=h=>new T.Color(h).convertSRGBToLinear(), scol=h=>new T.Color(h);
   const TOD=[
     {skyTop:scol('#7aa0cf'),skyMid:scol('#e6ecef'),skyBot:scol('#8c8f78'),fog:col('#d5dcdf'),fN:80,fF:240,hS:col('#e6f2ff'),hG:col('#5a4a3a'),hI:.8,sC:col('#fff3e0'),sI:2.4,sP:new T.Vector3(18,32,16),lawn:col('#e4e8d6'),hedge:col('#8e9663'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
-    {skyTop:scol('#0d1730'),skyMid:scol('#b9774f'),skyBot:scol('#15110f'),fog:col('#3b3539'),fN:60,fF:180,hS:col('#a9b8dc'),hG:col('#1d1713'),hI:.5,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#a9ae95'),hedge:col('#666d48'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
+    {skyTop:scol('#13244a'),skyMid:scol('#c48460'),skyBot:scol('#24355a'),fog:col('#34466c'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.95,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#b4c6bc'),hedge:col('#7a8c6c'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
   ];
   const tc=new T.Color(); let fogK=1;
   function applyTod(v){
