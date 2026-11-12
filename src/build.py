@@ -10,6 +10,7 @@ import datetime, hashlib, html, json, pathlib, re, shutil, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / 'src'))
 from site_data import *  # noqa: E402,F401,F403
+from themes import THEMES, theme_css, THEME_HEAD, THEME_SWITCHER, BASE_SWITCHER_CSS  # temporary colour previews
 
 D = R / 'dist'
 TODAY = datetime.date.today().isoformat()
@@ -96,7 +97,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={VER}">
+<link rel="stylesheet" id="site-css" href="/assets/site.css?v={VER}">{THEME_HEAD}
 {ld(nodes)}
 </head>'''
 
@@ -209,7 +210,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {footer()}
 {LIGHTBOX if 'id="projGrid"' in main else ''}
 {js_data}
-<script src="/assets/app.js?v={VER}" defer></script>
+{THEME_SWITCHER}<script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>
 '''
@@ -873,7 +874,8 @@ def write_files():
 BRAND_ROOT = {'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'}
 def copy_assets():
     for sub in ('assets/fonts', 'assets/vendor', 'img/pavers'): (D / sub).mkdir(parents=True, exist_ok=True)
-    (D / 'assets' / 'site.css').write_text(CSS, encoding='utf-8')
+    (D / 'assets' / 'site.css').write_text(CSS + BASE_SWITCHER_CSS, encoding='utf-8')
+    for t in THEMES: (D / 'assets' / f'site-{t}.css').write_text(theme_css(CSS + BASE_SWITCHER_CSS, t), encoding='utf-8')
     (D / 'assets' / 'app.js').write_text(APP, encoding='utf-8')
     for f in (R / 'assets' / 'fonts').glob('*.woff2'): shutil.copy2(f, D / 'assets' / 'fonts' / f.name)
     shutil.copy2(R / 'assets' / 'vendor' / 'three.min.js', D / 'assets' / 'vendor' / 'three.min.js')
