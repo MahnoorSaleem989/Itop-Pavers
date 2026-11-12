@@ -571,7 +571,11 @@ def p_home():
     cap = f'<small>{e(tg)} · Recent iTOP job</small><b>{e(t)}</b><span>{e(s)}</span><a class="btn btn-primary" href="/get-a-quote/" data-q="{e(q)}">Get an estimate like this {ARROW}</a>'
     thumbs = ''.join(f'<button type="button" aria-label="Show {e(t)}" aria-pressed="{str(i == 0).lower()}"><img src="{img(a)}" alt="" loading="lazy" decoding="async"><span>{e(tg)}</span></button>' for i, (a, full, tg, q, t, s) in enumerate(HERO_SLIDES))
     spots = ''.join(f'<li><button type="button" data-spot="{s["id"]}" data-type="{e(s["type"])}" data-text="{e(s["text"])}"><span class="n">{i + 1}</span>{e(s["name"])}</button></li>' for i, s in enumerate(HERO_SPOTS))
+    n = len(HERO_SPOTS)
+    caps = ''.join(f'<li class="tcap" data-i="{i + 1}"><span class="tn">{i + 1:02d}<i>/ {n:02d}</i></span><h2>{e(sp["name"])}</h2><p>{e(sp["text"])}</p><a class="tlink" href="/get-a-quote/" data-q="{e(sp["type"])}">Price this feature {ARROW}</a></li>' for i, sp in enumerate(HERO_SPOTS))
+    caps += f'<li class="tcap tend" data-i="{n + 1}"><h2>{e(TOUR_END["h"])}</h2><p>{e(TOUR_END["text"])}</p><div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ["phone_e164"]}">Call {e(BIZ["phone"])}</a></div></li>'
     main = f'''<section class="hero3d" aria-labelledby="h1">
+    <div class="h3d-pin">
     <div class="h3d-stage" id="heroStage">
       <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
       <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
@@ -599,6 +603,11 @@ def p_home():
       </div>
       <div class="ex-foot"><span>{ic('i-drag')}Drag to look around</span><a href="#studio">Choose your pavers {ic('i-down')}</a></div>
     </aside>
+    <ol class="tour-caps" id="tourCaps" aria-label="Tour of the 3D yard">{caps}</ol>
+    <p class="tour-hint" aria-hidden="true">{e(TOUR_HINT)}<span></span></p>
+    <div class="tour-bar" aria-hidden="true"><i></i></div>
+    </div>
+  
   </section>
   {reveal_shot()}
   {services_section()}

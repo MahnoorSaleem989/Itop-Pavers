@@ -353,3 +353,8 @@ REVEAL_SHOT = dict(img='driveway-gated', pre='That was 3D. This is a real iTOP j
                    eyebrow='Recent iTOP job', h2='Built to be the first thing you see.',
                    sub='Gated entry driveway: tumbled pavers with a charcoal soldier course.',
                    alt='Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers')
+
+# Scroll tour through the 3D hero: one caption per HERO_SPOTS feature, then this closing chapter.
+TOUR_HINT = 'Scroll to walk through the yard'
+TOUR_END = dict(h='Your backyard, built by one crew.',
+                text='Patios, pool decks, kitchens and fire features from one licensed local team. Free on-site estimate, detailed and in writing.')

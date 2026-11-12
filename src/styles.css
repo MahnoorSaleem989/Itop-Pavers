@@ -1389,3 +1389,66 @@ section{padding-block:clamp(72px,8.5vw,120px)}
   .rshot-copy .ctas{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){.rshot.live{height:auto}.rshot.live .rshot-stick{position:relative;height:min(88vh,820px)}}
+
+/* =====================================================================
+   Scroll tour (2026-11-13): the 3D hero pins and scrolling flies the
+   camera through each feature. Only active once the 3D draws (.tour-on);
+   without it the hero is the normal static layout.
+   ===================================================================== */
+.h3d-pin{position:relative}
+.tour-caps,.tour-hint,.tour-bar{display:none}
+.hero3d{--sp:0}
+.hero3d.tour-on{overflow:visible;height:640vh}
+.tour-on .h3d-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tour-on .h3d-grid{min-height:100%}
+.tour-on .h3d-copy{opacity:clamp(0,1 - var(--sp) * 14,1);transform:translateY(calc(var(--sp) * -260px))}
+.tour-on .h3d-shade{opacity:clamp(0,1 - var(--sp) * 10,1)}
+.touring .h3d-copy{pointer-events:none}
+.tour-on .h3d-explore{transition:opacity .4s ease,transform .5s ease,visibility .4s}
+.touring .h3d-explore{opacity:0;transform:translateY(18px);visibility:hidden}
+.h3d-copy>*,.h3d-explore{animation-fill-mode:backwards!important}
+/* caption legibility gradient, fades in once the tour starts */
+.tour-on .h3d-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:clamp(0,var(--sp) * 10,1);
+  background:linear-gradient(0deg,rgba(9,9,9,.88) 0%,rgba(9,9,9,.35) 34%,rgba(9,9,9,0) 55%),linear-gradient(90deg,rgba(9,9,9,.55) 0%,rgba(9,9,9,0) 45%)}
+.tour-on .tour-caps,.tour-on .tour-bar{display:block}
+.tour-on .tour-hint{display:flex}
+.tour-caps{list-style:none;margin:0;padding:0;position:absolute;z-index:4;left:max(20px,calc((100vw - 1320px) / 2 + 20px));bottom:92px;width:min(460px,calc(100vw - 40px))}
+.tcap{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1),visibility .45s;visibility:hidden}
+.tcap.on{opacity:1;transform:none;visibility:visible}
+.tn{display:flex;align-items:baseline;gap:8px;font:700 15px/1 var(--f-display);color:var(--orange);letter-spacing:.02em}
+.tn i{font-style:normal;font-weight:500;font-size:13px;color:rgba(255,255,255,.5)}
+.tcap h2{font:700 clamp(32px,3.6vw,52px)/1.04 var(--f-display);letter-spacing:-.03em;color:#fff;margin:14px 0 14px}
+.tcap p{color:#d9d3cb;font-size:16.5px;line-height:1.6;margin:0 0 18px;max-width:44ch}
+.tlink{color:#fff;font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;gap:8px;align-items:center;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.35)}
+.tlink:hover{border-color:var(--orange)}
+.tlink svg{width:14px;height:14px;color:var(--orange)}
+.tend h2{font-size:clamp(36px,4.4vw,64px)}
+.tend .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tour-bar{position:absolute;z-index:4;left:max(20px,calc((100vw - 1320px) / 2 + 20px));bottom:52px;width:min(460px,calc(100vw - 40px));height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden;opacity:clamp(0,var(--sp) * 10,1)}
+.tour-bar i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(var(--sp))}
+.tour-hint{position:absolute;z-index:4;left:50%;bottom:24px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;margin:0;color:rgba(255,255,255,.72);font-size:13px;font-weight:500;pointer-events:none;opacity:clamp(0,1 - var(--sp) * 40,1)}
+.tour-hint span{position:relative;width:1px;height:36px;background:rgba(255,255,255,.22);overflow:hidden}
+.tour-hint span::after{content:"";position:absolute;left:0;top:0;width:1px;height:14px;background:#fff;animation:hintDrop 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes hintDrop{0%{transform:translateY(-14px)}100%{transform:translateY(36px)}}
+@media (max-width:1180px) and (min-width:981px){.tour-hint{left:auto;right:auto;left:max(20px,calc((100vw - 1320px) / 2 + 20px));transform:none;align-items:flex-start}}
+@media (max-width:980px){
+  .hero3d.tour-on{height:560vh}
+  .tour-on .h3d-pin{display:block}
+  .tour-on .h3d-stage{position:absolute;inset:0;height:auto}
+  .tour-on .h3d-stage::after{display:none}
+  .tour-on .h3d-shade{display:block;background:linear-gradient(0deg,rgba(11,11,11,.97) 0%,rgba(11,11,11,.88) 40%,rgba(11,11,11,0) 64%),linear-gradient(180deg,rgba(11,11,11,.55),transparent 16%)}
+  .tour-on .h3d-grid{position:absolute;left:0;right:0;bottom:0;min-height:0;padding-block:0 30px;display:block}
+  .tour-on .h3d-explore{display:none}
+  .tour-hint{display:none!important}
+  .tour-on .h3d-pin::after{background:linear-gradient(0deg,rgba(9,9,9,.94) 0%,rgba(9,9,9,.6) 32%,rgba(9,9,9,0) 56%)}
+  .tour-caps{left:20px;bottom:54px}
+  .tour-bar{left:20px;bottom:30px}
+  .tcap h2{font-size:clamp(28px,8vw,40px);margin:10px 0}
+  .tcap p{font-size:15px;margin-bottom:14px}
+  .tend .ctas{flex-direction:column;align-items:stretch;gap:8px}
+}
+@media (max-width:560px){
+  .tour-on .h3d-proof{display:none}
+  .tour-on .hero3d .lede,.tour-on .lede{font-size:15px}
+}
+.tend{width:min(600px,calc(100vw - 40px))}
