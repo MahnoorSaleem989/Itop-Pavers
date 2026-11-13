@@ -236,7 +236,7 @@ def reveal_shot():
 
 def live_section():
     L = LIVE; n = len(L['slides'])
-    slides = ''.join(f'''<figure class="lv-slide"><img src="{img(x['img'], False)}" srcset="{img(x['img'])} 720w, {img(x['img'], False)} 1600w" sizes="(max-width:760px) 88vw, 62vw" alt="{e(x['h'])}: {e(x['tag'].lower())} example design" loading="lazy" decoding="async">
+    slides = ''.join(f'''<figure class="lv-slide"><img src="{img(x['img'], False)}" srcset="{img(x['img'])} 720w, {img(x['img'], False)} 1600w" sizes="(max-width:760px) 88vw, 62vw" alt="{e(x['h'])}: {e(x['tag'].lower())} example design" loading="lazy" decoding="async"{f' style="object-position:{x["pos"]}"' if x.get('pos') else ''}>
         <figcaption><span class="lv-n">{i + 1:02d} / {n:02d}</span><small>{e(x['tag'])} · Example design</small><b>{e(x['h'])}</b><span>{e(x['t'])}</span></figcaption></figure>''' for i, x in enumerate(L['slides']))
     return f'''<section class="live light" id="live" aria-labelledby="live-h">
     <div class="wrap">

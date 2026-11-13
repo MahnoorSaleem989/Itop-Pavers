@@ -376,6 +376,7 @@ LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
             lede='A new patio is easier to picture with the furniture in place. Here is how these spaces get lived in, from slow mornings on the lanai to late nights by the fire.',
             note='Example designs, shown for inspiration.',
             slides=[
+                dict(img='family-pool-example', pos='58% 50%', tag='Pool deck', h='Summer days by the pool', t='Coping that is comfortable to sit on, a deck that stays cool underfoot and room for the whole family.'),
                 dict(img='staged-lanai-example', tag='Lanai & pool deck', h='Saturdays on the lanai', t='Room for the sectional, the coffee table and everyone who drops by, a step from the pool.'),
                 dict(img='staged-pool-example', tag='Pool deck', h='Afternoons by the water', t='Loungers on the sun ledge, shade from the umbrella and pavers that stay comfortable underfoot.'),
                 dict(img='outdoor-kitchen-example', tag='Outdoor kitchen', h='Dinner, outside', t='Grill, counter space and seats that keep the cook in the conversation.'),
