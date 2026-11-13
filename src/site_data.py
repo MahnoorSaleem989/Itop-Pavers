@@ -19,7 +19,7 @@ BIZ = {
     'email': 'info@itoppavers.com',
     'street': '6510 Columbia Park Dr, Suite 206',
     'city': 'Jacksonville', 'region': 'FL', 'zip': '32258', 'country': 'US',
-    'licence': 'CBC 1294954',
+    'licence': 'CBC 1264958',
     'experience': '10+ years',
     'days': 'Mon–Fri 8 am–6 pm · Sat 9 am–1 pm',   # confirmed by the user 2026-11-12
     'hours': [('Mon–Fri', '8:00 am – 6:00 pm'), ('Saturday', '9:00 am – 1:00 pm'), ('Sunday', 'Closed')],
@@ -68,7 +68,7 @@ SERVICES = [
     'slug': 'patios', 'name': 'Paver Patios', 'nav': 'Patios', 'group': 'Pavers', 'type': 'Patio', 'img': 'patio-firepit-lake', 'icon': 's-patio',
     'card': 'Gathering space with clean borders and lasting base work.',
     'title': 'Paver Patios in Jacksonville, FL | iTOP Pavers',
-    'desc': 'Custom paver patios across Jacksonville, St. Augustine and St. Johns County. Licensed contractor CBC 1294954. Free on-site estimate: (904) 525-9191.',
+    'desc': 'Custom paver patios across Jacksonville, St. Augustine and St. Johns County. Licensed contractor CBC 1264958. Free on-site estimate: (904) 525-9191.',
     'h1': 'Paver patios in Jacksonville & St. Johns County',
     'answer': 'iTOP Pavers designs and builds custom paver patios across Jacksonville, St. Augustine and St. Johns County. Every patio starts with a compacted stone base and edge restraint, so it stays flat through Florida summers, and is finished in the pattern, colour and border you choose. Estimates are free.',
     'included': ['Design help with pattern, colour and border', 'Excavation and a compacted, layered stone base', 'Pavers laid to pattern with edge restraint', 'Polymeric joint sand, and sealing on request', 'Fire pits, seat walls and steps built in'],

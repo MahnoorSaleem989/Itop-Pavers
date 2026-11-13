@@ -26,7 +26,7 @@ Context for Claude Code. Read README.md for structure and the build command.
 ## Content rules
 - Don't invent reviews, ratings, locations, prices, financing or warranty claims. The known facts:
   - Google reviews exist, but never show the review count anywhere (user request 2026-11-12); link to the Google reviews instead
-  - licence CBC 1294954
+  - licence CBC 1264958
   - 10+ years
   - phone (904) 525-9191
   - info@itoppavers.com

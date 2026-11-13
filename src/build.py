@@ -674,7 +674,7 @@ def p_home():
   </div></section>
   {quote_form()}'''
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
-         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1294954.',
+         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1264958.',
          main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ, '/')], data=js_data(True, True, True), prio='1.0')
 
 def p_services():
