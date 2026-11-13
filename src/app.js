@@ -152,21 +152,22 @@ if(qform){
   qBack.addEventListener('click',()=>showStep(qStep-1,true));
 }
 
-/* ---------------- projects: filters + lightbox ---------------- */
-const grid=$('#projGrid');
-if(grid){
-  const tiles=$$('#projGrid .proj'), filters=$('#filters');
-  const visible=()=>tiles.filter(t=>!t.hidden);
-  if(filters)filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    const f=b.dataset.f;tiles.forEach(t=>{t.hidden=!(f==='All'||t.dataset.f===f);t.classList.toggle('big',f==='All'&&t.dataset.i==='0'&&t.dataset.big!=='0');});});
-  tiles.forEach(t=>{if(!t.classList.contains('big'))t.dataset.big='0';});
+/* ---------------- photo galleries: filters + one shared lightbox (projects, design ideas, strips) ---------------- */
+const galleries=$$('[data-gallery]');
+if(galleries.length){
   const lb=$('#lightbox'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); let cur=[], lbI=0, from=null;
-  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp${DATA.imgv?'?v='+DATA.imgv:''}`;lbImg.alt=t.dataset.title+' by iTOP Pavers';
+  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp${DATA.imgv?'?v='+DATA.imgv:''}`;
+    lbImg.alt=t.dataset.ex?`${t.dataset.title} (example design)`:`${t.dataset.title} by iTOP Pavers`;
     lbCap.innerHTML=`<small>${esc(t.dataset.f)} · ${lbI+1} / ${cur.length}</small><b>${esc(t.dataset.title)}</b><span>${esc(t.dataset.sub)}</span>`;};
-  const open=t=>{from=document.activeElement;cur=visible();show(cur.indexOf(t));lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();};
   const close=()=>{lb.hidden=true;document.documentElement.classList.remove('lock');from&&from.focus();};
-  if(lb){grid.addEventListener('click',e=>{const t=e.target.closest('.proj');if(t)open(t);});
-    $('#lbClose').addEventListener('click',close);$('#lbPrev').addEventListener('click',()=>show(lbI-1));$('#lbNext').addEventListener('click',()=>show(lbI+1));
+  galleries.forEach(g=>{
+    const tiles=[...g.querySelectorAll('.proj')], filters=g.querySelector('.filters');
+    if(filters)filters.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+      const f=b.dataset.f;tiles.forEach(t=>{t.hidden=!(f==='All'||t.dataset.f===f);t.classList.toggle('big',f==='All'&&t.dataset.i==='0'&&t.dataset.big!=='0');});});
+    tiles.forEach(t=>{if(!t.classList.contains('big'))t.dataset.big='0';});
+    if(lb)g.addEventListener('click',e=>{const t=e.target.closest('.proj');if(!t)return;from=document.activeElement;cur=tiles.filter(x=>!x.hidden);show(cur.indexOf(t));lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();});
+  });
+  if(lb){$('#lbClose').addEventListener('click',close);$('#lbPrev').addEventListener('click',()=>show(lbI-1));$('#lbNext').addEventListener('click',()=>show(lbI+1));
     lb.addEventListener('click',e=>{if(e.target===lb)close();});
     document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(lbI-1);else if(e.key==='ArrowRight')show(lbI+1);});}
 }

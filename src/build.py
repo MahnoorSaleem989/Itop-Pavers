@@ -210,7 +210,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {main}
 </main>
 {footer()}
-{LIGHTBOX if 'id="projGrid"' in main else ''}
+{LIGHTBOX if 'data-gallery' in main else ''}
 {js_data}
 {chat_widget()}
 <script src="/assets/app.js?v={VER}" defer></script>
@@ -299,15 +299,30 @@ def services_section(h2='Built by the space you want to use.', lede='From the dr
 </section>'''
 
 def proj_tile(p, i):
-    return (f'<button type="button" class="proj{" big" if p.get("big") else ""}" data-i="{i}" data-f="{e(p["t"])}" data-img="{p["img"]}" data-full="{p.get("full", 0)}" data-title="{e(p["title"])}" data-sub="{e(p["sub"])}" aria-label="View photo: {e(p["title"])}">'
-            f'<img src="{img(p["img"])}" alt="{e(p["title"])}: {e(p["sub"])}, by iTOP Pavers" loading="lazy" decoding="async">'
+    return (f'<button type="button" class="proj{" big" if p.get("big") else ""}" data-i="{i}" data-f="{e(p["t"])}" data-img="{p["img"]}" data-full="{p.get("full", 0)}" data-title="{e(p["title"])}" data-sub="{e(p["sub"])}"{' data-ex="1"' if p.get("ex") else ""} aria-label="View photo: {e(p["title"])}">'
+            f'<img src="{img(p["img"])}" alt="{e(p["title"])}{" (example design)" if p.get("ex") else ": " + e(p["sub"]) + ", by iTOP Pavers"}" loading="lazy" decoding="async">'
             f'<span class="pc"><small>{e(p["t"])}</small><b>{e(p["title"])}</b><span>{e(p["sub"])}</span></span>{ic("i-arrow", "zoom")}</button>')
 def projects_block(items, filters=True):
     f = ''
     if filters:
         f = '<div class="filters" id="filters" role="group" aria-label="Filter projects">' + ''.join(
             f'<button class="chip" type="button" data-f="{k}" aria-pressed="{str(i == 0).lower()}">{l}<span>{len(items) if k == "All" else sum(1 for p in items if p["t"] == k)}</span></button>' for i, (k, l) in enumerate(PROJ_FILTERS)) + '</div>'
-    return f + '<div class="proj-grid" id="projGrid">' + ''.join(proj_tile(p, i) for i, p in enumerate(items)) + '</div>'
+    return '<div class="gallery" data-gallery>' + f + '<div class="proj-grid" id="projGrid">' + ''.join(proj_tile(p, i) for i, p in enumerate(items)) + '</div></div>'
+
+def inspo_items(cats=None):
+    sel = [x for x in INSPO if not cats or x['t'] in cats]
+    if cats: sel.sort(key=lambda x: cats.index(x['t']))  # the page's own category first
+    return [dict(t=x['t'], img=x['img'], title=x['title'], sub='Example design', full=1, ex=1) for x in sel]
+
+def inspo_block(cats=None, strip=False):
+    items = inspo_items(cats)
+    tiles = ''.join(proj_tile(p, i) for i, p in enumerate(items))
+    if strip:
+        return f'<div class="gallery" data-gallery><div class="strip-wrap"><div class="proj-grid">{tiles}</div></div></div>'
+    present = [c for c in INSPO_CATS if any(x['t'] == c for x in items)]
+    chips = f'<button class="chip" type="button" data-f="All" aria-pressed="true">All ideas<span>{len(items)}</span></button>' + ''.join(
+        f'<button class="chip" type="button" data-f="{e(c)}" aria-pressed="false">{e(c)}<span>{sum(1 for x in items if x["t"] == c)}</span></button>' for c in present)
+    return f'<div class="gallery" data-gallery><div class="filters" role="group" aria-label="Filter design ideas">{chips}</div><div class="proj-grid inspo-grid">{tiles}</div></div>'
 
 def process_section(light=True):
     steps = ''.join(f'<li class="step"><div class="n">0{i + 1}</div><h3>{e(t)}</h3><p>{e(d)}</p><span class="tag">{e(tag)}</span></li>' for i, (t, d, tag) in enumerate(PROCESS))
@@ -739,6 +754,16 @@ def p_service(s):
     if photos:
         prev_light = bool(extra) and extra.rstrip().endswith('</section>') and 'cmp-h' not in extra  # patterns (light) was last
         gallery = f'<section class="sec-tight{"" if prev_light else " light"}" aria-labelledby="gal-h"><div class="wrap">{sec_head("Recent work", e(s["nav"]) + " we have built.", "Real iTOP Pavers jobs in Northeast Florida. Tap a photo to see it larger.", "gal-h")}{projects_block(photos, filters=False)}<div class="proj-more"><p>See driveways, pool decks, patios and more.</p><a class="btn btn-ghost" href="/projects/">All projects {ARROW}</a></div></div></section>'
+    # light/dark rhythm: process (dark) -> patterns (light) -> compare (dark) -> recent work -> design ideas, each opposite the one above
+    last_light = False
+    if 'pat-h' in extra: last_light = True
+    if 'cmp-h' in extra: last_light = False
+    if gallery: last_light = ' light"' in gallery.split('>', 1)[0]
+    ideas = ''
+    cats = INSPO_FOR.get(s['slug'])
+    if cats and inspo_items(cats):
+        ideas = (f'<section class="sec-tight{"" if last_light else " light"}" aria-labelledby="idea-h"><div class="wrap">'
+                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to help you picture the space. Bring a favourite to your free estimate.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
     main = page_hero(crumbs, s['group'], e(s['h1']), e(s['answer']), aside, bg=img(s['img']) if s['img'] else None)
     main += f'''<section class="svc-body light" aria-labelledby="inc-h"><div class="wrap svc-cols">
       <div>
@@ -756,7 +781,7 @@ def p_service(s):
       </aside>
     </div></section>
     <section class="process sec-tight" aria-labelledby="sp-h"><div class="wrap">{sec_head('How we work', 'Our ' + e(s['nav'].lower()) + ' process.', 'Simple, seamless and stress-free, from the first visit to the final inspection.', 'sp-h')}<ol class="steps" id="steps">{steps}</ol></div></section>
-    {extra}{gallery}
+    {extra}{gallery}{ideas}
     <section class="sec-tight light" aria-labelledby="sfaq-h"><div class="wrap faq-wrap">
       <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="sfaq-h">{e(s['nav'])}: common questions.</h2><p class="more-link"><a href="/faq/">All questions and answers {ARROW}</a></p></div>
       {faq_list(s['faqs'])}
@@ -784,7 +809,9 @@ def p_projects():
     crumbs = [('Home', '/'), ('Projects', '/projects/')]
     main = page_hero(crumbs, 'Projects', 'Paver projects in Northeast Florida',
                      'These are real iTOP Pavers jobs: paver driveways, pool decks, patios, front entries and a screen enclosure, built by our own crew for homeowners across Northeast Florida. Filter by the space you are planning and tap any photo to see it larger.', cls='short', bg=img('patio-circle', False))
-    main += f'<section class="sec-tight light" aria-label="Project gallery"><div class="wrap">{projects_block(PROJ)}</div></section>' + cta_band('Planning something similar?')
+    main += f'<section class="sec-tight light" aria-label="Project gallery"><div class="wrap">{projects_block(PROJ)}</div></section>'
+    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to help you picture your space. Bring a favourite to your free estimate and we will talk through how it would work in your yard.", "ideas-h")}{inspo_block()}</div></section>'
+    main += cta_band('Planning something similar?')
     gal = {'@type': 'ImageGallery', '@id': U('/projects/#gallery'), 'name': 'iTOP Pavers projects', 'image': [{'@type': 'ImageObject', 'contentUrl': U(img(p['img'], not p.get('full'))), 'name': p['title'], 'description': p['sub']} for p in PROJ]}
     page('/projects/', 'Paver Projects in Jacksonville & NE Florida | iTOP Pavers',
          'Real iTOP Pavers projects: paver driveways, pool decks, patios, entries and screen enclosures across Jacksonville and Northeast Florida. See the photos.',
