@@ -577,10 +577,11 @@ function firePit(parent,x,z,r,mat,capMat){
   return {g,update};
 }
 function canvasTex(size,draw,{rep=1,wrap=true}={}){const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size);const t=new T.CanvasTexture(c);if(wrap){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);}t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;}
-function grassTex(dry,rep){return canvasTex(512,(g,S)=>{g.fillStyle=dry?'#5f6a3e':'#5b8a3a';g.fillRect(0,0,S,S);
+function grassTex(dry,rep){return canvasTex(512,(g,S)=>{g.fillStyle=dry?'#5f6a3e':'#5f7a48';g.fillRect(0,0,S,S);
   for(let i=0;i<34000;i++){const x=Math.random()*S,y=Math.random()*S,l=2+Math.random()*5,a=-Math.PI/2+(Math.random()-.5)*1.1;
-    const r=dry?78+Math.random()*62:66+Math.random()*50,gg=dry?88+Math.random()*46:112+Math.random()*58,b=dry?44+Math.random()*22:34+Math.random()*26;
-    g.strokeStyle=`rgba(${r|0},${gg|0},${b|0},.6)`;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}},{rep});}
+    const r=dry?78+Math.random()*62:84+Math.random()*40,gg=dry?88+Math.random()*46:104+Math.random()*42,b=dry?44+Math.random()*22:60+Math.random()*26;
+    g.strokeStyle=`rgba(${r|0},${gg|0},${b|0},.6)`;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();}
+  if(!dry)for(let i=0;i<2;i++){g.fillStyle=i%2?'rgba(255,255,235,.07)':'rgba(10,30,0,.07)';g.fillRect(i*S/2,0,S/2,S);}/* mowing stripes */},{rep});}
 function grassClump(parent,x,z,h,n,mat,spread=.12,lean0=.25){
   const pos=[];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,r=Math.random()*spread,bx=Math.cos(a)*r,bz=Math.sin(a)*r,hh=h*(.55+Math.random()*.45),lean=lean0*(.6+Math.random()*.9),la=a+(Math.random()-.5)*.8,w=.016+Math.random()*.012;
     const tx=bx+Math.cos(la)*hh*lean,tz=bz+Math.sin(la)*hh*lean,px=-Math.sin(la)*w,pz=Math.cos(la)*w;pos.push(bx-px,0,bz-pz,bx+px,0,bz+pz,tx,hh,tz);}
@@ -617,11 +618,12 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     stone:std(0x8c8174,.95),block:std(0xd6cdbf,.9),cap:std(0x3a3633,.7),granite:std(0x1d1d1d,.3),steel:std(0xc0c4c8,.3,.85),coping:std(0xece6db,.75),
     white:std(0xf1eee8,.8),wood:std(0x7a5a3f,.75),canvas:std(0xd8d0c2,.95),trunk:std(0x80705f,1),border:std(0x34322f,.8),hedge:new T.MeshStandardMaterial({color:0x7c8656,roughness:.9,side:T.DoubleSide}),
     leaf:new T.MeshStandardMaterial({color:0x5a6a42,roughness:.9,side:T.DoubleSide}),leaf2:new T.MeshStandardMaterial({color:0x4b5a37,roughness:.9,side:T.DoubleSide}),
-    glass:new T.MeshStandardMaterial({color:0x1f2b31,roughness:.12,metalness:.4,emissive:0xffa75e,emissiveIntensity:0}),
+    glass:new T.MeshStandardMaterial({color:0x4d6373,roughness:.1,metalness:.5,emissive:0xffa75e,emissiveIntensity:0}),
     tile:new T.MeshStandardMaterial({color:0x86b4ba,roughness:.4,emissive:0x0f6a78,emissiveIntensity:0}),
     water:new T.MeshStandardMaterial({color:0x3f8f9c,roughness:.06,metalness:.25,transparent:true,opacity:.86,emissive:0x0a4f5c,emissiveIntensity:0}),
     bulb:new T.MeshBasicMaterial({color:0xffd59a}),lamp:new T.MeshStandardMaterial({color:0x2a2826,emissive:0xffc27a,emissiveIntensity:0})};
   M.tile.map=speckle({base:240,spread:14,rep:6});
+  M.stucco.map=speckle({base:238,spread:9,n:3600,dot:1.2,rep:3});
   M.lawn.map=grassTex(false,34);
   M.stone.map=speckle({base:220,spread:40,n:3200,dot:2.6,rep:2});
 
@@ -708,6 +710,18 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   /* landscape */
   const fence=(x,z0,z1)=>{for(let z=z0;z<=z1+.01;z+=2.4)addBox(scene,.14,1.9,.14,M.fence,x,.95,z);for(let k=0;k<10;k++)addBox(scene,.05,.13,z1-z0,M.fence,x+.06,.16+k*.18,(z0+z1)/2);};
   fence(-11.9,-9.4,7.4);fence(16.6,-9.4,7.4);
+  /* distant tree line: many small muted leaf clusters, soft graded base, far enough back for the haze to soften it */
+  const treeTex=(seed)=>{const c=document.createElement('canvas');c.width=1024;c.height=320;const g=c.getContext('2d');let z=seed;const R=()=>((z=(z*16807)%2147483647)/2147483647);
+    const top=x=>120+38*Math.sin(x*.011+seed)+22*Math.sin(x*.037+seed*2)+12*Math.sin(x*.09);
+    for(let i=0;i<5200;i++){const x=R()*1024,t=top(x),y=t+Math.pow(R(),.7)*(320-t),rad=2.2+R()*5.5,l=24+R()*16-(y-t)*.03;
+      g.fillStyle=`hsla(${96+R()*22},${16+R()*12}%,${l}%,${.55+R()*.4})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill();}
+    const gr=g.createLinearGradient(0,170,0,320);gr.addColorStop(0,'rgba(38,52,34,0)');gr.addColorStop(1,'rgba(38,52,34,.95)');g.fillStyle=gr;g.fillRect(0,170,1024,150);
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;t.repeat.set(2,1);t.anisotropy=4;return t;};
+  const treeMats=[];
+  [[0,-34,0,170,15,3],[-34,-8,Math.PI/2,170,14,7],[40,-10,-Math.PI/2,170,13,11]].forEach(([x,z,ry,w,h,sd])=>{
+    const tm=new T.MeshStandardMaterial({map:treeTex(sd),transparent:true,alphaTest:.3,roughness:1,side:T.DoubleSide});treeMats.push(tm);
+    const m=new T.Mesh(new T.PlaneGeometry(w,h),tm);
+    m.position.set(x,h/2-.4,z);m.rotation.y=ry;scene.add(m);});
   palm(scene,14.6,-8.2,5.8,.16,.3,M.trunk,[M.leaf,M.leaf2]);palm(scene,15.4,2.8,4.9,-.18,2,M.trunk,[M.leaf,M.leaf2]);
   palm(scene,-12.6,-7.8,6.2,.14,1,M.trunk,[M.leaf,M.leaf2]);palm(scene,-13,4.6,5,.2,4,M.trunk,[M.leaf,M.leaf2]);
   [[14.3,-4,.6],[14.6,-1.5,.5],[14.2,6,.55],[-11,7.9,.6],[12,8.6,.45],[3,8.4,.4],[-4,8.6,.5],[-11,-3,.55],[-11,2.5,.5],[8,8.5,.45],[-8,8.5,.5]].forEach(([x,z,s])=>{for(let k=0;k<3;k++)grassClump(scene,x+(k-1)*.45,z+(k%2)*.3,s*2,30,M.hedge,.18,.32);});
@@ -724,8 +738,8 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   /* time of day */
   const col=h=>new T.Color(h).convertSRGBToLinear(), scol=h=>new T.Color(h);
   const TOD=[
-    {skyTop:scol('#3f86e0'),skyMid:scol('#d9ecfb'),skyBot:scol('#9bb7c9'),fog:col('#cfe3f2'),fN:90,fF:260,hS:col('#dcecff'),hG:col('#5a4a38'),hI:.72,sC:col('#fff4e2'),sI:2.15,sP:new T.Vector3(18,32,16),lawn:col('#dfe8d2'),hedge:col('#9aa86a'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
-    {skyTop:scol('#0e1c3c'),skyMid:scol('#c48460'),skyBot:scol('#1c2b4c'),fog:col('#2b3b5e'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.62,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#3e5146'),hedge:col('#46523e'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
+    {skyTop:scol('#3f86e0'),skyMid:scol('#d9ecfb'),skyBot:scol('#9bb7c9'),fog:col('#dce6ec'),fN:42,fF:150,hS:col('#dcecff'),hG:col('#5a4a38'),hI:.68,sC:col('#fff1dc'),sI:1.9,sP:new T.Vector3(18,32,16),lawn:col('#c3cab1'),tree:col('#ffffff'),hedge:col('#8e9965'),glass:.04,bulb:col('#4a4540'),lamp:0,tile:.05,water:.12,fire:.5,pool:0,perg:0,inside:0},
+    {skyTop:scol('#0e1c3c'),skyMid:scol('#c48460'),skyBot:scol('#1c2b4c'),fog:col('#2b3b5e'),fN:50,fF:150,hS:col('#a8bff0'),hG:col('#2a3a5c'),hI:.62,sC:col('#ff9d68'),sI:1.15,sP:new T.Vector3(38,8,12),lawn:col('#3e5146'),tree:col('#2c3546'),hedge:col('#46523e'),glass:1.6,bulb:col('#ffd59a'),lamp:2.4,tile:.75,water:.78,fire:3.8,pool:3.6,perg:2.6,inside:3}
   ];
   const tc=new T.Color(); let fogK=1;
   function applyTod(v){
@@ -736,7 +750,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     sun.color.copy(m('sC'));sun.intensity=lerp(a.sI,b.sI,v);sun.position.copy(a.sP).lerp(b.sP,v);
     /* lights switch on one after another as the sky darkens: house, fire, string lights, pool, path lamps */
     const on=th=>{const k=clamp((v-th)/.16,0,1);return k*k*(3-2*k);}, lw=on(.4), lf=on(.5), lp=on(.6), lq=on(.7), ll=on(.8);
-    M.lawn.color.copy(m('lawn'));M.hedge.color.copy(m('hedge'));M.bulb.color.copy(a.bulb).lerp(b.bulb,lp);
+    M.lawn.color.copy(m('lawn'));treeMats.forEach(t=>t.color.copy(m('tree')));M.hedge.color.copy(m('hedge'));M.bulb.color.copy(a.bulb).lerp(b.bulb,lp);
     M.glass.emissiveIntensity=lerp(a.glass,b.glass,lw);insideL.intensity=lerp(a.inside,b.inside,lw);
     fireBase=lerp(a.fire,b.fire,lf);pergL.intensity=lerp(a.perg,b.perg,lp);
     M.tile.emissiveIntensity=lerp(a.tile,b.tile,lq);M.water.emissiveIntensity=lerp(a.water,b.water,lq);poolL.intensity=lerp(a.pool,b.pool,lq);
@@ -748,14 +762,14 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
 
   /* camera */
   let narrow=innerWidth<=980, tourOn=false, touring=false, sp=0, chap=0;
-  const OV={t:[3.2,0,-2.2],r:41,az:.7,el:.43};
+  const OV={t:[2.6,0,-2.4],r:47,az:.72,el:.33};
   const orbit=Orbit(canvas,{t:OV.t,r:OV.r,az:OV.az,el:OV.el,minEl:.08,maxEl:1.2});
   orbit.kick=()=>st.kick();
-  const overview=()=>narrow&&tourOn?{t:new T.Vector3(1.6,0,-1.2),r:fitR(OV.r),az:OV.az,el:.5}:({t:new T.Vector3(...(narrow?[1.5,0,-1]:OV.t)),r:narrow?50:OV.r,az:OV.az,el:narrow?.6:OV.el});
+  const overview=()=>narrow&&tourOn?{t:new T.Vector3(1.6,0,-1.2),r:fitR(OV.r),az:OV.az,el:.5}:({t:new T.Vector3(...(narrow?[1.5,0,-1]:OV.t)),r:narrow?56:OV.r,az:OV.az,el:narrow?.5:OV.el});
   const fitR=r=>{if(!narrow||!tourOn)return r;const k=Math.tan(cam.fov*Math.PI/360)*cam.aspect;return r*clamp(.68/k,1,2.3);};
   st.onResize=(w,h)=>{
     const was=narrow; narrow=w<720||innerWidth<=980;
-    cam.fov=narrow?(tourOn?44:38):33;
+    cam.fov=narrow?(tourOn?44:36):29;
     if(!narrow){cam.aspect=w/h;cam.clearViewOffset();}
     else if(tourOn){const k=.36;cam.aspect=w/(h*(1+k));cam.setViewOffset(w,h*(1+k),0,h*k,w,h);}
     else{cam.aspect=w/h;cam.clearViewOffset();}
@@ -771,7 +785,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   function startIntro(){
     if(introStarted)return;introStarted=true;const o=overview();
     fields.forEach(f=>{f.start=performance.now()+200;});
-    if(!touring){orbit.t.copy(o.t);orbit.r=o.r*2;orbit.az=orbit.tAz=o.az+1.1;orbit.el=orbit.tEl=1.12;
+    if(!touring){orbit.t.copy(o.t);orbit.r=o.r*1.4;orbit.az=orbit.tAz=o.az+.9;orbit.el=orbit.tEl=.95;
       setTimeout(()=>!touring&&flyTo(overview(),3200,()=>{introDone=true;pinsEl.classList.add('ready');}),150);}
     else{introDone=true;pinsEl.classList.add('ready');}
     st.kick();}

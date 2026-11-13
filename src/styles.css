@@ -1778,3 +1778,7 @@ footer .hours dd{white-space:nowrap}
   .hero3d.yard .h3d-explore{margin:12px}
   .yard-head{padding:18px 16px 14px}
 }
+
+/* 3D yard: soft photographic vignette over the render */
+.hero3d.yard .h3d-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;height:auto;background:radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(8,14,28,.32) 100%)}
+.hero3d.yard .h3d-stage::before{display:none}
