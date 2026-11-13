@@ -379,6 +379,18 @@ function sxPhoto(){const st=$('.sx-stage');if(!st||!st.classList.contains('m3d')
 (function(){const lum=c=>{const m=c.match(/[\d.]+/g);if(!m||(m[3]!==undefined&&+m[3]<.5))return 0;return (.2126*m[0]+.7152*m[1]+.0722*m[2])/255;};
   $$('main>section,footer').forEach(sec=>{if(sec.classList.contains('light')||sec.classList.contains('rshot')||sec.classList.contains('hero3d'))return;
     if(lum(getComputedStyle(sec).backgroundColor)>.45)return;const g=document.createElement('i');g.className='glit';g.setAttribute('aria-hidden','true');sec.classList.add('has-glit');sec.prepend(g);});})();
+/* ---------------- carousels: previous / next arrows on horizontal photo strips ---------------- */
+$$('.strip-wrap,[data-car]').forEach(tr=>{
+  const box=document.createElement('div');box.className='car';tr.parentNode.insertBefore(box,tr);box.appendChild(tr);
+  const mk=(dir,label)=>{const b=document.createElement('button');b.type='button';b.className='car-btn car-'+dir;b.setAttribute('aria-label',label);b.innerHTML='<svg aria-hidden="true"><use href="#i-right"/></svg>';box.appendChild(b);return b;};
+  const prev=mk('prev','Previous photos'),next=mk('next','Next photos');
+  const step=()=>{const it=tr.querySelector('.proj,.lv-slide');return it?it.getBoundingClientRect().width+14:tr.clientWidth*.8;};
+  const go=d=>tr.scrollBy({left:d*step(),behavior:reduce?'auto':'smooth'});
+  prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+  const upd=()=>{const max=tr.scrollWidth-tr.clientWidth-4;const edge=Math.min(40,step()*.3);prev.disabled=tr.scrollLeft<=edge;next.disabled=tr.scrollLeft>=max-edge;box.classList.toggle('car-off',max<=0);};
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();
+});
+
 /* ---------------- 3D backyard hero: explore panel (works on the static HTML; the 3D scene hooks in via heroApi) ---------------- */
 const heroApi={}; let curSpot=null;
 const explore=$('#explore');

@@ -368,3 +368,16 @@ HERO = dict(eyebrow='Paver contractor · Northeast Florida',
             cta2='Tour a yard in 3D')
 STUDIO = dict(eyebrow='3D yard tour', h2='Walk through a finished backyard.',
               lede='Patio, pool deck, outdoor kitchen and fire pit: see how the pieces fit together. Drag to look around, or keep scrolling to tour each feature.')
+
+# "Make memories" staged carousel right before the estimate form (client 2026-11-13: people need to picture
+# themselves in the space, like a staged house). Example designs from the old site / media library until the
+# client sends furnished, lived-in photos of real iTOP jobs. TODO(client): replace with real staged iTOP photos.
+LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
+            lede='A new patio is easier to picture with the furniture in place. Here is how these spaces get lived in, from slow mornings on the lanai to late nights by the fire.',
+            note='Example designs, shown for inspiration.',
+            slides=[
+                dict(img='staged-lanai-example', tag='Lanai & pool deck', h='Saturdays on the lanai', t='Room for the sectional, the coffee table and everyone who drops by, a step from the pool.'),
+                dict(img='staged-pool-example', tag='Pool deck', h='Afternoons by the water', t='Loungers on the sun ledge, shade from the umbrella and pavers that stay comfortable underfoot.'),
+                dict(img='outdoor-kitchen-example', tag='Outdoor kitchen', h='Dinner, outside', t='Grill, counter space and seats that keep the cook in the conversation.'),
+                dict(img='pergola-example', tag='Pergola', h='Evenings in the shade', t='A pergola over the patio turns the hottest part of the day into the best part.'),
+            ])

@@ -234,6 +234,18 @@ def reveal_shot():
     </div>
   </section>'''
 
+def live_section():
+    L = LIVE; n = len(L['slides'])
+    slides = ''.join(f'''<figure class="lv-slide"><img src="{img(x['img'], False)}" srcset="{img(x['img'])} 720w, {img(x['img'], False)} 1600w" sizes="(max-width:760px) 88vw, 62vw" alt="{e(x['h'])}: {e(x['tag'].lower())} example design" loading="lazy" decoding="async">
+        <figcaption><span class="lv-n">{i + 1:02d} / {n:02d}</span><small>{e(x['tag'])} · Example design</small><b>{e(x['h'])}</b><span>{e(x['t'])}</span></figcaption></figure>''' for i, x in enumerate(L['slides']))
+    return f'''<section class="live light" id="live" aria-labelledby="live-h">
+    <div class="wrap">
+      {sec_head(L['eyebrow'], e(L['h2']), e(L['lede']), 'live-h')}
+      <div class="lv-track" data-car>{slides}</div>
+      <div class="lv-foot"><p>{e(L['note'])}</p><a class="btn btn-primary" href="#quote">Plan my space {ARROW}</a></div>
+    </div>
+  </section>'''
+
 def sec_head(eb, h2, lede, hid=None):
     idattr = f' id="{hid}"' if hid else ''
     return f'<div class="sec-head"><div>{eyebrow(eb)}<h2 class="display"{idattr}>{h2}</h2></div><p class="lede">{lede}</p></div>'
@@ -672,6 +684,7 @@ def p_home():
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and what the free estimate includes.</p><div class="ctas"><a class="btn btn-primary" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call {BIZ['phone']}</a><a class="btn btn-ghost" href="/faq/">All questions {ARROW}</a></div></div>
     {faq_list(HOME_FAQ)}
   </div></section>
+  {live_section()}
   {quote_form()}'''
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
          'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1264958.',
