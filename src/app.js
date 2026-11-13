@@ -391,6 +391,39 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
   tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();
 });
 
+/* ---------------- chat widget: message form in a chat panel; no lead is lost ---------------- */
+(function(){const box=$('#chat');if(!box)return;
+  const crm=box.dataset.crm,hook=box.dataset.hook;
+  if(crm){/* CRM widget configured: load it instead of ours, when the browser is idle */
+    box.remove();const load=()=>{const s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id',crm);s.async=true;document.body.appendChild(s);};
+    ('requestIdleCallback' in window?requestIdleCallback:setTimeout)(load,2500);return;}
+  const btn=$('#chatBtn'),panel=$('#chatPanel'),form=$('#chatForm'),done=$('#chatDone'),err=$('#chatErr'),nm=$('#chatName'),ph=$('#chatPhone'),msg=$('#chatMsg');
+  const touch=matchMedia('(hover:none)').matches;
+  const open=on=>{panel.hidden=!on;box.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat with iTOP Pavers');
+    if(on&&!touch)setTimeout(()=>(form.hidden?btn:nm).focus(),60);};
+  btn.addEventListener('click',()=>open(panel.hidden));
+  $('#chatClose').addEventListener('click',()=>{open(false);btn.focus();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);btn.focus();}});
+  ph.addEventListener('input',()=>{const d=ph.value.replace(/\D/g,'').replace(/^1/,'').slice(0,10);ph.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d;});
+  try{const d=JSON.parse(sessionStorage.getItem('itop-chat')||'{}');nm.value=d.n||'';ph.value=d.p||'';msg.value=d.m||'';}catch(_){}
+  form.addEventListener('input',()=>{err.textContent='';try{sessionStorage.setItem('itop-chat',JSON.stringify({n:nm.value,p:ph.value,m:msg.value}));}catch(_){}});
+  const finish=html=>{form.hidden=true;done.hidden=false;done.innerHTML=html;try{sessionStorage.setItem('itop-chat','{}');}catch(_){}};
+  form.addEventListener('submit',e=>{e.preventDefault();
+    const name=nm.value.trim(),phone=ph.value,text=msg.value.trim(),bad=(el,m)=>{err.textContent=m;el.focus();return false;};
+    if($('#chatCo').value)return;                       /* bot trap */
+    if(!name)return bad(nm,'Please add your name.');
+    if(phone.replace(/\D/g,'').length!==10)return bad(ph,'Enter a 10-digit mobile number so we can reply.');
+    if(!text)return bad(msg,'Type a short message.');
+    const first=esc(name.split(' ')[0]),body=`Hi iTOP Pavers, this is ${name} (${phone}). ${text}`;
+    const manual=()=>finish(`<p class="chat-msg"><b>Almost there, ${first}.</b> Tap below to send your message to our office by text or email.</p><div class="chat-quick"><a href="sms:+19045259191?&body=${encodeURIComponent(body)}">Send as a text</a><a href="mailto:info@itoppavers.com?subject=${encodeURIComponent('Website chat from '+name)}&body=${encodeURIComponent(body)}">Send by email</a></div>`);
+    if(!hook){manual();return;}
+    const send=$('#chatSend');send.disabled=true;
+    fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,first_name:name.split(' ')[0],last_name:name.split(' ').slice(1).join(' '),phone,message:text,page:location.pathname,source:'website_chat'})})
+      .then(r=>{if(!r.ok)throw 0;finish(`<p class="chat-msg"><b>Thanks, ${first}.</b> Your message is with our crew. We’ll reply by text or call during business hours.</p>`);})
+      .catch(manual).finally(()=>{send.disabled=false;});
+  });
+})();
+
 /* ---------------- 3D backyard hero: explore panel (works on the static HTML; the 3D scene hooks in via heroApi) ---------------- */
 const heroApi={}; let curSpot=null;
 const explore=$('#explore');

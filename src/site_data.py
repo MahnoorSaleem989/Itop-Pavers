@@ -382,3 +382,8 @@ LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
                 dict(img='outdoor-kitchen-example', tag='Outdoor kitchen', h='Dinner, outside', t='Grill, counter space and seats that keep the cook in the conversation.'),
                 dict(img='pergola-example', tag='Pergola', h='Evenings in the shade', t='A pergola over the patio turns the hottest part of the day into the best part.'),
             ])
+
+# Chat widget (2026-11-13, user: "add the chat widget ... on this website too", matching the iTop Pools site).
+# Leave both empty and messages go out as a pre-filled text or email (no lead lost). TODO(client): set one of these.
+CHAT = dict(webhook='',          # URL that accepts a JSON POST {name, first_name, last_name, phone, message, page, source}
+            crm_widget_id='')    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours

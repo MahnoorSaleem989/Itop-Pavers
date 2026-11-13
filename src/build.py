@@ -211,6 +211,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {footer()}
 {LIGHTBOX if 'id="projGrid"' in main else ''}
 {js_data}
+{chat_widget()}
 <script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>
@@ -247,6 +248,28 @@ def live_section():
       <div class="lv-foot"><p>{e(L['note'])}</p><a class="btn btn-primary" href="#quote">Plan my space {ARROW}</a></div>
     </div>
   </section>'''
+
+def chat_widget():
+    return f'''<div class="chat" id="chat" data-hook="{e(CHAT['webhook'])}" data-crm="{e(CHAT['crm_widget_id'])}">
+  <div class="chat-p" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
+    <div class="chat-h"><span class="chat-av"><img src="/favicon.svg" alt="" width="24" height="24"></span><div><b id="chatTitle">iTOP Pavers</b><small>Our crew replies {e(BIZ['days'])}</small></div><button type="button" class="chat-x" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="chat-b">
+      <p class="chat-msg">Hi there. Questions about pavers, a patio or a free estimate? Send us a message and someone from our crew will get back to you.</p>
+      <div class="chat-quick"><a href="/get-a-quote/">Get a free estimate</a><a href="tel:{BIZ['phone_e164']}">Call {e(BIZ['phone'])}</a></div>
+      <form class="chat-f" id="chatForm" novalidate>
+        <div class="hp" aria-hidden="true"><label for="chatCo">Company</label><input id="chatCo" name="company" tabindex="-1" autocomplete="off"></div>
+        <label for="chatName">Your name</label><input id="chatName" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+        <label for="chatPhone">Mobile number</label><input id="chatPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
+        <label for="chatMsg">How can we help?</label><textarea id="chatMsg" name="message" rows="3"></textarea>
+        <p class="chat-err" id="chatErr" role="alert"></p>
+        <button type="submit" class="btn btn-primary" id="chatSend">Send message</button>
+        <p class="chat-fine">We’ll reply by text or call. Msg &amp; data rates may apply.</p>
+      </form>
+      <div class="chat-done" id="chatDone" hidden></div>
+    </div>
+  </div>
+  <button type="button" class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chatPanel" aria-label="Chat with iTOP Pavers"><svg class="chat-i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg><svg class="chat-i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>'''
 
 def sec_head(eb, h2, lede, hid=None):
     idattr = f' id="{hid}"' if hid else ''
