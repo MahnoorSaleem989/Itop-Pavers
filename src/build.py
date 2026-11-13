@@ -529,7 +529,7 @@ def page_hero(crumbs, eb, h1, lede, aside='', cls='', bg=None):
 
 def about_teaser():
     return f'''<section class="about-t" aria-labelledby="about-h"><div class="wrap about-in">
-      <figure class="about-ph"><img src="/img/fabio-sm.webp" alt="{e(BIZ['manager'])}, manager of iTOP Pavers" loading="lazy" decoding="async" width="720" height="720"><figcaption><b>{e(BIZ['manager'].split()[0])}</b><span>Manager, iTOP Pavers</span><small>{ic('i-shield')}Licensed · {BIZ['licence']}</small></figcaption></figure>
+      <figure class="about-ph"><img src="{img('fabio')}" alt="{e(BIZ['manager'])}, manager of iTOP Pavers" loading="lazy" decoding="async" width="720" height="720"><figcaption><b>{e(BIZ['manager'].split()[0])}</b><span>Manager, iTOP Pavers</span><small>{ic('i-shield')}Licensed · {BIZ['licence']}</small></figcaption></figure>
       <div>{eyebrow('About iTOP Pavers')}<h2 class="display" id="about-h">A local crew led by a builder.</h2>
         <p class="lede">{e(ABOUT['intro'])}</p>
         <ul class="ticks"><li>Licensed Florida contractor {BIZ['licence']}</li><li>{BIZ['experience']} building outdoor spaces</li><li>Pools, pavers and screen enclosures from one team</li></ul>
@@ -801,7 +801,7 @@ def p_projects():
 
 def p_about():
     crumbs = [('Home', '/'), ('About', '/about/')]
-    aside = f'<figure class="phero-ph portrait"><img src="/img/fabio.webp" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>{e(BIZ["manager"])} · Manager</figcaption></figure>'
+    aside = f'<figure class="phero-ph portrait"><img src="{img('fabio', False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>{e(BIZ["manager"])} · Manager</figcaption></figure>'
     main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed paver contractor led by a builder',
                      f'iTOP Pavers is a licensed Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
     story = ''.join(f'<p>{e(p)}</p>' for p in ABOUT['story'])

@@ -1,7 +1,7 @@
 """Watermark the client's own job photos (client request 2026-11-13: competitors were copying them).
 
 Untouched originals live in assets/photos/_orig/. This script always reads from there, so running it
-again never stacks a second watermark. Every photo in this folder is marked (job photos, example-design and lifestyle photos, the portrait).
+again never stacks a second watermark. Every photo in this folder is marked (job photos, example-design and lifestyle photos), except the owner's portrait (SKIP).
 Tremron product images live in assets/pavers and are not touched.
 
     python assets/photos/watermark.py
@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 from site_data import PROJ  # noqa: E402
 
 EXTRA = []  # add file stems of new client photos here if they are not in PROJ
+SKIP = {'fabio'}  # the owner's portrait stays clean (user, 2026-11-13)
 FONT = next((f for f in ('C:/Windows/Fonts/seguisb.ttf', 'C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf',
                          '/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
              if pathlib.Path(f).exists()), None)
@@ -70,6 +71,10 @@ def main():
     stems = sorted({f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in HERE.glob('*.webp')} | {f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in ORIG.glob('*.webp')} | set(EXTRA))
     n = 0
     for stem in stems:
+        if stem in SKIP:
+            for name in (f'{stem}.webp', f'{stem}-sm.webp'):  # restore the clean original if it was marked before
+                if (ORIG / name).exists(): shutil.copy2(ORIG / name, HERE / name)
+            continue
         for name in (f'{stem}.webp', f'{stem}-sm.webp'):
             live, keep = HERE / name, ORIG / name
             if not keep.exists():
