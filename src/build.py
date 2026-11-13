@@ -32,7 +32,9 @@ APP = read('src/app.js')
 VER = hashlib.md5((CSS + APP).encode()).hexdigest()[:8]
 def ic(n, cls=''): return f'<svg{" class=" + Q + cls + Q if cls else ""} aria-hidden="true"><use href="#{n}"/></svg>'
 ARROW = ic('i-arrow')
-def img(name, sm=True): return f'/img/{name}{"-sm" if sm else ""}.webp'
+# photo URLs carry a hash of the photo folder, so browsers refetch as soon as photos change (e.g. new watermarks)
+IMGV = hashlib.md5(b''.join(f.read_bytes() for f in sorted((R / 'assets' / 'photos').glob('*.webp')))).hexdigest()[:8]
+def img(name, sm=True): return f'/img/{name}{"-sm" if sm else ""}.webp?v={IMGV}'
 def tex(cid, col, t=False): return f'/img/pavers/{cid}-{col}{"-t" if t else ""}.webp'
 def svc_url(s): return f'/services/{s["slug"]}/'
 PAVERS = [s for s in SERVICES if s['group'] == 'Pavers']
@@ -578,7 +580,7 @@ def hero_stats():
 
 def js_data(proj=True, styles=False, hero=False):
     d = {}
-    if proj: d['proj'] = PROJ
+    if proj: d['proj'] = PROJ; d['imgv'] = IMGV
     if styles: d['colls'] = COLLS; d['bord'] = BORD; d['patn'] = PAT_NAMES
     if hero: d['hero'] = [dict(img=a, full=b, t=c, q=q, title=t, sub=s) for a, b, c, q, t, s in HERO_SLIDES]
     return d

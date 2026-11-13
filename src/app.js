@@ -161,7 +161,7 @@ if(grid){
     const f=b.dataset.f;tiles.forEach(t=>{t.hidden=!(f==='All'||t.dataset.f===f);t.classList.toggle('big',f==='All'&&t.dataset.i==='0'&&t.dataset.big!=='0');});});
   tiles.forEach(t=>{if(!t.classList.contains('big'))t.dataset.big='0';});
   const lb=$('#lightbox'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); let cur=[], lbI=0, from=null;
-  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp`;lbImg.alt=t.dataset.title+' by iTOP Pavers';
+  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp${DATA.imgv?'?v='+DATA.imgv:''}`;lbImg.alt=t.dataset.title+' by iTOP Pavers';
     lbCap.innerHTML=`<small>${esc(t.dataset.f)} · ${lbI+1} / ${cur.length}</small><b>${esc(t.dataset.title)}</b><span>${esc(t.dataset.sub)}</span>`;};
   const open=t=>{from=document.activeElement;cur=visible();show(cur.indexOf(t));lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();};
   const close=()=>{lb.hidden=true;document.documentElement.classList.remove('lock');from&&from.focus();};
