@@ -1,8 +1,8 @@
 """Watermark the client's own job photos (client request 2026-11-13: competitors were copying them).
 
 Untouched originals live in assets/photos/_orig/. This script always reads from there, so running it
-again never stacks a second watermark. Only real iTOP job photos are marked (every image in PROJ, plus
-anything listed in EXTRA); Tremron product photos and "Example design" images are not the client's to mark.
+again never stacks a second watermark. Every photo in this folder is marked (job photos, example-design and lifestyle photos, the portrait).
+Tremron product images live in assets/pavers and are not touched.
 
     python assets/photos/watermark.py
 then rebuild:  python src/build.py
@@ -47,8 +47,8 @@ def mark(src: pathlib.Path, dst: pathlib.Path):
     text = 'itoppavers.com'
     tw = int(ImageDraw.Draw(im).textlength(text, font=font))
     bw, bh = max(lw, tw), lg.height + int(fs * 1.6)
-    pad = int(W * .03)
-    x0, y0 = W - pad - bw, H - pad - bh
+    # keep the corner mark inside the area that survives the site's crops (16:10 slides, 4:3 cards)
+    x0, y0 = W - int(W * .085) - bw, H - int(H * .075) - bh
     layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
     layer.alpha_composite(lg, (x0 + bw - lw, y0))
     ImageDraw.Draw(layer).text((x0 + bw - tw, y0 + lg.height + int(fs * .35)), text, font=font, fill=(255, 255, 255, 255))
@@ -57,16 +57,17 @@ def mark(src: pathlib.Path, dst: pathlib.Path):
     shadow = Image.new('RGBA', im.size, (8, 14, 28, 0)); shadow.putalpha(a.filter(ImageFilter.GaussianBlur(max(2, W // 300))).point(lambda v: int(v * .45)))
     layer.putalpha(a.point(lambda v: int(v * .72)))
     im.alpha_composite(shadow); im.alpha_composite(layer)
-    if not src.stem.endswith('-sm'):  # full-size files (the ones worth stealing): faint centred mark that can't be cropped off
+    if True:  # every size: faint centred mark, survives any crop (square phone slides, 2:1 hero tiles) and can't be cropped off
         cw = int(W * .34); c = LOGO.resize((cw, int(LOGO.height * cw / LOGO.width)), Image.LANCZOS)
-        c = Image.merge('RGBA', (*Image.new('RGB', c.size, (255, 255, 255)).split(), c.getchannel('A').point(lambda v: int(v * .2))))  # white silhouette
+        c = Image.merge('RGBA', (*Image.new('RGB', c.size, (255, 255, 255)).split(), c.getchannel('A').point(lambda v: int(v * .24))))  # white silhouette
         im.alpha_composite(c, ((W - cw) // 2, (H - c.height) // 2))
     im.convert('RGB').save(dst, quality=82, method=6)
 
 
 def main():
     ORIG.mkdir(exist_ok=True)
-    stems = sorted({p['img'] for p in PROJ} | set(EXTRA))
+    # every photo the site publishes from this folder (user, 2026-11-13: "water marks on all photos")
+    stems = sorted({f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in HERE.glob('*.webp')} | {f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in ORIG.glob('*.webp')} | set(EXTRA))
     n = 0
     for stem in stems:
         for name in (f'{stem}.webp', f'{stem}-sm.webp'):
