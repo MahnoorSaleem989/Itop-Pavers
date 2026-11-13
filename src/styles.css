@@ -1509,7 +1509,6 @@ section{padding-block:clamp(72px,8.5vw,120px)}
 .phx-tile:hover span{opacity:1}
 @keyframes phxDrift{to{transform:translateX(-50%)}}
 @keyframes phxLay{from{opacity:0;transform:translateZ(220px) rotateZ(4deg)}to{opacity:1;transform:none}}
-.phx-field:hover .phx-row{animation-play-state:paused}
 .phx-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,#0c1527 0%,rgba(12,21,39,.94) 26%,rgba(12,21,39,.6) 44%,rgba(12,21,39,0) 64%),
              linear-gradient(0deg,rgba(12,21,39,.9) 0%,rgba(12,21,39,0) 30%),
@@ -1782,3 +1781,14 @@ footer .hours dd{white-space:nowrap}
 /* 3D yard: soft photographic vignette over the render */
 .hero3d.yard .h3d-stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;height:auto;background:radial-gradient(120% 95% at 50% 45%,transparent 58%,rgba(8,14,28,.32) 100%)}
 .hero3d.yard .h3d-stage::before{display:none}
+
+/* hero photo field motion fixes (2026-11-13, "images don't move properly"):
+   - no pause on hover (the field covers the whole hero, so the mouse froze it)
+   - trailing gap so each row is exactly two identical halves: the -50% loop is seamless (it jumped ~7px)
+   - lighter for the browser: GPU-friendly rows, no per-tile shadows inside the 3D plane, slightly livelier pace */
+.phx-row{padding-right:14px;will-change:transform;backface-visibility:hidden;animation-duration:110s}
+.phx-row:nth-child(even){animation-duration:128s}
+.phx-row:nth-child(3){animation-duration:140s}
+.phx-tile{box-shadow:none}
+.phx-tile span{display:none}
+@media (max-width:980px){.phx-row{padding-right:9px}}
