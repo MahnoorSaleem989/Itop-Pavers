@@ -1680,3 +1680,7 @@ small,.fd-note,.map-note{letter-spacing:0}
 /* home FAQ on warm stone (2026-11-13: "too much blue at the bottom") */
 .faq-sand{background:#f4efe7!important}
 .faq-sand .qa{background:#fff}
+
+/* footer: the big bottom padding only exists to clear the phone quick-action bar (2026-11-13, "extra space") */
+footer{padding-bottom:40px}
+@media (max-width:760px){footer{padding-bottom:104px}}
