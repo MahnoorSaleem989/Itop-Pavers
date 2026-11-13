@@ -365,7 +365,7 @@ TOUR_END = dict(h='Your backyard, built by one crew.',
 # Home hero (2026-11-13): real job photos laid like a paver field in perspective; the 3D yard moved further down.
 HERO = dict(eyebrow='Paver contractor · Northeast Florida',
             lede='Paver patios, driveways, pool decks and complete outdoor living across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you and built by our own crew.',
-            cta2='Tour a yard in 3D')
+            cta2='See it in 3D')
 STUDIO = dict(eyebrow='3D yard tour', h2='Walk through a finished backyard.',
               lede='Patio, pool deck, outdoor kitchen and fire pit: see how the pieces fit together. Drag to look around, or keep scrolling to tour each feature.')
 
@@ -387,3 +387,7 @@ LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
 # Leave both empty and messages go out as a pre-filled text or email (no lead lost). TODO(client): set one of these.
 CHAT = dict(webhook='',          # URL that accepts a JSON POST {name, first_name, last_name, phone, message, page, source}
             crm_widget_id='')    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours
+
+# 3D yard as part of the paver picker (2026-11-13): the patio repaints with the chosen collection, colour, pattern and border.
+YARD = dict(eyebrow='See it in a backyard', h='Your pavers, laid in a real yard.',
+            text='Choose a collection, colour and pattern above and the patio updates in 3D. Drag to look around, switch from day to night, or tap a feature to fly to it.')

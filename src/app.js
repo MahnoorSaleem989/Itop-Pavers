@@ -265,7 +265,10 @@ if(sxColls&&design){
     const bTex=design.border.tex?texSrc(design.border.tex[0],design.border.tex[1]):texSrc(c.id,design.color[0]);
     Promise.all([paveePalette(texSrc(c.id,design.color[0])),paveePalette(bTex)]).then(([pal,bpal])=>{if(tok!==drawTok)return;
       if(stage.classList.contains('mpat'))paveDraw(sxPat,{kind:design.pat,units:c.units,pal,surface:c.surface,span:paveSpan(c),border:{pal:bpal,depth:8}});
-      sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,surface:c.surface,span:paveSpan(c,true),border:null}));});};
+      sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,surface:c.surface,span:paveSpan(c,true),border:null}));
+      const avg=P=>{let r=0,g=0,b=0;P.forEach(q=>{r+=q[0];g+=q[1];b+=q[2];});const n=P.length||1,h=v=>Math.round(v/n).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(b);};
+      const k3={h45:'h45',h90:'h90',herr:'h90',basket:'basket'}[design.pat]||'bond', args=[avg(pal),avg(bpal),k3];
+      if(heroApi.pavers)heroApi.pavers(...args);else heroApi.pending=args;});};
   let patsFor=null;
   const render=()=>{
     const c=design.coll,col=design.color;if(!c.pats.includes(design.pat))design.pat=c.pats[0];
@@ -454,7 +457,6 @@ function no3d(){document.documentElement.classList.add('no3d');const h3=$('.hero
 const canvases3d=$$('canvas[data-3d]');
 if(canvases3d.length){
   let gl=false; try{const t=document.createElement('canvas');gl=!!(t.getContext('webgl')||t.getContext('experimental-webgl'));}catch(_){}
-  if(gl&&!reduce){const h=$('.hero3d');h&&h.classList.add('tour-on');}
   if(!gl)no3d();
   else{let loaded=false;const load=()=>{if(loaded)return;loaded=true;const s=document.createElement('script');s.src='/assets/vendor/three.min.js';s.async=true;
       s.onload=()=>{try{run3D();document.documentElement.classList.add('has3d');requestAnimationFrame(onScroll);}catch(err){no3d();}};s.onerror=no3d;document.head.appendChild(s);};
@@ -651,7 +653,15 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   [[-10.6,13.6,-9.3,-.6],[-10.6,PX0-C,-.6,PZ1+C],[PX1+C,13.6,-.6,PZ1+C],[-10.6,13.6,PZ1+C,7.25]].forEach(([a,b,c,d])=>addBox(scene,b-a,.14,d-c,M.base,(a+b)/2,-.05,(c+d)/2,false));
   const ord=it=>(it.z+9)*.085+Math.abs(it.x-1)*.028;
   const fields=[[-10,13,-9,PZ0-C],[-10,PX0-C,PZ0-C,PZ1+C],[PX1+C,13,PZ0-C,PZ1+C],[-10,13,PZ1+C,6.6]].map(([a,b,c,d])=>PaverField(scene,{x0:a,x1:b,z0:c,z1:d,u:.3,h:.18,order:ord,y:.02}));
-  fields.forEach(f=>f.build('h45','#cdbb9c',.25));
+  /* the patio shows the paver picker's choice (collection colour, pattern, border) */
+  let yardKind='h45';
+  heroApi.pavers=(hex,borderHex,kind)=>{
+    if(kind!==yardKind){yardKind=kind;fields.forEach(f=>{f.build(kind,hex,0,true);f.start=performance.now();});}
+    else fields.forEach(f=>f.recolor(hex));
+    M.border.color.set(borderHex).convertSRGBToLinear();st.kick();};
+  const pp=heroApi.pending; if(pp){yardKind=pp[2];}
+  fields.forEach(f=>f.build(yardKind,pp?pp[0]:'#cdbb9c',.25));
+  if(pp)M.border.color.set(pp[1]);
   soldierRing(scene,[{axis:'x',x0:-10.6,x1:13.6,z:6.9},{axis:'z',z0:-9,z1:6.6,x:-10.3},{axis:'z',z0:-9,z1:6.6,x:13.3}],.3,.2,M.border,.02);
   (function(){const g=new T.BoxGeometry(.58,.24,.4),g2=new T.BoxGeometry(.4,.24,.58),list=[];
     for(let x=PX0-C+.3;x<PX1+C;x+=.6){list.push([g,x,PZ0-C/2]);list.push([g,x,PZ1+C/2]);}
@@ -746,7 +756,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   st.onResize=(w,h)=>{
     const was=narrow; narrow=w<720||innerWidth<=980;
     cam.fov=narrow?(tourOn?44:38):33;
-    if(!narrow){const k=.44;cam.aspect=w*(1+k)/h;cam.setViewOffset(w*(1+k),h,0,0,w,h);}
+    if(!narrow){cam.aspect=w/h;cam.clearViewOffset();}
     else if(tourOn){const k=.36;cam.aspect=w/(h*(1+k));cam.setViewOffset(w,h*(1+k),0,h*k,w,h);}
     else{cam.aspect=w/h;cam.clearViewOffset();}
     cam.updateProjectionMatrix();
@@ -806,7 +816,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     pinEls.forEach((el,i)=>{const s=SPOTS[i];pv.set(...s.pos).project(cam);const x=(pv.x+1)/2*st.w,y=(1-pv.y)/2*st.h;
       const cr=canvas.getBoundingClientRect(),er=explore.getBoundingClientRect(),under=!narrow&&x+cr.left>er.left-24&&y+cr.top>er.top-24;
       const onS=pv.z<1&&x>20&&x<st.w-20&&y>20&&y<st.h-20;
-      const show=touring?chap===i+1&&onS:introDone&&!under&&onS&&(narrow?!tourOn||y<st.h*.42:x>st.w*.53||spot);
+      const show=touring?chap===i+1&&onS:introDone&&!under&&onS&&true;
       el.classList.toggle('off',!show);if(show)el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;});
   }
 

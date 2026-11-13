@@ -430,6 +430,32 @@ def quote_form(h='h2'):
     </div>
   </section>'''
 
+def yard3d_block():
+    spots = ''.join(f'<li><button type="button" data-spot="{s["id"]}" data-type="{e(s["type"])}" data-text="{e(s["text"])}"><span class="n">{i + 1}</span>{e(s["name"])}</button></li>' for i, s in enumerate(HERO_SPOTS))
+    return f'''<div class="hero3d yard" id="yard3d" role="group" aria-labelledby="yard-h">
+      <div class="yard-head"><div>{eyebrow(YARD['eyebrow'])}<h3 class="yard-title" id="yard-h">{e(YARD['h'])}</h3></div><p>{e(YARD['text'])}</p></div>
+      <div class="h3d-pin">
+    <div class="h3d-stage" id="heroStage">
+      <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" loading="lazy" decoding="async"></picture>
+      <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
+      <div class="pins" id="heroPins"></div>
+      <div class="h3d-chips" aria-label="3D view"><span class="live"><i></i>Live 3D</span><div class="cam" id="camChips" role="group" aria-label="Camera"><button type="button" data-cam="aerial" aria-pressed="true">Aerial</button><button type="button" data-cam="patio" aria-pressed="false">Patio</button><button type="button" data-cam="pool" aria-pressed="false">Pool deck</button></div></div>
+      <button class="exit-view" id="exitView" type="button" hidden>{ic('i-right')}Back to whole yard<kbd>Esc</kbd></button>
+    </div>
+    <aside class="h3d-explore" id="explore" aria-label="Explore the 3D backyard">
+      <div class="ex-head"><p class="ex-title">Explore the yard</p>
+        <div class="seg" role="group" aria-label="Lighting"><button type="button" data-tod="0" aria-pressed="true">{ic('i-sun')}Day</button><button type="button" data-tod=".58" aria-pressed="false">Sunset</button><button type="button" data-tod="1" aria-pressed="false">{ic('i-moon')}Night</button></div></div>
+      <ul class="ex-list" id="exList">{spots}</ul>
+      <div class="ex-detail" id="exDetail" aria-live="polite">
+        <div class="ex-nav"><button class="ex-back" type="button" id="exBack">{ic('i-right')}Whole yard</button><button class="ex-next" type="button" id="exNext">Next {ic('i-right')}</button></div>
+        <p class="ex-h" id="exTitle"></p><p id="exText"></p>
+        <a class="btn btn-primary" href="#quote" id="exCta">Price this feature {ARROW}</a>
+      </div>
+      <div class="ex-foot"><span>{ic('i-drag')}Drag to look around</span><a href="#studio">Change pavers {ic('i-down')}</a></div>
+    </aside>
+      </div>
+    </div>'''
+
 def styles_explorer(h='h2', hid='sx-h'):
     c0 = COLLS[0]; col0 = c0['c'][0]
     chk = lambda on: f'aria-checked="{str(on).lower()}" tabindex="{0 if on else -1}"'
@@ -442,7 +468,7 @@ def styles_explorer(h='h2', hid='sx-h'):
     return f'''<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
       <div class="sec-head"><div>{eyebrow('Paver styles · 3D')}<{h} class="display" id="{hid}">Choose your pavers.</{h}></div>
-        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour and an installation pattern, see it laid to scale with your border, then add it to your estimate.</p></div>
+        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour and an installation pattern, see it laid to scale with your border, then see it laid in a backyard and add it to your estimate.</p></div>
       <div class="sx">
         <div class="sx-stage mpat">
           <figure class="sx-tex"><img id="sxTex" src="{tex(c0['id'], col0[0])}" alt="{e(c0['name'])} pavers in {e(col0[1])}, close-up" decoding="async" loading="lazy"></figure>
@@ -470,6 +496,7 @@ def styles_explorer(h='h2', hid='sx-h'):
           <p class="studio-note">Product photos, sizes and pattern names from Tremron. Pattern previews are drawn to scale; colours vary by batch and screen, and your final choice is confirmed with real samples before installation.</p>
         </div>
       </div>
+      {yard3d_block()}
     </div>
   </section>'''
 
@@ -643,44 +670,8 @@ def p_home():
       </div>
     </div>
   </section>'''
-    main = f'''<section class="hero3d" id="yard3d" aria-labelledby="h3d-h">
-    <div class="h3d-pin">
-    <div class="h3d-stage" id="heroStage">
-      <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" loading="lazy" decoding="async"></picture>
-      <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
-      <div class="pins" id="heroPins"></div>
-      <div class="h3d-chips" aria-label="3D view"><span class="live"><i></i>Live 3D</span><div class="cam" id="camChips" role="group" aria-label="Camera"><button type="button" data-cam="aerial" aria-pressed="true">Aerial</button><button type="button" data-cam="patio" aria-pressed="false">Patio</button><button type="button" data-cam="pool" aria-pressed="false">Pool deck</button></div></div>
-      <button class="exit-view" id="exitView" type="button" hidden>{ic('i-right')}Back to whole yard<kbd>Esc</kbd></button>
-    </div>
-    <div class="h3d-shade" aria-hidden="true"></div>
-    <div class="wrap h3d-grid">
-      <div class="h3d-copy">
-        {eyebrow(STUDIO['eyebrow'])}
-        <h2 id="h3d-h" class="display h3d-title">{e(STUDIO['h2'])}</h2>
-        <p class="lede">{e(STUDIO['lede'])}</p>
-        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Choose your pavers {ic('i-down')}</a></div>
-      </div>
-    </div>
-    <aside class="h3d-explore" id="explore" aria-label="Explore the 3D backyard">
-      <div class="ex-head"><p class="ex-title">Explore the yard</p>
-        <div class="seg" role="group" aria-label="Lighting"><button type="button" data-tod="0" aria-pressed="true">{ic('i-sun')}Day</button><button type="button" data-tod=".58" aria-pressed="false">Sunset</button><button type="button" data-tod="1" aria-pressed="false">{ic('i-moon')}Night</button></div></div>
-      <ul class="ex-list" id="exList">{spots}</ul>
-      <div class="ex-detail" id="exDetail" aria-live="polite">
-        <div class="ex-nav"><button class="ex-back" type="button" id="exBack">{ic('i-right')}Whole yard</button><button class="ex-next" type="button" id="exNext">Next {ic('i-right')}</button></div>
-        <p class="ex-h" id="exTitle"></p><p id="exText"></p>
-        <a class="btn btn-primary" href="#quote" id="exCta">Price this feature {ARROW}</a>
-      </div>
-      <div class="ex-foot"><span>{ic('i-drag')}Drag to look around</span><a href="#studio">Choose your pavers {ic('i-down')}</a></div>
-    </aside>
-    <ol class="tour-caps" id="tourCaps" aria-label="Tour of the 3D yard">{caps}</ol>
-    <p class="tour-hint" aria-hidden="true">{e(TOUR_HINT)}<span></span></p>
-    <div class="tour-bar" aria-hidden="true"><i></i></div>
-    </div>
-  
-  </section>'''
     main = f'''{hero}
   {services_section()}
-  {main}
   {finder_section()}
   {styles_explorer()}
   <section id="projects" class="light" aria-labelledby="proj-h">
