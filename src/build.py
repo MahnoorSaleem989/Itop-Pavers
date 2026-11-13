@@ -34,6 +34,7 @@ def ic(n, cls=''): return f'<svg{" class=" + Q + cls + Q if cls else ""} aria-hi
 ARROW = ic('i-arrow')
 # photo URLs carry a hash of the photo folder, so browsers refetch as soon as photos change (e.g. new watermarks)
 IMGV = hashlib.md5(b''.join(f.read_bytes() for f in sorted((R / 'assets' / 'photos').glob('*.webp')))).hexdigest()[:8]
+ICONV = hashlib.md5(b''.join((R / 'assets' / 'brand' / f).read_bytes() for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'))).hexdigest()[:8]
 def img(name, sm=True): return f'/img/{name}{"-sm" if sm else ""}.webp?v={IMGV}'
 def tex(cid, col, t=False): return f'/img/pavers/{cid}-{col}{"-t" if t else ""}.webp'
 def svc_url(s): return f'/services/{s["slug"]}/'
@@ -94,8 +95,8 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{U(og_img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iTOP Pavers, paver contractor in Northeast Florida">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{U(og_img)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.svg?v={ICONV}" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v={ICONV}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={ICONV}"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VER}">
