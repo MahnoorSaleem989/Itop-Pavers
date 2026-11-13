@@ -12,11 +12,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let DATA={}; try{const n=$('#site-data');if(n)DATA=JSON.parse(n.textContent);}catch(_){}
 const COLLS=DATA.colls||[], BORD=DATA.bord||[];
 const texSrc=(cid,col,t)=>`/img/pavers/${cid}-${col}${t?'-t':''}.webp`;
-const design=COLLS.length?{coll:COLLS[0],color:COLLS[0].c[0],border:BORD[0],used:false}:null;
-const designText=()=>design?`${design.coll.name} · ${design.color[1]} · ${design.border.name} border`:'';
+const design=COLLS.length?{coll:COLLS[0],color:COLLS[0].c[0],border:BORD[0],pat:(COLLS[0].pats||[])[0],used:false}:null;
+const designText=()=>design?`${design.coll.name} · ${design.color[1]}${design.pat&&DATA.patn?` · ${DATA.patn[design.pat]}`:''} · ${design.border.name} border`:'';
 const sx3d={};
-try{const s=sessionStorage.getItem('itop-design');if(s&&design){const d=JSON.parse(s);const c=COLLS.find(x=>x.id===d.c);if(c){design.coll=c;design.color=c.c.find(x=>x[0]===d.col)||c.c[0];design.border=BORD.find(b=>b.id===d.b)||BORD[0];design.used=!!d.u;}}}catch(_){}
-const saveDesign=()=>{try{sessionStorage.setItem('itop-design',JSON.stringify({c:design.coll.id,col:design.color[0],b:design.border.id,u:design.used}));}catch(_){}};
+try{const s=sessionStorage.getItem('itop-design');if(s&&design){const d=JSON.parse(s);const c=COLLS.find(x=>x.id===d.c);if(c){design.coll=c;design.color=c.c.find(x=>x[0]===d.col)||c.c[0];design.border=BORD.find(b=>b.id===d.b)||BORD[0];design.pat=d.p||design.pat;design.used=!!d.u;}}}catch(_){}
+const saveDesign=()=>{try{sessionStorage.setItem('itop-design',JSON.stringify({c:design.coll.id,col:design.color[0],b:design.border.id,p:design.pat,u:design.used}));}catch(_){}};
 
 /* ---------------- paver pattern thumbnails (canvas[data-pat]) ---------------- */
 function layout(kind,x0,x1,y0,y1){
@@ -177,32 +177,125 @@ if($('#towns')){
   $$('#towns li, #map .town').forEach(el=>{const n=el.dataset.town;['mouseenter','focus'].forEach(ev=>el.addEventListener(ev,()=>hl(n,true)));['mouseleave','blur'].forEach(ev=>el.addEventListener(ev,()=>hl(n,false)));});
 }
 
+/* ---------------- installation patterns drawn to scale (2D canvas, sizes in inches) ---------------- */
+const PATN=DATA.patn||{};
+const mkRnd=s=>()=>((s=(s*16807)%2147483647)/2147483647);
+/* rects [x,y,w,h] covering [x0,x1]x[y0,y1] (inches) for a pattern made of the collection's real units */
+function paveRects(kind,units,x0,y0,x1,y1,seed){
+  const r=mkRnd(seed||7),out=[];
+  if(kind==='rb'){const u=units[units.length-1],L=Math.max(...u),S=Math.min(...u);
+    for(let y=Math.floor(y0/S)*S,i=0;y<y1;y+=S,i++){const off=((Math.round(y/S)%2)+2)%2*L/2;for(let x=Math.floor(x0/L)*L-off;x<x1;x+=L)out.push([x,y,L,S]);}}
+  else if(kind==='stack'||kind==='diag'){const u=units.find(u=>u[0]===u[1])||units[0];
+    for(let y=Math.floor(y0/u[1])*u[1];y<y1;y+=u[1])for(let x=Math.floor(x0/u[0])*u[0];x<x1;x+=u[0])out.push([x,y,u[0],u[1]]);}
+  else if(kind==='rr'){/* rows share the dimension every unit has; lengths vary at random */
+    const S=units[0].find(d=>units.every(u=>u.includes(d))),Ls=units.map(u=>u[0]===S?u[1]:u[0]),mx=Math.max(...Ls);
+    for(let y=Math.floor(y0/S)*S;y<y1;y+=S){let x=x0-r()*mx,last=-1;while(x<x1){let k=Math.floor(r()*Ls.length);if(k===last)k=(k+1)%Ls.length;last=k;out.push([x,y,Ls[k],S]);x+=Ls[k];}}}
+  else if(kind==='herr'||kind==='h90'||kind==='h45'){/* lattice (a,a),(2a,-2a); H brick at 0,0 and V brick at 0,a (verified tiling) */
+    const u=units.find(u=>Math.max(...u)===2*Math.min(...u))||units[0],a=Math.min(...u),R=Math.ceil(Math.max(Math.abs(x0),Math.abs(x1),Math.abs(y0),Math.abs(y1))/a)+4;
+    for(let i=-2*R;i<=2*R;i++)for(let j=-R;j<=R;j++){const ox=(i+2*j)*a,oy=(i-2*j)*a;
+      if(ox>x1+3*a||ox<x0-3*a||oy>y1+3*a||oy<y0-3*a)continue;out.push([ox,oy,2*a,a]);out.push([ox,oy+a,a,2*a]);}}
+  else if(kind==='basket'){const u=units[0],a=Math.min(...u),b=2*a;
+    for(let by=Math.floor(y0/b);by*b<y1;by++)for(let bx=Math.floor(x0/b);bx*b<x1;bx++){const x=bx*b,y=by*b;
+      if(((bx+by)%2+2)%2===0){out.push([x,y,b,a]);out.push([x,y+a,b,a]);}else{out.push([x,y,a,b]);out.push([x+a,y,a,b]);}}}
+  else if(kind==='ashlar'){/* greedy packing on a 12 in module with 12x12, 12x24, 24x12 and 24x24 units: never leaves a gap */
+    const m=12,cw=Math.ceil((x1-x0)/m)+1,ch=Math.ceil((y1-y0)/m)+1,g=new Uint8Array(cw*ch),opts=[];
+    units.forEach(u=>{opts.push([u[0]/m,u[1]/m]);if(u[0]!==u[1])opts.push([u[1]/m,u[0]/m]);});
+    const fits=(x,y,w,h)=>{for(let b=0;b<h;b++)for(let a=0;a<w;a++){const X=x+a,Y=y+b;if(X<cw&&Y<ch&&g[Y*cw+X])return false;}return true;};
+    for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){if(g[y*cw+x])continue;
+      const o=opts.map(v=>[v,r()]).sort((p,q)=>p[1]-q[1]).map(v=>v[0]);let pick=[1,1];for(const v of o){if(fits(x,y,v[0],v[1])){pick=v;break;}}
+      for(let b=0;b<pick[1];b++)for(let a=0;a<pick[0];a++){const X=x+a,Y=y+b;if(X<cw&&Y<ch)g[Y*cw+X]=1;}
+      out.push([x0+x*m,y0+y*m,pick[0]*m,pick[1]*m]);}}
+  return out;
+}
+/* colour palette sampled from the real Tremron product photo (skips the dark joint lines) */
+const palCache={};
+function paveePalette(src){
+  if(palCache[src])return palCache[src];
+  return palCache[src]=new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=20;const g=c.getContext('2d');
+    g.drawImage(im,0,0,20,20);const d=g.getImageData(0,0,20,20).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2],.3*d[i]+.59*d[i+1]+.11*d[i+2]]);
+    px.sort((a,b)=>a[3]-b[3]);res(px.slice(Math.floor(px.length*.18),Math.floor(px.length*.97)));};im.onerror=()=>res([[205,187,156,180]]);im.src=src;});
+}
+let _noise=null;function noiseTile(){if(_noise)return _noise;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),d=g.createImageData(96,96);
+  for(let i=0;i<d.data.length;i+=4){const v=128+(Math.random()-.5)*90;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}g.putImageData(d,0,0);return _noise=c;}
+/* draw a pattern: o={kind,units,pal,surface,span (inches across),border:{pal,depth}|null} */
+function paveDraw(cv,o){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  const k=w/o.span,W=w/k,H=h/k,joint=Math.max(.9,k*.22),pillow=o.surface==='Pillow top',rad=pillow?Math.min(k*.7,5):Math.min(k*.18,1.6);
+  g.fillStyle='#6f675d';g.fillRect(0,0,w,h);
+  const r=mkRnd(13),bd=o.border?o.border.depth:0;
+  const paver=(x,y,pw,ph,pal)=>{const c=pal[Math.floor(r()*pal.length)],f=.92+r()*.16;
+    const X=x*k+joint/2,Y=y*k+joint/2,PW=pw*k-joint,PH=ph*k-joint;if(PW<=0||PH<=0)return;
+    g.fillStyle=`rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
+    g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.fill();
+    const lw=Math.max(1,k*(pillow?.32:.16));g.fillStyle='rgba(255,255,255,.16)';g.fillRect(X+rad*.5,Y,PW-rad,lw);g.fillRect(X,Y+rad*.5,lw,PH-rad);
+    g.fillStyle='rgba(0,0,0,.2)';g.fillRect(X+rad*.5,Y+PH-lw,PW-rad,lw);g.fillRect(X+PW-lw,Y+rad*.5,lw,PH-rad);};
+  /* field */
+  g.save();g.beginPath();g.rect(bd*k,bd*k,(W-2*bd)*k,(H-2*bd)*k);g.clip();
+  const rot=o.kind==='h45'||o.kind==='diag';
+  if(rot){const cx=W/2,cy=H/2,D=Math.hypot(W,H)/2+24;g.translate(cx*k,cy*k);g.rotate(Math.PI/4);
+    paveRects(o.kind==='h45'?'h90':'stack',o.units,-D,-D,D,D).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal));}
+  else paveRects(o.kind,o.units,0,0,W,H).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal));
+  g.restore();
+  /* soldier-course border: 4x8 units standing perpendicular to each edge */
+  if(o.border){const bp=o.border.pal,s=4;
+    for(let x=0;x<W;x+=s){paver(x,0,s,bd,bp);paver(x,H-bd,s,bd,bp);}
+    for(let y=bd;y<H-bd;y+=s){paver(0,y,bd,s,bp);paver(W-bd,y,bd,s,bp);}}
+  /* fine surface grain */
+  g.globalAlpha=pillow?.16:.11;g.globalCompositeOperation='multiply';g.fillStyle=g.createPattern(noiseTile(),'repeat');g.fillRect(0,0,w,h);
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+}
+const paveSpan=(c,thumb)=>{const L=Math.max(...c.units.flat());return thumb?L*6:clamp(L*13,100,230);};
+/* installation-pattern cards on service and styles pages */
+if($('canvas[data-pv]')&&COLLS.length){
+  const drawAll=()=>$$('canvas[data-pv]').forEach(cv=>{const c=COLLS.find(x=>x.id===cv.dataset.coll);if(!c)return;
+    paveePalette(texSrc(c.id,c.c[0][0])).then(pal=>paveDraw(cv,{kind:cv.dataset.pv,units:c.units,pal,surface:c.surface,span:paveSpan(c,false)*.62,border:null}));});
+  const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();drawAll();}},{rootMargin:'400px 0px'}):null;
+  io?io.observe($('.pvs')):drawAll();let pvT;addEventListener('resize',()=>{clearTimeout(pvT);pvT=setTimeout(drawAll,180);});
+}
+
 /* ---------------- paver styles explorer ---------------- */
 function radioKeys(group,sel,cb){group.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const bs=[...group.querySelectorAll(sel)];const i=(bs.findIndex(b=>b.getAttribute('aria-checked')==='true')+k+bs.length)%bs.length;cb(i);bs[i].focus();});}
 const sxColls=$('#sxColls');
 if(sxColls&&design){
-  const sxSw=$('#sxSw'), sxTex=$('#sxTex'), sxInst=$('#sxInst'), sxBordEl=$('#sxBord');
+  const sxSw=$('#sxSw'), sxTex=$('#sxTex'), sxInst=$('#sxInst'), sxBordEl=$('#sxBord'), sxPats=$('#sxPats'), sxPat=$('#sxPat'), stage=$('.sx-stage');
+  if(!design.pat||!design.coll.pats.includes(design.pat))design.pat=design.coll.pats[0];
+  let drawTok=0;
+  const drawPatterns=()=>{const c=design.coll,tok=++drawTok;
+    const bTex=design.border.tex?texSrc(design.border.tex[0],design.border.tex[1]):texSrc(c.id,design.color[0]);
+    Promise.all([paveePalette(texSrc(c.id,design.color[0])),paveePalette(bTex)]).then(([pal,bpal])=>{if(tok!==drawTok)return;
+      if(stage.classList.contains('mpat'))paveDraw(sxPat,{kind:design.pat,units:c.units,pal,surface:c.surface,span:paveSpan(c),border:{pal:bpal,depth:8}});
+      sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,surface:c.surface,span:paveSpan(c,true),border:null}));});};
+  let patsFor=null;
   const render=()=>{
-    const c=design.coll,col=design.color;
+    const c=design.coll,col=design.color;if(!c.pats.includes(design.pat))design.pat=c.pats[0];
     sxColls.querySelectorAll('.sx-coll').forEach((b,i)=>{const on=COLLS[i]===c;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
-    sxSw.innerHTML=c.c.map(x=>`<button type="button" class="sx-c" role="radio" aria-checked="${x===col}" tabindex="${x===col?0:-1}" aria-label="${esc(x[1])}" title="${esc(x[1])}"><img src="${texSrc(c.id,x[0],1)}" alt=""></button>`).join('');
+    sxSw.innerHTML=c.c.map(x=>`<button type="button" class="sx-c" role="radio" aria-checked="${x===col}" tabindex="${x===col?0:-1}" aria-label="${esc(x[1])}" title="${esc(x[1])}"><img src="${texSrc(c.id,x[0],1)}" alt=""><i>${esc(x[1])}</i></button>`).join('');
+    if(patsFor!==c){patsFor=c;sxPats.innerHTML=c.pats.map(k=>`<button type="button" class="sx-p" role="radio" data-k="${k}"><canvas aria-hidden="true"></canvas><i>${esc(PATN[k]||k)}</i></button>`).join('');}
+    sxPats.querySelectorAll('.sx-p').forEach(b=>{const on=b.dataset.k===design.pat;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
+    $('#sxPatName').textContent=PATN[design.pat]||'';$('#sxMore').textContent=c.more&&c.more.length?`Also from Tremron: ${c.more.join(', ')}`:'';
+    $('#spSizes').textContent=c.sizes;$('#spSurf').textContent=c.surface;$('#spPats').textContent=c.pats.length+(c.more||[]).length;
     sxTex.classList.add('ld');const im=new Image();im.onload=()=>{sxTex.src=im.src;sxTex.alt=`${c.name} pavers in ${col[1]}, close-up`;sxTex.classList.remove('ld');};im.src=texSrc(c.id,col[0]);
     if(sxInst.dataset.c!==c.id){sxInst.dataset.c=c.id;sxInst.src=`/img/pavers/installed-${c.id}.webp`;sxInst.alt=`${c.name} pavers installed`;}
-    $('#sxColl').textContent=c.name;$('#sxColor').textContent=col[1];$('#sxColorName').textContent=col[1];$('#sxInstCap').textContent=`${c.name}, installed · Photo: Tremron`;
+    $('#sxColl').textContent=`${c.name} · ${PATN[design.pat]||''}`;$('#sxColor').textContent=col[1];$('#sxColorName').textContent=col[1];$('#sxInstCap').textContent=`${c.name}, installed · Photo: Tremron`;
     const bt=b=>b.tex?texSrc(b.tex[0],b.tex[1],1):texSrc(c.id,col[0],1);
     sxBordEl.innerHTML=BORD.map(b=>`<button type="button" class="sx-c" role="radio" aria-checked="${b===design.border}" tabindex="${b===design.border?0:-1}" aria-label="${b.name} border" title="${b.name}"><img src="${bt(b)}" alt=""><i>${b.name}</i></button>`).join('');
     $('#sxBordName').textContent=design.border.name;$('#sumText').textContent=designText();
-    sx3d.set&&sx3d.set();saveDesign();renderDesignBox();
+    drawPatterns();sx3d.set&&sx3d.set();saveDesign();renderDesignBox();
   };
-  const setColl=i=>{const c=COLLS[i];if(c===design.coll)return;design.coll=c;design.color=c.c.find(x=>x[1]===design.color[1])||c.c[0];render();};
-  const setCol=i=>{design.color=design.coll.c[i];render();}, setBord=i=>{design.border=BORD[i];render();};
+  const setColl=i=>{const c=COLLS[i];if(c===design.coll)return;design.coll=c;design.color=c.c.find(x=>x[1]===design.color[1])||c.c[0];if(!c.pats.includes(design.pat))design.pat=c.pats[0];render();};
+  const setCol=i=>{design.color=design.coll.c[i];render();}, setBord=i=>{design.border=BORD[i];render();}, setPat=i=>{design.pat=design.coll.pats[i];render();};
   sxColls.addEventListener('click',e=>{const b=e.target.closest('.sx-coll');if(b)setColl(+b.dataset.i);});
   sxSw.addEventListener('click',e=>{const b=e.target.closest('.sx-c');if(b)setCol([...sxSw.children].indexOf(b));});
+  sxPats.addEventListener('click',e=>{const b=e.target.closest('.sx-p');if(b)setPat([...sxPats.children].indexOf(b));});
   sxBordEl.addEventListener('click',e=>{const b=e.target.closest('.sx-c');if(b)setBord([...sxBordEl.children].indexOf(b));});
-  radioKeys(sxColls,'.sx-coll',setColl);radioKeys(sxSw,'.sx-c',setCol);radioKeys(sxBordEl,'.sx-c',setBord);
-  $$('[data-sxv]').forEach(b=>b.addEventListener('click',()=>{$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.sx-stage').classList.toggle('m3d',b.dataset.sxv==='3d');sx3d.kick&&sx3d.kick();}));
+  radioKeys(sxColls,'.sx-coll',setColl);radioKeys(sxSw,'.sx-c',setCol);radioKeys(sxPats,'.sx-p',setPat);radioKeys(sxBordEl,'.sx-c',setBord);
+  $$('[data-sxv]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.sxv;$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    stage.classList.toggle('m3d',v==='3d');stage.classList.toggle('mpat',v==='pat');if(v==='pat')drawPatterns();sx3d.kick&&sx3d.kick();}));
   $('#useDesign').addEventListener('click',e=>{design.used=true;saveDesign();renderDesignBox();if(qform){e.preventDefault();e.stopPropagation();goTo($('#qcard'),'input,textarea');}});
-  if(design.coll!==COLLS[0]||design.color!==COLLS[0].c[0]||design.border!==BORD[0])render();
+  /* draw when the section comes near, and again on resize */
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();render();}},{rootMargin:'500px 0px'});io.observe(stage);}else render();
+  let sxT;addEventListener('resize',()=>{clearTimeout(sxT);sxT=setTimeout(drawPatterns,180);});
 }
 
 
@@ -217,7 +310,9 @@ if(finder&&COLLS.length){
   const render=()=>{const r=pick();const im=$('#fdImg');im.src=texSrc(r.c.id,r.col[0]);im.alt=`${r.c.name} pavers in ${r.col[1]}`;
     $('#fdName').textContent=`${r.c.name} · ${r.col[1]}`;$('#fdDesc').textContent=r.c.d;$('#fdSpace').textContent=r.space;$('#fdColl').textContent=r.c.name;$('#fdCol').textContent=r.col[1];$('#fdLay').textContent=r.lay;};
   finder.addEventListener('change',render); render();
-  const apply=used=>{const r=pick();design.coll=r.c;design.color=r.col;if(used)design.used=true;saveDesign();renderDesignBox();
+  const apply=used=>{const r=pick();design.coll=r.c;design.color=r.col;if(used)design.used=true;
+    const nm=(r.lay||'').toLowerCase(),key=r.c.id==='brick'?(nm.includes('45')?'h45':nm.includes('90')?'h90':nm.includes('running')?'rb':nm.includes('basket')?'basket':null):r.c.id==='park-plaza'?(nm.includes('herringbone')?'herr':nm.includes('running')?'stack':nm.includes('basket')?'ashlar':null):null;
+    design.pat=key&&r.c.pats.includes(key)?key:r.c.pats[0];saveDesign();renderDesignBox();
     const i=COLLS.indexOf(r.c);const cb=document.querySelectorAll('#sxColls .sx-coll')[i];if(cb){cb.click();const j=r.c.c.indexOf(r.col);const sw=document.querySelectorAll('#sxSw .sx-c')[j];sw&&sw.click();}return r;};
   $('#fd3d').addEventListener('click',e=>{apply(false);if($('#studio')){e.preventDefault();e.stopPropagation();goTo($('#studio'));}});
   $('#fdAdd').addEventListener('click',e=>{const r=apply(true);selectType(r.type);if($('#quote')){e.preventDefault();e.stopPropagation();goTo($('#qcard'),'input,textarea');}});
@@ -266,7 +361,7 @@ if(show){
 
 
 /* 3D safety net: if the sample block hasn't drawn a few seconds after it is on screen, show the close-up photo instead */
-function sxPhoto(){const st=$('.sx-stage');if(!st)return;st.classList.remove('m3d');$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sxv==='photo'));}
+function sxPhoto(){const st=$('.sx-stage');if(!st||!st.classList.contains('m3d'))return;st.classList.remove('m3d');$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sxv==='photo'));}
 (function(){const st=$('.sx-stage');if(!st||!('IntersectionObserver' in window))return;let tm=0;
   new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;clearTimeout(tm);if(v&&st.classList.contains('m3d')&&!st.classList.contains('drawn'))tm=setTimeout(()=>{if(!st.classList.contains('drawn'))sxPhoto();},6500);},{threshold:.3}).observe(st);})();
 
@@ -280,6 +375,10 @@ function sxPhoto(){const st=$('.sx-stage');if(!st)return;st.classList.remove('m3
 /* hero camera chips (Aerial / Patio / Pool deck): only meaningful once the 3D runs */
 (function(){const bar=$('#camChips');if(!bar)return;bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   $$('#camChips button').forEach(x=>x.setAttribute('aria-pressed',x===b));heroApi.view&&heroApi.view(b.dataset.cam);});})();
+/* ---------------- "glitter" navy: sparkle layer on dark sections (client request 2026-11-13) ---------------- */
+(function(){const lum=c=>{const m=c.match(/[\d.]+/g);if(!m||(m[3]!==undefined&&+m[3]<.5))return 0;return (.2126*m[0]+.7152*m[1]+.0722*m[2])/255;};
+  $$('main>section,footer').forEach(sec=>{if(sec.classList.contains('light')||sec.classList.contains('rshot')||sec.classList.contains('hero3d'))return;
+    if(lum(getComputedStyle(sec).backgroundColor)>.45)return;const g=document.createElement('i');g.className='glit';g.setAttribute('aria-hidden','true');sec.classList.add('has-glit');sec.prepend(g);});})();
 /* ---------------- 3D backyard hero: explore panel (works on the static HTML; the 3D scene hooks in via heroApi) ---------------- */
 const heroApi={}; let curSpot=null;
 const explore=$('#explore');

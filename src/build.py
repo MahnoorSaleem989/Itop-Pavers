@@ -396,19 +396,22 @@ def styles_explorer(h='h2', hid='sx-h'):
     c0 = COLLS[0]; col0 = c0['c'][0]
     chk = lambda on: f'aria-checked="{str(on).lower()}" tabindex="{0 if on else -1}"'
     colls = ''.join(f'<button type="button" class="sx-coll" role="radio" {chk(i == 0)} data-i="{i}"><img src="{tex(c["id"], c["c"][0][0], True)}" alt="" loading="lazy"><span><b>{e(c["name"])}</b><span>{e(c["d"])}</span></span></button>' for i, c in enumerate(COLLS))
-    sw = ''.join(f'<button type="button" class="sx-c" role="radio" {chk(j == 0)} aria-label="{e(x[1])}" title="{e(x[1])}"><img src="{tex(c0["id"], x[0], True)}" alt=""></button>' for j, x in enumerate(c0['c']))
+    sw = ''.join(f'<button type="button" class="sx-c" role="radio" {chk(j == 0)} aria-label="{e(x[1])}" title="{e(x[1])}"><img src="{tex(c0["id"], x[0], True)}" alt=""><i>{e(x[1])}</i></button>' for j, x in enumerate(c0['c']))
+    pats = ''.join(f'<button type="button" class="sx-p" role="radio" {chk(k == 0)} data-k="{p}"><canvas aria-hidden="true"></canvas><i>{e(PAT_NAMES[p])}</i></button>' for k, p in enumerate(c0['pats']))
+    more0 = f'Also from Tremron: {", ".join(c0["more"])}' if c0.get('more') else ''
     bt = lambda b: tex(b['tex'][0], b['tex'][1], True) if b['tex'] else tex(c0['id'], col0[0], True)
     bord = ''.join(f'<button type="button" class="sx-c" role="radio" {chk(k == 0)} aria-label="{b["name"]} border" title="{b["name"]}"><img src="{bt(b)}" alt=""><i>{b["name"]}</i></button>' for k, b in enumerate(BORD))
     return f'''<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
       <div class="sec-head"><div>{eyebrow('Paver styles · 3D')}<{h} class="display" id="{hid}">Choose your pavers.</{h}></div>
-        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour blend and a border, turn the 3D sample, then add your choice to your estimate.</p></div>
+        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour and an installation pattern, see it laid to scale with your border, then add it to your estimate.</p></div>
       <div class="sx">
-        <div class="sx-stage m3d">
+        <div class="sx-stage mpat">
           <figure class="sx-tex"><img id="sxTex" src="{tex(c0['id'], col0[0])}" alt="{e(c0['name'])} pavers in {e(col0[1])}, close-up" decoding="async" loading="lazy"></figure>
           <img class="sx-poster" src="/assets/poster-sample.webp" alt="" aria-hidden="true" decoding="async" loading="lazy">
+          <canvas id="sxPat" class="sx-patc" aria-hidden="true"></canvas>
           <canvas id="sxCanvas" data-3d aria-label="3D sample of the selected pavers with a border and the base layers underneath. Drag to rotate."></canvas>
-          <div class="sx-view" role="group" aria-label="Preview mode"><button type="button" data-sxv="3d" aria-pressed="true">3D view</button><button type="button" data-sxv="photo" aria-pressed="false">Close-up photo</button></div>
+          <div class="sx-view" role="group" aria-label="Preview mode"><button type="button" data-sxv="pat" aria-pressed="true">Pattern</button><button type="button" data-sxv="3d" aria-pressed="false">3D sample</button><button type="button" data-sxv="photo" aria-pressed="false">Close-up</button></div>
           <div class="sx-hint">{ic('i-drag')}Drag to rotate</div>
           <div class="sx-label"><small id="sxColl">{e(c0['name'])}</small><b id="sxColor">{e(col0[1])}</b></div>
           <figure class="sx-inst"><img id="sxInst" src="/img/pavers/installed-{c0['id']}.webp" alt="{e(c0['name'])} pavers installed" loading="lazy" decoding="async"><figcaption id="sxInstCap">{e(c0['name'])}, installed · Photo: Tremron</figcaption></figure>
@@ -416,13 +419,17 @@ def styles_explorer(h='h2', hid='sx-h'):
         <div class="sx-panel">
           <div class="sp-lbl">1 · Collection</div>
           <div class="sx-colls" id="sxColls" role="radiogroup" aria-label="Paver collection">{colls}</div>
-          <div class="sp-lbl">2 · Colour blend <output id="sxColorName">{e(col0[1])}</output></div>
-          <div class="sx-sw" id="sxSw" role="radiogroup" aria-label="Colour blend">{sw}</div>
-          <div class="sp-lbl">3 · Border <output id="sxBordName">Charcoal</output></div>
+          <dl class="sx-spec" id="sxSpec"><div><dt>Sizes</dt><dd id="spSizes">{e(c0['sizes'])}</dd></div><div><dt>Surface</dt><dd id="spSurf">{e(c0['surface'])}</dd></div><div><dt>Patterns</dt><dd id="spPats">{len(c0['pats']) + len(c0.get('more', []))}</dd></div></dl>
+          <div class="sp-lbl">2 · Colour <output id="sxColorName">{e(col0[1])}</output></div>
+          <div class="sx-sw sx-swl" id="sxSw" role="radiogroup" aria-label="Colour">{sw}</div>
+          <div class="sp-lbl">3 · Installation pattern <output id="sxPatName">{e(PAT_NAMES[c0['pats'][0]])}</output></div>
+          <div class="sx-pats" id="sxPats" role="radiogroup" aria-label="Installation pattern">{pats}</div>
+          <p class="sx-more" id="sxMore">{e(more0)}</p>
+          <div class="sp-lbl">4 · Border <output id="sxBordName">Charcoal</output></div>
           <div class="sx-sw sx-bord" id="sxBord" role="radiogroup" aria-label="Border">{bord}</div>
-          <div class="summary">Your selection<b id="sumText">{e(c0['name'])} · {e(col0[1])} · Charcoal border</b></div>
+          <div class="summary">Your selection<b id="sumText">{e(c0['name'])} · {e(col0[1])} · {e(PAT_NAMES[c0['pats'][0]])} · Charcoal border</b></div>
           <a class="btn btn-primary" href="/get-a-quote/" id="useDesign">Add to my estimate {ARROW}</a>
-          <p class="studio-note">Product photos courtesy of Tremron. Colours vary by batch and screen; your final choice is confirmed before installation.</p>
+          <p class="studio-note">Product photos, sizes and pattern names from Tremron. Pattern previews are drawn to scale; colours vary by batch and screen, and your final choice is confirmed with real samples before installation.</p>
         </div>
       </div>
     </div>
@@ -451,7 +458,12 @@ def build_section():
   </section>'''
 
 def patterns_block(h='h3'):
-    return '<div class="pats">' + ''.join(f'<div class="pat-card"><canvas data-pat="{k}" data-col="#cdbb9c" data-u="9" aria-hidden="true"></canvas><{h}>{e(n)}</{h}><p class="best">Best for: {e(b)}</p><p>{e(d)}</p></div>' for k, n, b, d in PATTERNS) + '</div>'
+    def card(c):
+        tiles = ''.join(f'<figure class="pv"><canvas data-pv="{k}" data-coll="{c["id"]}" aria-hidden="true"></canvas><figcaption>{e(PAT_NAMES[k])}</figcaption></figure>' for k in c['pats'])
+        more = f'<p class="pv-more">Also from Tremron: {e(", ".join(c["more"]))}</p>' if c.get('more') else ''
+        return (f'<div class="pv-coll"><div class="pv-head"><{h}>{e(c["name"])}</{h}><p>{e(c["sizes"])} · {e(c["surface"])} · '
+                f'{len(c["pats"]) + len(c.get("more", []))} patterns</p></div><div class="pv-row">{tiles}</div>{more}</div>')
+    return '<div class="pvs">' + ''.join(card(c) for c in COLLS) + '</div><p class="pv-note">Drawn to the real paver sizes in each collection’s first colour. Pattern names from Tremron.</p>' 
 
 def compare_table():
     th = ''.join(f'<th scope="col">{e(c)}</th>' for c in COMPARE_COLS)
@@ -555,7 +567,7 @@ def hero_stats():
 def js_data(proj=True, styles=False, hero=False):
     d = {}
     if proj: d['proj'] = PROJ
-    if styles: d['colls'] = COLLS; d['bord'] = BORD
+    if styles: d['colls'] = COLLS; d['bord'] = BORD; d['patn'] = PAT_NAMES
     if hero: d['hero'] = [dict(img=a, full=b, t=c, q=q, title=t, sub=s) for a, b, c, q, t, s in HERO_SLIDES]
     return d
 
@@ -690,7 +702,7 @@ def p_service(s):
     related = [x for x in SERVICES if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
     extra = ''
     if s['group'] == 'Pavers' and s['slug'] != 'paving-maintenance':
-        extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Laying patterns", "Four patterns, four looks.", "The pattern changes how strong and how busy the surface feels. Here is where each one works best.", "pat-h")}{patterns_block()}</div></section>'
+        extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Installation patterns", "Patterns for each collection.", "Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.", "pat-h")}{patterns_block()}</div></section>'
     if s['slug'] in ('pool-decks', 'patios'):
         extra += f'<section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head("Compare materials", "Pavers vs concrete vs travertine.", "A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.", "cmp-h")}{compare_table()}</div></section>'
     gallery = ''
@@ -720,14 +732,14 @@ def p_service(s):
     </div></section>
     <section class="sec-tight" aria-labelledby="rel-h"><div class="wrap">{sec_head('Related services', 'Often built together.', 'Many of our projects combine several of these, planned and built by one team.', 'rel-h')}<div class="svc-grid rel">{''.join(svc_card(x) for x in related)}</div></div></section>
     {cta_band('Ready to plan your ' + s['name'].lower() + ' project?')}'''
-    page(svc_url(s), s['title'], s['desc'], main, [service_node(s), faq_node(s['faqs'], svc_url(s)), crumbs_node(crumbs)], active=s['group'], data=js_data(True), prio='0.9')
+    page(svc_url(s), s['title'], s['desc'], main, [service_node(s), faq_node(s['faqs'], svc_url(s)), crumbs_node(crumbs)], active=s['group'], data=js_data(True, True), prio='0.9')
 
 def p_styles():
     crumbs = [('Home', '/'), ('Paver styles', '/styles/')]
     main = page_hero(crumbs, 'Paver styles', 'Paver styles, colours & patterns',
                      'iTOP Pavers installs Tremron concrete pavers in five collections: Olde Towne, Mega Olde Towne, Park Plaza, Stonehurst and 4×8 Brick, each in several colour blends. Choose a collection and colour below, see it on a 3D sample with a border, and compare pavers with concrete and travertine.', cls='short edge-dark', bg='/img/pavers/installed-olde-towne.webp')
     main += styles_explorer('h2', 'sx-h2')
-    main += f'''<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head('Laying patterns', 'Four patterns, four looks.', 'The pattern changes how strong and how busy the surface feels. Here is where each one works best.', 'pat-h')}{patterns_block()}</div></section>
+    main += f'''<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head('Installation patterns', 'Patterns for each collection.', 'Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.', 'pat-h')}{patterns_block()}</div></section>
     <section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head('Compare materials', 'Pavers vs concrete vs travertine.', 'A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.', 'cmp-h')}{compare_table()}</div></section>
     <section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', 'The five Tremron collections we install.', 'Every collection comes in several colour blends. We help you choose at your free consultation.', 'col-h')}
       <div class="colls">{''.join(f'<div class="coll"><img src="{tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers in {e(c["c"][0][1])}" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">Colour blends: {e(", ".join(x[1] for x in c["c"]))}</p></div>' for c in COLLS)}</div></div></section>
