@@ -1675,3 +1675,4 @@ small,.fd-note,.map-note{letter-spacing:0}
    clip-path forces the clip; overflow-x:clip on the root stops any sideways pan without creating a scroll container. */
 .phx,.phx-field{clip-path:inset(0)}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
+.light+.live.light{padding-top:clamp(8px,2vw,28px)!important}

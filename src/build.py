@@ -680,11 +680,11 @@ def p_home():
       {area_card()}
     </div>
   </section>
+  {live_section()}
   <section id="faq" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and what the free estimate includes.</p><div class="ctas"><a class="btn btn-primary" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call {BIZ['phone']}</a><a class="btn btn-ghost" href="/faq/">All questions {ARROW}</a></div></div>
     {faq_list(HOME_FAQ)}
   </div></section>
-  {live_section()}
   {quote_form()}'''
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
          'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1264958.',
