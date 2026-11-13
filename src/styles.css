@@ -1669,3 +1669,9 @@ small,.fd-note,.map-note{letter-spacing:0}
 .lv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}
 .lv-foot p{margin:0;font-size:13.5px;color:var(--ink-mute)}
 @media (max-width:760px){.lv-track{grid-auto-columns:86vw;gap:12px}.lv-slide{aspect-ratio:1/1}.lv-slide figcaption{left:18px;right:18px;bottom:18px}.lv-slide figcaption>span:last-child{font-size:14.5px}}
+
+/* iPhone Safari (client report 2026-11-13, "out of center" on phone): Safari does not clip 3D-transformed
+   children with overflow:hidden, so the tilted photo field (about 1700px wide on phones) widened the page.
+   clip-path forces the clip; overflow-x:clip on the root stops any sideways pan without creating a scroll container. */
+.phx,.phx-field{clip-path:inset(0)}
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
