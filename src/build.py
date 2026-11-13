@@ -484,7 +484,7 @@ def compare_table():
 
 def cta_band(text='Ready to plan your project?', sub=None):
     sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed Florida contractor {BIZ["licence"]}.'
-    return f'''<section class="cta-band" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" alt="" loading="lazy" decoding="async">
+    return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" alt="" loading="lazy" decoding="async">
       <div><h2 class="display">{e(text)}</h2><p>{e(sub)}</p></div>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
     </div></div></section>'''
@@ -655,10 +655,8 @@ def p_home():
     main = f'''{hero}
   {services_section()}
   {main}
-  {styles_explorer()}
   {finder_section()}
-  {build_section()}
-  {reveal_shot()}
+  {styles_explorer()}
   <section id="projects" class="light" aria-labelledby="proj-h">
     <div class="wrap">
       {sec_head('Recent work', 'Real yards. Real Northeast Florida.', 'Driveways, pool decks, patios and entries built by our own crew. Tap any photo to see it larger.', 'proj-h')}
@@ -666,9 +664,9 @@ def p_home():
       <div class="proj-more"><p>Planning something similar? We’ll visit, measure and give you a detailed estimate, free.</p><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div>
     </div>
   </section>
-  {why_section()}
+  {reveal_shot()}
   {about_teaser()}
-  {process_section()}
+  {build_section()}
   <section id="reviews" class="light" aria-labelledby="rev-h">
     <div class="wrap duo">
       <div class="card rev-card">
@@ -680,7 +678,9 @@ def p_home():
       {area_card()}
     </div>
   </section>
+  {why_section()}
   {live_section()}
+  {process_section()}
   <section id="faq" class="light faq-sand" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and what the free estimate includes.</p><div class="ctas"><a class="btn btn-primary" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call {BIZ['phone']}</a><a class="btn btn-ghost" href="/faq/">All questions {ARROW}</a></div></div>
     {faq_list(HOME_FAQ)}
@@ -717,10 +717,11 @@ def p_service(s):
     if s['group'] == 'Pavers' and s['slug'] != 'paving-maintenance':
         extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Installation patterns", "Patterns for each collection.", "Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.", "pat-h")}{patterns_block()}</div></section>'
     if s['slug'] in ('pool-decks', 'patios'):
-        extra += f'<section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head("Compare materials", "Pavers vs concrete vs travertine.", "A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.", "cmp-h")}{compare_table()}</div></section>'
+        extra += f'<section class="sec-tight{"" if s["group"] == "Pavers" and s["slug"] != "paving-maintenance" else " light"}" aria-labelledby="cmp-h"><div class="wrap">{sec_head("Compare materials", "Pavers vs concrete vs travertine.", "A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.", "cmp-h")}{compare_table()}</div></section>'
     gallery = ''
     if photos:
-        gallery = f'<section class="sec-tight" aria-labelledby="gal-h"><div class="wrap">{sec_head("Recent work", e(s["nav"]) + " we have built.", "Real iTOP Pavers jobs in Northeast Florida. Tap a photo to see it larger.", "gal-h")}{projects_block(photos, filters=False)}<div class="proj-more"><p>See driveways, pool decks, patios and more.</p><a class="btn btn-ghost" href="/projects/">All projects {ARROW}</a></div></div></section>'
+        prev_light = bool(extra) and extra.rstrip().endswith('</section>') and 'cmp-h' not in extra  # patterns (light) was last
+        gallery = f'<section class="sec-tight{"" if prev_light else " light"}" aria-labelledby="gal-h"><div class="wrap">{sec_head("Recent work", e(s["nav"]) + " we have built.", "Real iTOP Pavers jobs in Northeast Florida. Tap a photo to see it larger.", "gal-h")}{projects_block(photos, filters=False)}<div class="proj-more"><p>See driveways, pool decks, patios and more.</p><a class="btn btn-ghost" href="/projects/">All projects {ARROW}</a></div></div></section>'
     main = page_hero(crumbs, s['group'], e(s['h1']), e(s['answer']), aside, bg=img(s['img']) if s['img'] else None)
     main += f'''<section class="svc-body light" aria-labelledby="inc-h"><div class="wrap svc-cols">
       <div>
@@ -751,11 +752,12 @@ def p_styles():
     crumbs = [('Home', '/'), ('Paver styles', '/styles/')]
     main = page_hero(crumbs, 'Paver styles', 'Paver styles, colours & patterns',
                      'iTOP Pavers installs Tremron concrete pavers in five collections: Olde Towne, Mega Olde Towne, Park Plaza, Stonehurst and 4×8 Brick, each in several colour blends. Choose a collection and colour below, see it on a 3D sample with a border, and compare pavers with concrete and travertine.', cls='short edge-dark', bg='/img/pavers/installed-olde-towne.webp')
+    main += f'''<section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', 'The five Tremron collections we install.', 'Every collection comes in several colour blends. We help you choose at your free consultation.', 'col-h')}
+      <div class="colls">{''.join(f'<div class="coll"><img src="{tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers in {e(c["c"][0][1])}" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">Colour blends: {e(", ".join(x[1] for x in c["c"]))}</p></div>' for c in COLLS)}</div></div></section>'''
     main += styles_explorer('h2', 'sx-h2')
     main += f'''<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head('Installation patterns', 'Patterns for each collection.', 'Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.', 'pat-h')}{patterns_block()}</div></section>
     <section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head('Compare materials', 'Pavers vs concrete vs travertine.', 'A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.', 'cmp-h')}{compare_table()}</div></section>
-    <section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', 'The five Tremron collections we install.', 'Every collection comes in several colour blends. We help you choose at your free consultation.', 'col-h')}
-      <div class="colls">{''.join(f'<div class="coll"><img src="{tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers in {e(c["c"][0][1])}" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">Colour blends: {e(", ".join(x[1] for x in c["c"]))}</p></div>' for c in COLLS)}</div></div></section>
+
     {cta_band('Found a style you like?')}'''
     page('/styles/', 'Paver Styles, Colours & Patterns | iTOP Pavers Jacksonville',
          'Browse Tremron paver collections and colour blends, see them in 3D, compare laying patterns and pavers vs concrete vs travertine. iTOP Pavers, Jacksonville.',
@@ -876,7 +878,10 @@ def p_legal(slug, title_short, title):
 def p_thanks(slug, h1):
     main = f'''<section class="phero short center" aria-labelledby="h1"><div class="wrap"><h1 class="display" id="h1">{e(h1)}</h1>
       <p class="lede">We’ll call you within one business day to book your free on-site visit. Need us sooner? Call or WhatsApp {BIZ['phone']}.</p>
-      <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to home {ARROW}</a><a class="btn btn-ghost" href="/projects/">See our projects</a></div></div></section>'''
+      <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to home {ARROW}</a><a class="btn btn-ghost" href="/projects/">See our projects</a></div></div></section>
+    <section class="sec-tight light" aria-labelledby="next-h"><div class="wrap">{sec_head('What happens next', 'Three simple steps.', 'No pressure and no obligation at any point.', 'next-h')}
+      <ol class="steps next-steps"><li class="step"><div class="n">01</div><h3>We call you</h3><p>Within one business day, to book a time that suits you.</p></li><li class="step"><div class="n">02</div><h3>Free on-site visit</h3><p>We measure the space and talk through layout, pavers and colours with you.</p></li><li class="step"><div class="n">03</div><h3>Written estimate</h3><p>A detailed estimate in writing, so you know exactly what is included.</p></li></ol>
+    </div></section>'''
     page(f'/{slug}/', f'{h1} | iTOP Pavers', 'Thank you for contacting iTOP Pavers. We will call you within one business day.', main, [], noindex=True, sitemap=False)
 
 def p_404():

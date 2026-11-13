@@ -1684,3 +1684,19 @@ small,.fd-note,.map-note{letter-spacing:0}
 /* footer: the big bottom padding only exists to clear the phone quick-action bar (2026-11-13, "extra space") */
 footer{padding-bottom:40px}
 @media (max-width:760px){footer{padding-bottom:104px}}
+
+/* closing CTA band (2026-11-13, "visibility issues"): stone section so the photo card stands out, no sparkle,
+   lighter overlay so the driveway reads on the right while the text side stays dark enough */
+.cta-band.light{background:#f4efe7}
+.cta-band .cta-in{box-shadow:0 30px 60px -28px rgba(12,21,39,.55);border:0}
+.cta-band .cta-in::after{background:linear-gradient(90deg,rgba(11,20,37,.94) 0%,rgba(11,20,37,.82) 38%,rgba(11,20,37,.32) 70%,rgba(11,20,37,.08) 100%)}
+@media (max-width:760px){.cta-band .cta-in::after{background:linear-gradient(180deg,rgba(11,20,37,.72),rgba(11,20,37,.9))}}
+
+/* estimate form section framed on warm stone (2026-11-13, "no continuous blue"): the photo + form become a rounded
+   dark panel inside a light section, so it never runs straight into the navy footer */
+.quote{background:#f4efe7!important;border-top:0}
+.quote>.glit{display:none}
+.quote-bg{inset:clamp(14px,2.4vw,32px) max(12px,calc((100% - 1400px) / 2));border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(12,21,39,.6)}
+@media (max-width:760px){.quote .wrap{padding-inline:calc(var(--gut) + 14px)}.quote-bg{border-radius:22px}}
+.next-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.next-steps{grid-template-columns:1fr}}
