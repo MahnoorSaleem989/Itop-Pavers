@@ -681,7 +681,7 @@ def p_home():
     </div>
   </section>
   {live_section()}
-  <section id="faq" aria-labelledby="faq-h"><div class="wrap faq-wrap">
+  <section id="faq" class="light faq-sand" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and what the free estimate includes.</p><div class="ctas"><a class="btn btn-primary" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call {BIZ['phone']}</a><a class="btn btn-ghost" href="/faq/">All questions {ARROW}</a></div></div>
     {faq_list(HOME_FAQ)}
   </div></section>
