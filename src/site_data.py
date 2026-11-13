@@ -460,3 +460,9 @@ INSPO = [
 INSPO_FOR = {'driveways': ['Driveways'], 'patios': ['Patios', 'Fire pits'], 'pool-decks': ['Pool decks'], 'walkways': ['Walkways'],
              'paving-maintenance': ['Driveways', 'Patios'], 'fiberglass-pools': ['Pools', 'Pool decks'], 'outdoor-kitchens': ['Outdoor kitchens', 'Patios'],
              'pergolas-gazebos': ['Pergolas & covers'], 'retaining-walls-firepits': ['Fire pits', 'Retaining walls'], 'screen-enclosures': ['Screen enclosures']}
+
+# 3D paver studio (2026-11-14, user: "something in 3D to play with ... very professional, outstanding and unique"):
+# one patio laid paver by paver at true Tremron sizes, linked to the paver picker above it.
+LAB = dict(eyebrow='3D paver studio', h='Your patio, laid in 3D.',
+           text='Your chosen pavers, laid full size with a soldier border. Move the sun, try a sealed finish, change the joint sand and look from any angle.',
+           note='Change the collection, colour, pattern and border in the picker above. Sizes and patterns are Tremron\u2019s; colours on screen are approximate, so we bring real samples to your free estimate.')

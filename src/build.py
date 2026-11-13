@@ -445,29 +445,29 @@ def quote_form(h='h2'):
     </div>
   </section>'''
 
-def yard3d_block():
-    spots = ''.join(f'<li><button type="button" data-spot="{s["id"]}" data-type="{e(s["type"])}" data-text="{e(s["text"])}"><span class="n">{i + 1}</span>{e(s["name"])}</button></li>' for i, s in enumerate(HERO_SPOTS))
-    return f'''<div class="hero3d yard" id="yard3d" role="group" aria-labelledby="yard-h">
-      <div class="yard-head"><div>{eyebrow(YARD['eyebrow'])}<h3 class="yard-title" id="yard-h">{e(YARD['h'])}</h3></div><p>{e(YARD['text'])}</p></div>
-      <div class="h3d-pin">
-    <div class="h3d-stage" id="heroStage">
-      <picture class="h3d-poster" aria-hidden="true"><source media="(max-width:980px)" srcset="/assets/hero3d-poster-sm.webp"><img src="/assets/hero3d-poster.webp" alt="" loading="lazy" decoding="async"></picture>
-      <canvas id="heroCanvas" data-3d data-hero3d aria-label="Interactive 3D backyard by iTOP Pavers: paver patio, pool deck, outdoor kitchen with pergola, and fire pit. Drag to look around."></canvas>
-      <div class="pins" id="heroPins"></div>
-      <div class="h3d-chips" aria-label="3D view"><span class="live"><i></i>Live 3D</span><div class="cam" id="camChips" role="group" aria-label="Camera"><button type="button" data-cam="aerial" aria-pressed="true">Aerial</button><button type="button" data-cam="patio" aria-pressed="false">Patio</button><button type="button" data-cam="pool" aria-pressed="false">Pool deck</button></div></div>
-      <button class="exit-view" id="exitView" type="button" hidden>{ic('i-right')}Back to whole yard<kbd>Esc</kbd></button>
-    </div>
-    <aside class="h3d-explore" id="explore" aria-label="Explore the 3D backyard">
-      <div class="ex-head"><p class="ex-title">Explore the yard</p>
-        <div class="seg" role="group" aria-label="Lighting"><button type="button" data-tod="0" aria-pressed="true">{ic('i-sun')}Day</button><button type="button" data-tod=".58" aria-pressed="false">Sunset</button><button type="button" data-tod="1" aria-pressed="false">{ic('i-moon')}Night</button></div></div>
-      <ul class="ex-list" id="exList">{spots}</ul>
-      <div class="ex-detail" id="exDetail" aria-live="polite">
-        <div class="ex-nav"><button class="ex-back" type="button" id="exBack">{ic('i-right')}Whole yard</button><button class="ex-next" type="button" id="exNext">Next {ic('i-right')}</button></div>
-        <p class="ex-h" id="exTitle"></p><p id="exText"></p>
-        <a class="btn btn-primary" href="#quote" id="exCta">Price this feature {ARROW}</a>
-      </div>
-      <div class="ex-foot"><span>{ic('i-drag')}Drag to look around</span><a href="#studio">Change pavers {ic('i-down')}</a></div>
-    </aside>
+def lab_block():
+    seg = lambda k, opts, on: ''.join(f'<button type="button" data-v="{v}" aria-pressed="{str(v == on).lower()}">{e(t)}</button>' for v, t in opts)
+    return f'''<div class="lab" id="lab" role="group" aria-labelledby="lab-h">
+      <div class="lab-head"><div>{eyebrow(LAB['eyebrow'])}<h3 class="lab-title" id="lab-h">{e(LAB['h'])}</h3></div><p>{e(LAB['text'])}</p></div>
+      <div class="lab-body">
+        <div class="lab-stage" id="labStage">
+          <img class="lab-poster" src="/assets/lab-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <canvas id="labCanvas" data-3d aria-label="3D patio laid with the selected pavers. Drag to turn it; use the plus and minus buttons to zoom."></canvas>
+          <div class="lab-dims" id="labDims" aria-hidden="true"><span data-d="w"></span><span data-d="d"></span></div>
+          <div class="lab-hud" aria-live="polite"><b id="labName">Olde Towne · Sand Dune</b><span id="labSpec">Random running bond</span></div>
+          <div class="lab-cams" role="group" aria-label="View">{seg('cam', [('angle', '3/4'), ('top', 'Top'), ('eye', 'Eye level'), ('close', 'Close-up')], 'angle')}</div>
+          <div class="lab-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button></div>
+          <p class="lab-hint">{ic('i-drag')}Drag to turn</p>
+        </div>
+        <aside class="lab-ctrl" aria-label="Studio controls">
+          <div class="lc"><label class="lc-l" for="labSun">Sun <output id="labSunOut">10:00 am</output></label>
+            <input type="range" id="labSun" min="6.5" max="19.75" step="0.25" value="10"><div class="lc-ends"><span>Morning</span><span>Noon</span><span>Golden hour</span></div></div>
+          <div class="lc"><span class="lc-l">Finish</span><div class="seg2" data-k="finish">{seg('finish', [('natural', 'Natural'), ('sealed', 'Sealed (wet look)')], 'natural')}</div></div>
+          <div class="lc"><span class="lc-l">Joint sand</span><div class="seg2" data-k="sand">{seg('sand', [('tan', 'Tan'), ('grey', 'Grey'), ('charcoal', 'Charcoal')], 'tan')}</div></div>
+          <div class="lc"><span class="lc-l">Patio size</span><div class="seg2" data-k="size">{seg('size', [('10x12', '10 × 12 ft'), ('12x16', '12 × 16 ft'), ('16x20', '16 × 20 ft')], '12x16')}</div></div>
+          <div class="lc lc-row"><button type="button" class="btn btn-ghost" id="labRelay">{ic('i-right')}Lay it again</button><a class="btn btn-primary" href="/get-a-quote/" id="labQuote">Price this patio {ARROW}</a></div>
+          <p class="lab-note">{e(LAB['note'])}</p>
+        </aside>
       </div>
     </div>'''
 
@@ -483,7 +483,7 @@ def styles_explorer(h='h2', hid='sx-h'):
     return f'''<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
       <div class="sec-head"><div>{eyebrow('Paver styles · 3D')}<{h} class="display" id="{hid}">Choose your pavers.</{h}></div>
-        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour and an installation pattern, see it laid to scale with your border, then see it laid in a backyard and add it to your estimate.</p></div>
+        <p class="lede">These are the Tremron paver collections we install across Northeast Florida. Pick a collection, a colour and an installation pattern, see it laid to scale with your border, then see it laid in 3D and add it to your estimate.</p></div>
       <div class="sx">
         <div class="sx-stage mpat">
           <figure class="sx-tex"><img id="sxTex" src="{tex(c0['id'], col0[0])}" alt="{e(c0['name'])} pavers in {e(col0[1])}, close-up" decoding="async" loading="lazy"></figure>
@@ -511,7 +511,7 @@ def styles_explorer(h='h2', hid='sx-h'):
           <p class="studio-note">Product photos, sizes and pattern names from Tremron. Pattern previews are drawn to scale; colours vary by batch and screen, and your final choice is confirmed with real samples before installation.</p>
         </div>
       </div>
-      {yard3d_block()}
+      {lab_block()}
     </div>
   </section>'''
 
