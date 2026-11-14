@@ -416,7 +416,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 .qsteps li{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#586379;display:flex;flex-direction:column;gap:8px}
 .qsteps li::before{content:"";height:3px;background:#1d2b45}
 .qsteps li.on{color:var(--white)}.qsteps li.on::before{background:var(--orange)}
-.qsteps li.done{color:var(--orange-ink)}.qsteps li.done::before{background:var(--orange)}
+.qsteps li.past{color:var(--orange-ink)}.qsteps li.past::before{background:var(--orange)}
 form{padding:22px clamp(20px,3.5vw,34px) clamp(22px,3.5vw,34px)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 fieldset[hidden]{display:none}
@@ -1939,4 +1939,55 @@ footer .hours dd{white-space:nowrap}
   .coll h3{font-size:15.5px;margin:10px 4px 4px}
   .coll p:not(.blends){display:none}
   .coll .blends{margin:0 4px}
+}
+
+/* =====================================================================
+   Estimate form (2026-11-15, "form looks very poor on phone"): numbered
+   steps, error states, and on phones a wider single card, option tiles in
+   an even two-column grid, full-width buttons.
+   ===================================================================== */
+.qsteps li{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:7px}
+.qsteps li::before{flex:0 0 100%}
+.qsteps li i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;letter-spacing:0;border:1.5px solid currentColor}
+.qsteps li.on i{background:var(--orange);border-color:var(--orange);color:#0c1527}
+.qsteps li.past i{background:rgba(234,104,15,.16);border-color:transparent}
+.field input[aria-invalid="true"]{border-color:#ff9b6b;box-shadow:0 0 0 3px rgba(255,155,107,.18)}
+.err:not(:empty){margin-top:2px}
+#e-type:not(:empty),#e-time:not(:empty){margin-top:10px;font-size:13.5px}
+@media (max-width:760px){
+  .quote .wrap{padding-inline:22px!important;gap:22px}
+  .quote .lede{font-size:16px}
+  .contact-list{display:grid;gap:0;margin-top:20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+  .contact-list li{background:none!important;border:0!important;border-radius:0!important;padding:12px 14px!important;font-size:14.5px!important}
+  .contact-list li+li{border-top:1px solid rgba(255,255,255,.08)!important}
+  .contact-list li:nth-child(3),.contact-list li:nth-child(4){display:none}
+  .quote .qcard{border-radius:18px;background:#101d35}
+  .qprog{padding:18px 18px 0}
+  .qsteps{gap:10px}
+  .qsteps li{font-size:11.5px;letter-spacing:.05em;color:#9aa6bd}
+  .quote form{padding:18px 18px 20px}
+  .quote legend{font-size:21px;margin-bottom:14px}
+  .quote .qlbl{font-size:14.5px;color:#dfe4ec;margin:20px 0 10px}
+  .quote .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .quote .opt span{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;height:100%;padding:10px 12px;border-radius:12px;font:600 14.5px/1.25 var(--f-body);color:#e6eaf1;background:rgba(8,15,27,.45);border-color:rgba(255,255,255,.14)}
+  .quote .opt span::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);box-sizing:border-box}
+  .quote .opt input:checked+span{background:rgba(234,104,15,.16);border-color:var(--orange);color:#fff}
+  .quote .opt input:checked+span::before{border:5px solid var(--orange);background:#fff}
+  .quote .design-chip{border-radius:12px;padding:14px;font-size:14.5px;line-height:1.4}
+  .quote .field{gap:8px;margin-bottom:16px}
+  .quote .field label{font-size:14.5px;color:#dfe4ec}
+  .quote .field input,.quote .field textarea{min-height:52px;padding:14px;font-size:16px;background:rgba(8,15,27,.45);border-color:rgba(255,255,255,.18)}
+  .quote .field textarea{min-height:104px}
+  .quote .field input::placeholder,.quote .field textarea::placeholder{color:#7f8aa0}
+  .quote .err{font-size:13.5px}
+  .quote .field input[aria-invalid="true"]{border-color:#ff9b6b;box-shadow:0 0 0 3px rgba(255,155,107,.16)}
+  .quote #typeOpts .opt:last-child:nth-child(odd){grid-column:1/-1}
+  .quote .qnav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:22px}
+  .quote .qnav #qNext{grid-column:2;margin-left:0!important;justify-content:center;min-height:54px;width:100%}
+  .quote .qnav #qBack[hidden]+#qNext{grid-column:1/-1}
+  .quote .qnav .back{min-height:54px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#dfe4ec;font-size:15px}
+  .quote .qnav small{grid-column:1/-1;text-align:center;margin-top:4px}
+  .quote .done{padding:24px 20px}
+  .quote .done .ctas{display:grid;gap:10px}
+  .quote .done .ctas .btn{justify-content:center;width:100%}
 }

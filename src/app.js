@@ -125,17 +125,17 @@ if(qform){
   try{const t=sessionStorage.getItem('itop-type');if(t)selectType(t);}catch(_){}
   renderDesignBox();
   let qStep=1; const qBack=$('#qBack'), qNext=$('#qNext');
-  const showStep=(n,focus)=>{qStep=n;$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==n);$$('#qsteps li').forEach((li,i)=>{li.className=i+1<n?'done':i+1===n?'on':'';});
+  const showStep=(n,focus)=>{qStep=n;$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==n);$$('#qsteps li').forEach((li,i)=>{li.className=i+1<n?'past':i+1===n?'on':'';});
     qBack.hidden=n===1;qNext.innerHTML=n===3?'Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
-    if(n===2)renderDesignBox();if(focus){const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
-  const setErr=(id,msg)=>{const el=$('#e-'+id);if(el)el.textContent=msg;return !msg;};
+    if(n===2)renderDesignBox();if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
+  const setErr=(id,msg)=>{const el=$('#e-'+id);if(el)el.textContent=msg;const f=$('#f-'+id);if(f){if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');}return !msg;};
   const validate=n=>{const v=id=>$('#'+id).value.trim();
     if(n===1)return setErr('type',$('input[name="type"]:checked')?'':'Choose the project closest to yours.');
     if(n===2)return setErr('time',$('input[name="time"]:checked')?'':'Pick a rough start time. “Just exploring” is fine.');
     let ok=true,first=null;const chk=(id,cond,msg)=>{if(!setErr(id,cond?'':msg)){ok=false;first=first||$('#f-'+id);}};
     chk('name',v('f-name'),'Enter your name so we know who to ask for.');
     const ph=v('f-phone'),d=ph.replace(/\D/g,'');
-    chk('phone',/^\+?[\d\s().-]+$/.test(ph)&&d.length>=7&&d.length<=15,'Enter a valid phone number, including country code if outside the US.');
+    chk('phone',/^\+?[\d\s().-]+$/.test(ph)&&d.length>=7&&d.length<=15,'Enter a phone number we can reach you on.');
     chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email')),'Enter an email like name@example.com.');
     chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');
     if(first)first.focus();return ok;};
@@ -151,6 +151,8 @@ if(qform){
       <div class="ctas"><a class="btn btn-primary" href="${mail}">Send my request <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="tel:+19045259191"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (904) 525-9191</a></div></div>`;
   });
   qBack.addEventListener('click',()=>showStep(qStep-1,true));
+  qform.addEventListener('input',e=>{const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const m=$('#e-'+t.id.slice(2));if(m)m.textContent='';}});
+  qform.addEventListener('change',e=>{if(e.target.name==='type')setErr('type','');if(e.target.name==='time')setErr('time','');});
 }
 
 /* ---------------- photo galleries: filters + one shared lightbox (projects, design ideas, strips) ---------------- */

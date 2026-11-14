@@ -390,7 +390,7 @@ def area_card(h='h2', more=True):
 
 def quote_form(h='h2'):
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
-    radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v)}</span></label>' for v in vals)
+    radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
     return f'''<section class="quote" id="quote" aria-labelledby="quote-h">
     <div class="quote-bg" aria-hidden="true"><img src="{img('patio-circle', False)}" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
@@ -407,7 +407,7 @@ def quote_form(h='h2'):
         </ul>
       </div>
       <div class="qcard" id="qcard">
-        <div class="qprog"><ol class="qsteps" id="qsteps"><li class="on">Project</li><li>Details</li><li>Contact</li></ol></div>
+        <div class="qprog"><ol class="qsteps" id="qsteps"><li class="on"><i>1</i>Project</li><li><i>2</i>Details</li><li><i>3</i>Contact</li></ol></div>
         <form id="qform" novalidate>
           <fieldset data-step="1">
             <legend>What are we building?</legend>
@@ -428,7 +428,7 @@ def quote_form(h='h2'):
             <legend>Where do we call you?</legend>
             <div class="frow">
               <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></div>
-              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100 or +92 300 1234567"><span class="err" id="e-phone"></span></div>
+              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100"><span class="err" id="e-phone"></span></div>
             </div>
             <div class="frow">
               <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
