@@ -1982,12 +1982,13 @@ footer .hours dd{white-space:nowrap}
   .quote .err{font-size:13.5px}
   .quote .field input[aria-invalid="true"]{border-color:#ff9b6b;box-shadow:0 0 0 3px rgba(255,155,107,.16)}
   .quote #typeOpts .opt:last-child:nth-child(odd){grid-column:1/-1}
-  .quote .qnav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:22px}
-  .quote .qnav #qNext{grid-column:2;margin-left:0!important;justify-content:center;min-height:54px;width:100%}
+  .quote .qnav{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:22px}
+  .quote .qnav #qNext{grid-column:2;margin-left:0!important;justify-content:center;min-height:54px;width:100%;min-width:0;padding:0 14px;gap:8px;font-size:15px;letter-spacing:0}
   .quote .qnav #qBack[hidden]+#qNext{grid-column:1/-1}
-  .quote .qnav .back{min-height:54px;padding:0 18px;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#dfe4ec;font-size:15px}
+  .quote .qnav .back{min-height:54px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:12px;color:#dfe4ec;font-size:15px;white-space:nowrap;display:flex;align-items:center;justify-content:center;margin:0}
   .quote .qnav small{grid-column:1/-1;text-align:center;margin-top:4px}
   .quote .done{padding:24px 20px}
   .quote .done .ctas{display:grid;gap:10px}
   .quote .done .ctas .btn{justify-content:center;width:100%}
 }
+@media (max-width:380px){.quote .qnav #qNext svg{display:none}}

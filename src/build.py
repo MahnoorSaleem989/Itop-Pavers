@@ -430,6 +430,7 @@ def quote_form(h='h2'):
               <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></div>
               <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100"><span class="err" id="e-phone"></span></div>
             </div>
+            <div class="field"><label for="f-addr">Project address <i>*</i></label><input id="f-addr" autocomplete="street-address" placeholder="Street address, city"><span class="err" id="e-addr"></span></div>
             <div class="frow">
               <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
               <div class="field"><label for="f-zip">ZIP / postal code <i>*</i></label><input id="f-zip" autocomplete="postal-code" maxlength="10"><span class="err" id="e-zip"></span></div>

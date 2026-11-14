@@ -136,6 +136,7 @@ if(qform){
     chk('name',v('f-name'),'Enter your name so we know who to ask for.');
     const ph=v('f-phone'),d=ph.replace(/\D/g,'');
     chk('phone',/^\+?[\d\s().-]+$/.test(ph)&&d.length>=7&&d.length<=15,'Enter a phone number we can reach you on.');
+    chk('addr',v('f-addr').length>=5,'Enter the street address where the work will be done.');
     chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email')),'Enter an email like name@example.com.');
     chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');
     if(first)first.focus();return ok;};
@@ -144,7 +145,7 @@ if(qform){
     const full=$('#f-name').value.trim(),name=full.split(' ')[0],type=$('input[name="type"]:checked').value;
     const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:'Not given';};
     /* TODO(client): post to GoHighLevel. Until then the request goes through the visitor's own email app so no lead is lost. */
-    const body=[`Project: ${type}`,`Size: ${val('size')}`,`Start: ${val('time')}`,design&&design.used?`Pavers: ${designText()}`:'',`Notes: ${$('#f-msg').value.trim()||'None'}`,'',`Name: ${full}`,`Phone: ${$('#f-phone').value.trim()}`,`Email: ${$('#f-email').value.trim()}`,`ZIP / postal code: ${$('#f-zip').value.trim()}`].filter(Boolean).join('\n');
+    const body=[`Project: ${type}`,`Size: ${val('size')}`,`Start: ${val('time')}`,design&&design.used?`Pavers: ${designText()}`:'',`Notes: ${$('#f-msg').value.trim()||'None'}`,'',`Name: ${full}`,`Phone: ${$('#f-phone').value.trim()}`,`Project address: ${$('#f-addr').value.trim()}`,`Email: ${$('#f-email').value.trim()}`,`ZIP / postal code: ${$('#f-zip').value.trim()}`].filter(Boolean).join('\n');
     const mail=`mailto:info@itoppavers.com?subject=${encodeURIComponent('Free estimate request: '+type)}&body=${encodeURIComponent(body)}`;
     $('#qcard').innerHTML=`<div class="done" aria-live="polite"><p class="eyebrow">Almost done</p><h3>Thanks, ${esc(name)}. One last step.</h3><p>Send your request to our office and we’ll call you within one business day to book your free on-site visit.</p>
       <div class="done-sum"><b>${esc(type)}</b>${design&&design.used?`<span>${esc(designText())}</span>`:''}</div>
