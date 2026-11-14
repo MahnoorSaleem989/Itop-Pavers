@@ -11,7 +11,7 @@ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let DATA={}; try{const n=$('#site-data');if(n)DATA=JSON.parse(n.textContent);}catch(_){}
 const COLLS=DATA.colls||[], BORD=DATA.bord||[];
-const texSrc=(cid,col,t)=>`/img/pavers/${cid}-${col}${t?'-t':''}.webp`;
+const texSrc=(cid,col,t)=>`/img/pavers/${cid}-${col}${t==='p'?'-p':t?'-t':''}.webp`;
 const design=COLLS.length?{coll:COLLS[0],color:COLLS[0].c[0],border:BORD[0],pat:(COLLS[0].pats||[])[0],used:false}:null;
 const designText=()=>design?`${design.coll.name} · ${design.color[1]}${design.pat&&DATA.patn?` · ${DATA.patn[design.pat]}`:''} · ${design.border.name} border`:'';
 const labApi={pending:null};  /* paver picker -> 3D paver studio */
@@ -217,69 +217,84 @@ function paveePalette(src){
     g.drawImage(im,0,0,20,20);const d=g.getImageData(0,0,20,20).data,px=[];for(let i=0;i<d.length;i+=4)px.push([d[i],d[i+1],d[i+2],.3*d[i]+.59*d[i+1]+.11*d[i+2]]);
     px.sort((a,b)=>a[3]-b[3]);res(px.slice(Math.floor(px.length*.18),Math.floor(px.length*.97)));};im.onerror=()=>res([[205,187,156,180]]);im.src=src;});
 }
+const patchCache={};
+function pavePatch(src){return patchCache[src]||(patchCache[src]=new Promise(res=>{const im=new Image();im.decoding='async';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;}));}
+/* how many inches of paver one patch square represents (roughly the photo's scale) */
+const patchIn=c=>Math.max(4,Math.max(...c.units.flat())*.9);
+const isPillow=s=>/pillow|split/i.test(s||'');
 let _noise=null;function noiseTile(){if(_noise)return _noise;const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),d=g.createImageData(96,96);
   for(let i=0;i<d.data.length;i+=4){const v=128+(Math.random()-.5)*90;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}g.putImageData(d,0,0);return _noise=c;}
-/* draw a pattern: o={kind,units,pal,surface,span (inches across),border:{pal,depth}|null} */
+/* draw a pattern: o={kind,units,pal,patch,pin,surface,span (inches across),border:{pal,patch,pin,depth}|null}; each paver is cut from the real photo patches */
 function paveDraw(cv,o){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
-  const k=w/o.span,W=w/k,H=h/k,joint=Math.max(.9,k*.22),pillow=o.surface==='Pillow top',rad=pillow?Math.min(k*.7,5):Math.min(k*.18,1.6);
+  const k=w/o.span,W=w/k,H=h/k,joint=Math.max(.9,k*.22),pillow=isPillow(o.surface),rad=pillow?Math.min(k*.7,5):Math.min(k*.18,1.6);
   g.fillStyle='#6f675d';g.fillRect(0,0,w,h);
   const r=mkRnd(13),bd=o.border?o.border.depth:0;
-  const paver=(x,y,pw,ph,pal)=>{const c=pal[Math.floor(r()*pal.length)],f=.92+r()*.16;
+  const paver=(x,y,pw,ph,pal,im,pin)=>{
     const X=x*k+joint/2,Y=y*k+joint/2,PW=pw*k-joint,PH=ph*k-joint;if(PW<=0||PH<=0)return;
-    g.fillStyle=`rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
-    g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.fill();
+    if(im){const q=1/Math.max(pin,pw,ph),cw=pw*q,ch=ph*q,P=im.height,n=Math.max(1,Math.round(im.width/P)),idx=Math.floor(r()*n),u=r()*(1-cw),v=r()*(1-ch),f=.95+r()*.1;
+      if(pillow){g.save();g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.clip();}
+      g.drawImage(im,(idx+u)*P,v*P,cw*P,ch*P,X,Y,PW,PH);
+      g.fillStyle=f<1?`rgba(0,0,0,${(1-f).toFixed(3)})`:`rgba(255,255,255,${((f-1)*.6).toFixed(3)})`;g.fillRect(X,Y,PW,PH);
+      if(pillow)g.restore();}
+    else{const c=pal[Math.floor(r()*pal.length)],f=.92+r()*.16;
+      g.fillStyle=`rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
+      g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.fill();}
     const lw=Math.max(1,k*(pillow?.32:.16));g.fillStyle='rgba(255,255,255,.16)';g.fillRect(X+rad*.5,Y,PW-rad,lw);g.fillRect(X,Y+rad*.5,lw,PH-rad);
     g.fillStyle='rgba(0,0,0,.2)';g.fillRect(X+rad*.5,Y+PH-lw,PW-rad,lw);g.fillRect(X+PW-lw,Y+rad*.5,lw,PH-rad);};
   /* field */
   g.save();g.beginPath();g.rect(bd*k,bd*k,(W-2*bd)*k,(H-2*bd)*k);g.clip();
   const rot=o.kind==='h45'||o.kind==='diag';
   if(rot){const cx=W/2,cy=H/2,D=Math.hypot(W,H)/2+24;g.translate(cx*k,cy*k);g.rotate(Math.PI/4);
-    paveRects(o.kind==='h45'?'h90':'stack',o.units,-D,-D,D,D).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal));}
-  else paveRects(o.kind,o.units,0,0,W,H).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal));
+    paveRects(o.kind==='h45'?'h90':'stack',o.units,-D,-D,D,D).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal,o.patch,o.pin));}
+  else paveRects(o.kind,o.units,0,0,W,H).forEach(q=>paver(q[0],q[1],q[2],q[3],o.pal,o.patch,o.pin));
   g.restore();
   /* soldier-course border: 4x8 units standing perpendicular to each edge */
-  if(o.border){const bp=o.border.pal,s=4;
-    for(let x=0;x<W;x+=s){paver(x,0,s,bd,bp);paver(x,H-bd,s,bd,bp);}
-    for(let y=bd;y<H-bd;y+=s){paver(0,y,bd,s,bp);paver(W-bd,y,bd,s,bp);}}
+  if(o.border){const bp=o.border.pal,bi=o.border.patch,bn=o.border.pin||7.2,s=4;
+    for(let x=0;x<W;x+=s){paver(x,0,s,bd,bp,bi,bn);paver(x,H-bd,s,bd,bp,bi,bn);}
+    for(let y=bd;y<H-bd;y+=s){paver(0,y,bd,s,bp,bi,bn);paver(W-bd,y,bd,s,bp,bi,bn);}}
   /* fine surface grain */
-  g.globalAlpha=pillow?.16:.11;g.globalCompositeOperation='multiply';g.fillStyle=g.createPattern(noiseTile(),'repeat');g.fillRect(0,0,w,h);
+  g.globalAlpha=o.patch?.05:pillow?.16:.11;g.globalCompositeOperation='multiply';g.fillStyle=g.createPattern(noiseTile(),'repeat');g.fillRect(0,0,w,h);
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
 }
 const paveSpan=(c,thumb)=>{const L=Math.max(...c.units.flat());return thumb?L*6:clamp(L*13,100,230);};
 /* installation-pattern cards on service and styles pages */
 if($('canvas[data-pv]')&&COLLS.length){
   const drawAll=()=>$$('canvas[data-pv]').forEach(cv=>{const c=COLLS.find(x=>x.id===cv.dataset.coll);if(!c)return;
-    paveePalette(texSrc(c.id,c.c[0][0])).then(pal=>paveDraw(cv,{kind:cv.dataset.pv,units:c.units,pal,surface:c.surface,span:paveSpan(c,false)*.62,border:null}));});
+    Promise.all([paveePalette(texSrc(c.id,c.c[0][0])),pavePatch(texSrc(c.id,c.c[0][0],'p'))]).then(([pal,patch])=>paveDraw(cv,{kind:cv.dataset.pv,units:c.units,pal,patch,pin:patchIn(c),surface:c.surface,span:paveSpan(c,false)*.62,border:null}));});
   const io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();drawAll();}},{rootMargin:'400px 0px'}):null;
   io?io.observe($('.pvs')):drawAll();let pvT;addEventListener('resize',()=>{clearTimeout(pvT);pvT=setTimeout(drawAll,180);});
 }
 
 /* ---------------- paver styles explorer ---------------- */
-function radioKeys(group,sel,cb){group.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const bs=[...group.querySelectorAll(sel)];const i=(bs.findIndex(b=>b.getAttribute('aria-checked')==='true')+k+bs.length)%bs.length;cb(i);bs[i].focus();});}
+function radioKeys(group,sel,cb){group.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const bs=[...group.querySelectorAll(sel)];const i=(bs.findIndex(b=>b.getAttribute('aria-checked')==='true')+k+bs.length)%bs.length;cb(i,bs[i]);bs[i].focus();});}
 const sxColls=$('#sxColls');
 if(sxColls&&design){
   const sxSw=$('#sxSw'), sxTex=$('#sxTex'), sxInst=$('#sxInst'), sxBordEl=$('#sxBord'), sxPats=$('#sxPats'), sxPat=$('#sxPat'), stage=$('.sx-stage');
   if(!design.pat||!design.coll.pats.includes(design.pat))design.pat=design.coll.pats[0];
   let drawTok=0;
-  const drawPatterns=()=>{const c=design.coll,tok=++drawTok;
-    const bTex=design.border.tex?texSrc(design.border.tex[0],design.border.tex[1]):texSrc(c.id,design.color[0]);
-    Promise.all([paveePalette(texSrc(c.id,design.color[0])),paveePalette(bTex)]).then(([pal,bpal])=>{if(tok!==drawTok)return;
-      if(stage.classList.contains('mpat'))paveDraw(sxPat,{kind:design.pat,units:c.units,pal,surface:c.surface,span:paveSpan(c),border:{pal:bpal,depth:8}});
-      sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,surface:c.surface,span:paveSpan(c,true),border:null}));
-      const bc=design.border.tex?COLLS.find(x=>x.id===design.border.tex[0]):null;
-      const lo={coll:c,colName:design.color[1],pal,bpal,kind:design.pat,bMatch:!design.border.tex,bSurf:bc?bc.surface:c.surface};
+  const drawPatterns=()=>{const c=design.coll,tok=++drawTok,bt=design.border.tex;
+    const bc=bt?COLLS.find(x=>x.id===bt[0]):null;
+    const fP=texSrc(c.id,design.color[0],'p'),bP=bt?texSrc(bt[0],bt[1],'p'):fP,bTex=bt?texSrc(bt[0],bt[1]):texSrc(c.id,design.color[0]);
+    Promise.all([paveePalette(texSrc(c.id,design.color[0])),paveePalette(bTex),pavePatch(fP),pavePatch(bP)]).then(([pal,bpal,patch,bpatch])=>{if(tok!==drawTok)return;
+      const pin=patchIn(c),bpin=bc?patchIn(bc):pin;
+      if(stage.classList.contains('mpat'))paveDraw(sxPat,{kind:design.pat,units:c.units,pal,patch,pin,surface:c.surface,span:paveSpan(c),border:{pal:bpal,patch:bpatch,pin:bpin,depth:8}});
+      sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,patch,pin,surface:c.surface,span:paveSpan(c,true),border:null}));
+      const lo={coll:c,colName:design.color[1],pal,bpal,kind:design.pat,bMatch:!bt,bSurf:bc?bc.surface:c.surface,patch:patch?fP:null,bpatch:bpatch?bP:null,pin,bpin};
       if(labApi.set)labApi.set(lo);else labApi.pending=lo;});};
   let patsFor=null;
+  const moreColls=$('#sxMoreColls');
+  function openColls(v){if(!moreColls)return;sxColls.classList.toggle('open',v);moreColls.setAttribute('aria-expanded',v);moreColls.textContent=v?'Show fewer collections':`Show all ${COLLS.length} Tremron collections`;}
+  if(moreColls){moreColls.addEventListener('click',()=>openColls(!sxColls.classList.contains('open')));}
   const render=()=>{
     const c=design.coll,col=design.color;if(!c.pats.includes(design.pat))design.pat=c.pats[0];
-    sxColls.querySelectorAll('.sx-coll').forEach((b,i)=>{const on=COLLS[i]===c;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
+    sxColls.querySelectorAll('.sx-coll').forEach(b=>{const on=COLLS[+b.dataset.i]===c;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;if(on&&!b.offsetHeight)openColls(true);});
     sxSw.innerHTML=c.c.map(x=>`<button type="button" class="sx-c" role="radio" aria-checked="${x===col}" tabindex="${x===col?0:-1}" aria-label="${esc(x[1])}" title="${esc(x[1])}"><img src="${texSrc(c.id,x[0],1)}" alt=""><i>${esc(x[1])}</i></button>`).join('');
     if(patsFor!==c){patsFor=c;sxPats.innerHTML=c.pats.map(k=>`<button type="button" class="sx-p" role="radio" data-k="${k}"><canvas aria-hidden="true"></canvas><i>${esc(PATN[k]||k)}</i></button>`).join('');}
     sxPats.querySelectorAll('.sx-p').forEach(b=>{const on=b.dataset.k===design.pat;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
     $('#sxPatName').textContent=PATN[design.pat]||'';$('#sxMore').textContent=c.more&&c.more.length?`Also from Tremron: ${c.more.join(', ')}`:'';
-    $('#spSizes').textContent=c.sizes;$('#spSurf').textContent=c.surface;$('#spPats').textContent=c.pats.length+(c.more||[]).length;
+    $('#spSizes').textContent=c.sizes;$('#spSurf').textContent=c.surface+(c.finish?` · ${c.finish}`:'');$('#spPats').textContent=c.pats.length+(c.more||[]).length;
     sxTex.classList.add('ld');const im=new Image();im.onload=()=>{sxTex.src=im.src;sxTex.alt=`${c.name} pavers in ${col[1]}, close-up`;sxTex.classList.remove('ld');};im.src=texSrc(c.id,col[0]);
     if(sxInst.dataset.c!==c.id){sxInst.dataset.c=c.id;sxInst.src=`/img/pavers/installed-${c.id}.webp`;sxInst.alt=`${c.name} pavers installed`;}
     $('#sxColl').textContent=`${c.name} · ${PATN[design.pat]||''}`;$('#sxColor').textContent=col[1];$('#sxColorName').textContent=col[1];$('#sxInstCap').textContent=`${c.name}, installed · Photo: Tremron`;
@@ -294,7 +309,7 @@ if(sxColls&&design){
   sxSw.addEventListener('click',e=>{const b=e.target.closest('.sx-c');if(b)setCol([...sxSw.children].indexOf(b));});
   sxPats.addEventListener('click',e=>{const b=e.target.closest('.sx-p');if(b)setPat([...sxPats.children].indexOf(b));});
   sxBordEl.addEventListener('click',e=>{const b=e.target.closest('.sx-c');if(b)setBord([...sxBordEl.children].indexOf(b));});
-  radioKeys(sxColls,'.sx-coll',setColl);radioKeys(sxSw,'.sx-c',setCol);radioKeys(sxPats,'.sx-p',setPat);radioKeys(sxBordEl,'.sx-c',setBord);
+  radioKeys(sxColls,'.sx-coll',(i,b)=>setColl(+b.dataset.i));radioKeys(sxSw,'.sx-c',setCol);radioKeys(sxPats,'.sx-p',setPat);radioKeys(sxBordEl,'.sx-c',setBord);
   $$('[data-sxv]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.sxv;$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
     stage.classList.toggle('m3d',v==='3d');stage.classList.toggle('mpat',v==='pat');if(v==='pat')drawPatterns();sx3d.kick&&sx3d.kick();}));
   $('#useDesign').addEventListener('click',e=>{design.used=true;saveDesign();renderDesignBox();if(qform){e.preventDefault();e.stopPropagation();goTo($('#qcard'),'input,textarea');}});
@@ -319,8 +334,8 @@ if(finder&&COLLS.length){
   const apply=used=>{const r=pick();design.coll=r.c;design.color=r.col;if(used)design.used=true;
     const nm=(r.lay||'').toLowerCase(),key=r.c.id==='brick'?(nm.includes('45')?'h45':nm.includes('90')?'h90':nm.includes('running')?'rb':nm.includes('basket')?'basket':null):r.c.id==='park-plaza'?(nm.includes('herringbone')?'herr':nm.includes('running')?'stack':nm.includes('basket')?'ashlar':null):null;
     design.pat=key&&r.c.pats.includes(key)?key:r.c.pats[0];saveDesign();renderDesignBox();
-    const i=COLLS.indexOf(r.c);const cb=document.querySelectorAll('#sxColls .sx-coll')[i];if(cb){cb.click();const j=r.c.c.indexOf(r.col);const sw=document.querySelectorAll('#sxSw .sx-c')[j];sw&&sw.click();}return r;};
-  $('#fd3d').addEventListener('click',e=>{apply(false);if($('#studio')){e.preventDefault();e.stopPropagation();goTo($('#studio'));}});
+    const i=COLLS.indexOf(r.c);const cb=document.querySelector(`#sxColls .sx-coll[data-i="${i}"]`);if(cb){cb.click();const j=r.c.c.indexOf(r.col);const sw=document.querySelectorAll('#sxSw .sx-c')[j];sw&&sw.click();}return r;};
+  $('#fd3d').addEventListener('click',e=>{apply(false);const tg=$('#lab')||$('#studio');if(tg){e.preventDefault();e.stopPropagation();goTo(tg);}});
   $('#fdAdd').addEventListener('click',e=>{const r=apply(true);selectType(r.type);if($('#quote')){e.preventDefault();e.stopPropagation();goTo($('#qcard'),'input,textarea');}});
 }
 
@@ -626,13 +641,31 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   const clip=[];
   const pMat=()=>new T.MeshStandardMaterial({color:0xffffff,map:grain,bumpMap:grain,bumpScale:.0022,roughness:.86,metalness:0});
   const fieldMat=pMat(), borderMat=pMat(); fieldMat.clippingPlanes=clip; fieldMat.clipShadows=true;
+  /* each paver samples its own crop of the real photo patch strip, projected from above so the bevels carry the same surface: aPatch = (patch index, crop centre u, v, patch-units per foot) */
+  const patchShader=sh=>{sh.vertexShader='attribute vec4 aPatch;\n'+sh.vertexShader.replace('#include <uv_vertex>',
+    '#ifdef USE_UV\n vec2 lp=clamp(aPatch.yz+vec2(position.x,-position.z)*aPatch.w,vec2(.01),vec2(.99));vUv=vec2((aPatch.x+lp.x)*.25,lp.y);\n#endif');};
+  fieldMat.onBeforeCompile=borderMat.onBeforeCompile=patchShader;
+  const loader=new T.TextureLoader(),ptex={};
+  const photo=m=>m.map&&m.map!==grain;
+  /* calibrated so a sunlit paver renders at the photo's own brightness (measured against the Tremron swatch) */
+  const PHOTO_K=.45;
+  function loadPatch(src,cb){if(!src)return;if(ptex[src]){if(ptex[src].image)cb(ptex[src]);return;}
+    const t=ptex[src]=loader.load(src,()=>cb(t));t.encoding=T.sRGBEncoding;t.anisotropy=8;}
+  function applyMaps(){const fs=S.patch,bs=S.bMatch?S.patch:S.bpatch;
+    const set=(m,t)=>{m.map=t;m.bumpMap=t;m.bumpScale=.0016;recolor();};
+    loadPatch(fs,t=>{if(S.patch===fs)set(fieldMat,t);});loadPatch(bs,t=>{if((S.bMatch?S.patch:S.bpatch)===bs)set(borderMat,t);});}
+  /* a geometry per mesh (shared buffers) so each can carry its own per-instance crop attribute */
+  function instGeo(base,n,w,h,pin){const g=new T.BufferGeometry();g.index=base.index;for(const k in base.attributes)g.setAttribute(k,base.attributes[k]);
+    const a=new Float32Array(n*4),q=12/Math.max(pin,w*12,h*12),hx=Math.min(.5,w/2*q),hy=Math.min(.5,h/2*q);
+    for(let i=0;i<n;i++){a[i*4]=Math.floor(rnd()*4);a[i*4+1]=hx+rnd()*(1-2*hx);a[i*4+2]=hy+rnd()*(1-2*hy);a[i*4+3]=q;}
+    g.setAttribute('aPatch',new T.InstancedBufferAttribute(a,4));return g;}
   const stone=speckle({base:150,spread:60,n:5200,dot:2.4,rep:3}), sandTex=speckle({base:205,spread:26,n:4200,dot:1.4,rep:4});
   const sandMat=new T.MeshStandardMaterial({color:0xb9a27f,map:sandTex,roughness:1});
 
   /* paver geometry: rounded, bevelled; pillow top gets a soft crown */
   const geoCache={};
   function pGeo(w,h,surf){const key=`${w.toFixed(3)}x${h.toFixed(3)}${surf}`;if(geoCache[key])return geoCache[key];
-    const pillow=surf==='Pillow top',tex=surf==='Textured',b=pillow?.032:tex?.016:.009,rc=pillow?.06:tex?.03:.015;
+    const pillow=isPillow(surf),tex=/textured/i.test(surf),b=pillow?.032:tex?.016:.009,rc=pillow?.06:tex?.03:.015;
     const hw=w/2-b,hd=h/2-b,r=Math.max(.002,Math.min(rc,hw*.45,hd*.45)),s=new T.Shape();
     s.moveTo(-hw+r,-hd);s.lineTo(hw-r,-hd);s.quadraticCurveTo(hw,-hd,hw,-hd+r);s.lineTo(hw,hd-r);s.quadraticCurveTo(hw,hd,hw-r,hd);
     s.lineTo(-hw+r,hd);s.quadraticCurveTo(-hw,hd,-hw,hd-r);s.lineTo(-hw,-hd+r);s.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
@@ -664,15 +697,15 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
 
   linScene(scene);
   /* state shared with the paver picker */
-  const S={coll:null,colName:'',pal:[[205,190,165]],bpal:null,bMatch:false,bSurf:'Flat top',kind:'rr',W:16,D:12,sun:10,wet:0,wetT:0};
+  const S={coll:null,colName:'',pal:[[205,190,165]],bpal:null,bMatch:false,bSurf:'Flat top',kind:'rr',patch:null,bpatch:null,pin:8,bpin:7.2,W:16,D:12,sun:10,wet:0,wetT:0};
   const SAND={tan:'#b9a27f',grey:'#9b9a94',charcoal:'#4b4a47'};
   let meshes=[],items=[],layStart=0,laying=false,paverCount=0;
   const dummy=new T.Object3D(),col=new T.Color();
   const rnd=mkRnd(29);
-  const pick=pal=>{const c=pal[Math.floor(rnd()*pal.length)],f=.9+rnd()*.18;return col.setRGB(c[0]/255,c[1]/255,c[2]/255).convertSRGBToLinear().multiplyScalar(f);};
+  const pick=(pal,m)=>{if(m&&photo(m))return col.setScalar(PHOTO_K*(.94+rnd()*.12));const c=pal[Math.floor(rnd()*pal.length)],f=.9+rnd()*.18;return col.setRGB(c[0]/255,c[1]/255,c[2]/255).convertSRGBToLinear().multiplyScalar(f);};
 
   function lay(animate){
-    meshes.forEach(m=>scene.remove(m));meshes=[];items=[];if(!S.coll)return;
+    meshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});meshes=[];items=[];if(!S.coll)return;
     const c=S.coll,bd=IN(8),W=S.W,D=S.D,iw=W-2*bd,idp=D-2*bd;
     clip.length=0;clip.push(new T.Plane(new T.Vector3(1,0,0),iw/2),new T.Plane(new T.Vector3(-1,0,0),iw/2),new T.Plane(new T.Vector3(0,0,1),idp/2),new T.Plane(new T.Vector3(0,0,-1),idp/2));
     sandBed.scale.set(W,1,D);baseBox.scale.set(W+.7,1,D+.7);sandFill.scale.set(W,D,1);dims(W,D);
@@ -688,15 +721,15 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
       let gw=IN(w),gh=IN(h),rr=r;if(gw<gh){[gw,gh]=[gh,gw];rr+=Math.PI/2;}
       const key=`${gw.toFixed(3)}x${gh.toFixed(3)}`;(groups[key]=groups[key]||{gw,gh,list:[]}).list.push([x,z,rr]);});
     const order=(x,z)=>((x+W/2)/W*.55+(z+D/2)/D*.45);
-    Object.values(groups).forEach(g=>{const m=new T.InstancedMesh(pGeo(g.gw-JOINT,g.gh-JOINT,c.surface),fieldMat,g.list.length);
-      m.castShadow=m.receiveShadow=true;g.list.forEach(([x,z,r],i)=>{m.setColorAt(i,pick(S.pal));items.push({m,i,x,z,r,d:order(x,z)*1.8+rnd()*.25});});
+    Object.values(groups).forEach(g=>{const m=new T.InstancedMesh(instGeo(pGeo(g.gw-JOINT,g.gh-JOINT,c.surface),g.list.length,g.gw,g.gh,S.pin),fieldMat,g.list.length);
+      m.castShadow=m.receiveShadow=true;g.list.forEach(([x,z,r],i)=>{m.setColorAt(i,pick(S.pal,fieldMat));items.push({m,i,x,z,r,d:order(x,z)*1.8+rnd()*.25});});
       m.instanceColor.needsUpdate=true;scene.add(m);meshes.push(m);});
     /* soldier-course border: 4x8 units standing perpendicular to every edge */
     const bp=S.bMatch?S.pal:(S.bpal||S.pal),bs=S.bMatch?c.surface:S.bSurf,step=IN(4),list=[];
     for(let x=-W/2+step/2;x<W/2;x+=step){list.push([x,-D/2+bd/2,0]);list.push([x,D/2-bd/2,0]);}
     for(let z=-D/2+bd+step/2;z<D/2-bd;z+=step){list.push([-W/2+bd/2,z,Math.PI/2]);list.push([W/2-bd/2,z,Math.PI/2]);}
-    const bm=new T.InstancedMesh(pGeo(IN(4)-JOINT,IN(8)-JOINT,bs),borderMat,list.length);bm.castShadow=bm.receiveShadow=true;
-    list.forEach(([x,z,r],i)=>{bm.setColorAt(i,pick(bp));items.push({m:bm,i,x,z,r,d:order(x,z)*1.8+.35+rnd()*.2});});bm.instanceColor.needsUpdate=true;scene.add(bm);meshes.push(bm);
+    const bm=new T.InstancedMesh(instGeo(pGeo(IN(4)-JOINT,IN(8)-JOINT,bs),list.length,IN(4),IN(8),S.bMatch?S.pin:S.bpin),borderMat,list.length);bm.castShadow=bm.receiveShadow=true;
+    list.forEach(([x,z,r],i)=>{bm.setColorAt(i,pick(bp,borderMat));items.push({m:bm,i,x,z,r,d:order(x,z)*1.8+.35+rnd()*.2});});bm.instanceColor.needsUpdate=true;scene.add(bm);meshes.push(bm);
     paverCount=inside+list.length;
     laying=animate&&!reduce;layStart=performance.now();place(laying?0:99);hud();st.kick();
   }
@@ -705,7 +738,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
       dummy.position.set(it.x,(1-e)*3.2,it.z);dummy.rotation.set((1-e)*.35,it.r+(1-e)*.6,0);dummy.scale.setScalar(t<=0?1e-4:1);dummy.updateMatrix();
       it.m.setMatrixAt(it.i,dummy.matrix);dirty.add(it.m);}
     dirty.forEach(m=>m.instanceMatrix.needsUpdate=true);return moving;}
-  function recolor(){const byMesh=new Map();items.forEach(it=>{const border=it.m.material===borderMat;it.m.setColorAt(it.i,pick(border?(S.bMatch?S.pal:(S.bpal||S.pal)):S.pal));byMesh.set(it.m,1);});
+  function recolor(){const byMesh=new Map();items.forEach(it=>{const border=it.m.material===borderMat;it.m.setColorAt(it.i,pick(border?(S.bMatch?S.pal:(S.bpal||S.pal)):S.pal,it.m.material));byMesh.set(it.m,1);});
     byMesh.forEach((_,m)=>m.instanceColor.needsUpdate=true);hud();st.kick();}
   function hud(){if(!S.coll)return;$('#labName').textContent=`${S.coll.name} · ${S.colName}`;
     $('#labSpec').textContent=`${PATN[S.kind]||''} · ${S.D} × ${S.W} ft · ${S.W*S.D} sq ft · about ${Math.round(paverCount/10)*10} pavers`;
@@ -740,9 +773,9 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     const x=(pv.x+1)/2*st.w,yy=(1-pv.y)/2*st.h,ok=pv.z<1&&x>10&&x<st.w-10&&yy>10&&yy<st.h-10;d[i].style.opacity=ok?1:0;d[i].style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px)`;});}
 
   st.onInit=()=>{
-    setSun();if(S.coll)lay(true);};
+    setSun();if(S.coll){lay(true);applyMaps();}};
   labApi.set=o=>{const relay=!S.coll||o.coll!==S.coll||o.kind!==S.kind||o.bSurf!==S.bSurf||o.bMatch!==S.bMatch;Object.assign(S,o);
-    if(!st.ready)return;relay?lay(true):recolor();};
+    if(!st.ready)return;relay?lay(true):recolor();applyMaps();};
   if(labApi.pending)labApi.set(labApi.pending);
 
   /* controls */

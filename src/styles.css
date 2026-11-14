@@ -1852,3 +1852,42 @@ footer .hours dd{white-space:nowrap}
   .lab-hud{left:12px;top:12px}
 }
 .no3d #labRelay{display:none}
+
+/* =====================================================================
+   Full Tremron catalogue in the picker (2026-11-14): 14 collections in
+   three groups; collapsed to the first group on desktop with a fade and
+   a "show all" toggle. Phones keep the swipe rail with everything in it.
+   ===================================================================== */
+.sx-grp{grid-column:1/-1;margin:8px 0 0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.sx-grp:first-child{margin-top:0}
+.sx-colls:not(.open) button.sx-coll:nth-of-type(n+6),.sx-colls:not(.open) .sx-grp:not(:first-child){display:none}
+.sx-more-colls{margin-top:8px;background:none;border:0;padding:6px 0;color:var(--orange);font:600 13.5px/1.2 var(--f-display);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sx-more-colls:hover{color:#fff}
+@media (max-width:560px){
+  .sx-colls:not(.open) button.sx-coll:nth-of-type(n+6){display:grid}
+  .sx-grp,.sx-more-colls{display:none}
+}
+/* desktop: the pattern stage keeps a steady size and stays in view while the longer panel scrolls */
+@media (min-width:1061px){.sx-stage{position:sticky;top:96px;align-self:start;height:min(760px,calc(100vh - 120px));min-height:560px}}
+/* 14 collection cards (styles page) and the Belgard catalogue */
+.colls{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.coll p{font-size:13.5px}
+.bels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.bels{grid-template-columns:1fr 1fr}}
+.bel{background:#fff;border:1px solid rgba(8,15,27,.07);border-radius:20px;padding:10px 10px 18px}
+.bel figure{margin:0;position:relative}
+.bel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.bel figcaption{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(11,20,35,.6);padding:3px 8px;border-radius:99px}
+.bel h3{margin:14px 6px 4px;font:600 17px/1.2 var(--f-display)}
+.bel p{margin:0 6px;font-size:13.5px;color:#4d5a72}
+.bel .bel-sz{margin-top:8px;font-size:12.5px;color:#56627a}
+.bel-also{margin-top:18px;color:#4d5a72}
+.sx-colls-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-top:6px}
+.sx-colls-foot .sx-more-colls{margin-top:0}
+.sx-belg{font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.sx-belg:hover{color:#fff}
+@media (max-width:560px){.sx-colls-foot{justify-content:flex-start}.bels{grid-template-columns:1fr 1fr;gap:10px}.bel h3{font-size:15px}.bel p:not(.bel-sz){display:none}}
+/* 14 collections of patterns: two columns on desktop, swipe rows on phones */
+@media (min-width:900px){.pvs{grid-template-columns:1fr 1fr}.pv-row{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.pv-head{flex-direction:column;gap:2px}}
+@media (max-width:560px){.pv-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
+  .pv-row::-webkit-scrollbar{display:none}.pv{scroll-snap-align:start}.pv-coll{padding:14px 18px}}
