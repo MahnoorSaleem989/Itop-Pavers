@@ -189,7 +189,7 @@ def footer():
     <div class="legal"><span>© {YEAR} {BIZ['legal_name']} · Licensed Florida contractor {BIZ['licence']}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-use/">Terms of Use</a> · <a href="/cookie-policy/">Cookie Policy</a></span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Quick actions"><a href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call</a><a href="/get-a-quote/">Free estimate</a></nav>'''
+<nav class="mbar" aria-label="Quick actions"><a href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call</a><button type="button" data-chat aria-label="Chat with iTOP Pavers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>Chat</button><a href="/get-a-quote/">Free estimate</a></nav>'''
 
 LIGHTBOX = '''<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo" hidden>
   <figure><img id="lbImg" alt=""></figure>
@@ -631,7 +631,7 @@ def why_section():
     cards = ''.join(f'<div class="bento {cls}"><p class="big">{n}<span>{u}</span></p><p>{e(d)}</p></div>' for n, u, d, cls in stats)
     rows = [('Free on-site consultation', 'Measured, with a detailed written estimate'), ('HOA, engineering & permits', 'We take care of the approvals'),
             ('One team for the whole backyard', 'Pavers, pools, kitchens, pergolas & enclosures'), ('Licensed Florida contractor', BIZ['licence']),
-            ('Tremron paver collections', '5 collections, many colour blends'), ('Office hours', 'Mon–Fri 8–6 · Sat 9–1')]
+            ('Paver choice', 'All 14 Tremron collections, plus Belgard'), ('Office hours', 'Mon–Fri 8–6 · Sat 9–1')]
     tbl = ''.join(f'<tr><th scope="row">{e(a)}</th><td><span class="ok" aria-hidden="true">✓</span>{e(b)}</td></tr>' for a, b in rows)
     return f"""<section class="why-sec" aria-labelledby="why-h">
   <div class="wrap">

@@ -1891,3 +1891,52 @@ footer .hours dd{white-space:nowrap}
 @media (min-width:900px){.pvs{grid-template-columns:1fr 1fr}.pv-row{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.pv-head{flex-direction:column;gap:2px}}
 @media (max-width:560px){.pv-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}
   .pv-row::-webkit-scrollbar{display:none}.pv{scroll-snap-align:start}.pv-coll{padding:14px 18px}}
+
+/* =====================================================================
+   Phone readability pass (2026-11-14, client: "still difficult to see on
+   my phone"): solid header and bottom bar (no text showing through),
+   chat moves into the bottom bar instead of floating over content,
+   photo section readable, small grey text made larger and lighter.
+   ===================================================================== */
+@media (max-width:760px){
+  .top.scrolled .bar .wrap,.top .bar .wrap{background:#0e192d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:rgba(255,255,255,.12)}
+  .mbar{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr;background:#0e192d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 14px 34px -12px rgba(4,9,20,.7)}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font:700 15px/1 var(--f-body);color:#fff;background:none;border:0;border-left:1px solid rgba(255,255,255,.1);text-decoration:none;cursor:pointer;padding:0}
+  .mbar a:first-child{border-left:0}
+  .mbar a:last-child{background:var(--orange);color:#0c1527;border-left:0}
+  .mbar button svg{width:18px;height:18px;color:var(--orange)}
+  .chat-btn{display:none}
+  .chat{right:10px;left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));pointer-events:none}
+  .chat.open,.chat-p{pointer-events:auto}
+  .chat-p{bottom:calc(76px + env(safe-area-inset-bottom,0px));max-height:calc(100svh - 170px)}
+  /* photo section: still photo, strong shade behind the words */
+  .rshot-stick{height:min(78svh,640px)}
+  .rshot-frame::after{background:linear-gradient(0deg,rgba(11,20,37,.95) 0%,rgba(11,20,37,.78) 38%,rgba(11,20,37,.25) 64%,rgba(11,20,37,0) 80%),linear-gradient(180deg,rgba(11,20,37,.5),transparent 25%)!important;opacity:1!important}
+  .rshot-copy{opacity:1!important;transform:none!important;bottom:28px}
+  .rshot-copy p:not(.eyebrow){color:rgba(255,255,255,.92)}
+}
+@media (max-width:560px){
+  /* small print: 12-13px grey -> 13.5px and lighter */
+  .fd-note,.sx-more,.studio-note,.lab-note,.qnav small,.legal span,.pv-note,.sx-belg,.chat-fine,.lv-foot,.pv-more{font-size:13.5px!important;line-height:1.5}
+  .fd-note,.sx-more,.studio-note,.lab-note,.qnav small,.sx-belg{color:#b9c2d2!important}
+  /* card text */
+  .svc p,.coll p,.step p,.pv-head p,.bel p{font-size:14.5px!important;line-height:1.5}
+  .step p{color:#c3cad7!important}
+  .svc p,.coll p,.pv-head p,.bel p{color:#3f4b62!important}
+  .coll .blends,.bel .bel-sz{font-size:13.5px!important;color:#4d5a72!important}
+  table th,table td{font-size:14.5px!important}
+  .sx-spec dt{font-size:11.5px}.sx-spec dd{font-size:14.5px}
+  .sx-swl .sx-c i,.sx-p i{font-size:12.5px}
+  /* the tilted service-area map is too small to read on a phone; the town list and address stay */
+  .map{display:none}
+}
+@media (max-width:560px){
+  /* pattern cards: the swipe row must not widen its card past the screen */
+  .pvs{grid-template-columns:minmax(0,1fr)}.pv-coll{min-width:0}
+  /* 14 collection cards: two per row */
+  .colls{grid-template-columns:1fr 1fr!important;gap:10px}
+  .coll{padding:8px 8px 14px;border-radius:16px}
+  .coll h3{font-size:15.5px;margin:10px 4px 4px}
+  .coll p:not(.blends){display:none}
+  .coll .blends{margin:0 4px}
+}

@@ -387,7 +387,7 @@ function sxPhoto(){const st=$('.sx-stage');if(!st||!st.classList.contains('m3d')
   new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;clearTimeout(tm);if(v&&st.classList.contains('m3d')&&!st.classList.contains('drawn'))tm=setTimeout(()=>{if(!st.classList.contains('drawn'))sxPhoto();},6500);},{threshold:.3}).observe(st);})();
 
 /* ---------------- full-bleed photo moment: the photo grows from a framed card to full screen as you scroll ---------------- */
-(function(){const sec=$('.rshot');if(!sec||reduce)return;let q=0;
+(function(){const sec=$('.rshot');if(!sec||reduce||innerWidth<761)return;let q=0;
   const f=()=>{q=0;const r=sec.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight);if(r.bottom<-50||r.top>innerHeight+50)return;
     sec.style.setProperty('--p',Math.min(1,clamp(-r.top/span,0,1)/.6).toFixed(4));};
   sec.style.setProperty('--p',0);sec.classList.add('live');
@@ -416,13 +416,14 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
 (function(){const box=$('#chat');if(!box)return;
   const crm=box.dataset.crm,hook=box.dataset.hook;
   if(crm){/* CRM widget configured: load it instead of ours, when the browser is idle */
-    box.remove();const load=()=>{const s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id',crm);s.async=true;document.body.appendChild(s);};
+    box.remove();$$('[data-chat]').forEach(b=>b.remove());const load=()=>{const s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id',crm);s.async=true;document.body.appendChild(s);};
     ('requestIdleCallback' in window?requestIdleCallback:setTimeout)(load,2500);return;}
   const btn=$('#chatBtn'),panel=$('#chatPanel'),form=$('#chatForm'),done=$('#chatDone'),err=$('#chatErr'),nm=$('#chatName'),ph=$('#chatPhone'),msg=$('#chatMsg');
   const touch=matchMedia('(hover:none)').matches;
   const open=on=>{panel.hidden=!on;box.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat with iTOP Pavers');
     if(on&&!touch)setTimeout(()=>(form.hidden?btn:nm).focus(),60);};
   btn.addEventListener('click',()=>open(panel.hidden));
+  $$('[data-chat]').forEach(b=>b.addEventListener('click',()=>open(panel.hidden)));
   $('#chatClose').addEventListener('click',()=>{open(false);btn.focus();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);btn.focus();}});
   ph.addEventListener('input',()=>{const d=ph.value.replace(/\D/g,'').replace(/^1/,'').slice(0,10);ph.value=d.length>6?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:d.length>3?`(${d.slice(0,3)}) ${d.slice(3)}`:d;});
