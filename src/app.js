@@ -660,12 +660,13 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     for(let i=0;i<n;i++){a[i*4]=Math.floor(rnd()*4);a[i*4+1]=hx+rnd()*(1-2*hx);a[i*4+2]=hy+rnd()*(1-2*hy);a[i*4+3]=q;}
     g.setAttribute('aPatch',new T.InstancedBufferAttribute(a,4));return g;}
   const stone=speckle({base:150,spread:60,n:5200,dot:2.4,rep:3}), sandTex=speckle({base:205,spread:26,n:4200,dot:1.4,rep:4});
-  const sandMat=new T.MeshStandardMaterial({color:0xb9a27f,map:sandTex,roughness:1});
+  const sandMat=new T.MeshStandardMaterial({color:0xcdb183,map:sandTex,roughness:1});
 
   /* paver geometry: rounded, bevelled; pillow top gets a soft crown */
   const geoCache={};
+  const bevel=surf=>isPillow(surf)?.032:/textured/i.test(surf)?.016:.009;
   function pGeo(w,h,surf){const key=`${w.toFixed(3)}x${h.toFixed(3)}${surf}`;if(geoCache[key])return geoCache[key];
-    const pillow=isPillow(surf),tex=/textured/i.test(surf),b=pillow?.032:tex?.016:.009,rc=pillow?.06:tex?.03:.015;
+    const pillow=isPillow(surf),tex=/textured/i.test(surf),b=bevel(surf),rc=pillow?.06:tex?.03:.015;
     const hw=w/2-b,hd=h/2-b,r=Math.max(.002,Math.min(rc,hw*.45,hd*.45)),s=new T.Shape();
     s.moveTo(-hw+r,-hd);s.lineTo(hw-r,-hd);s.quadraticCurveTo(hw,-hd,hw,-hd+r);s.lineTo(hw,hd-r);s.quadraticCurveTo(hw,hd,hw-r,hd);
     s.lineTo(-hw+r,hd);s.quadraticCurveTo(-hw,hd,-hw,hd-r);s.lineTo(-hw,-hd+r);s.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
@@ -698,7 +699,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   linScene(scene);
   /* state shared with the paver picker */
   const S={coll:null,colName:'',pal:[[205,190,165]],bpal:null,bMatch:false,bSurf:'Flat top',kind:'rr',patch:null,bpatch:null,pin:8,bpin:7.2,W:16,D:12,sun:10,wet:0,wetT:0};
-  const SAND={tan:'#b9a27f',grey:'#9b9a94',charcoal:'#4b4a47'};
+  const SAND={tan:'#cdb183',grey:'#a9a9a4',charcoal:'#3e3d3b'};
   let meshes=[],items=[],layStart=0,laying=false,paverCount=0;
   const dummy=new T.Object3D(),col=new T.Color();
   const rnd=mkRnd(29);
@@ -708,6 +709,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     meshes.forEach(m=>{scene.remove(m);m.geometry.dispose();});meshes=[];items=[];if(!S.coll)return;
     const c=S.coll,bd=IN(8),W=S.W,D=S.D,iw=W-2*bd,idp=D-2*bd;
     clip.length=0;clip.push(new T.Plane(new T.Vector3(1,0,0),iw/2),new T.Plane(new T.Vector3(-1,0,0),iw/2),new T.Plane(new T.Vector3(0,0,1),idp/2),new T.Plane(new T.Vector3(0,0,-1),idp/2));
+    sandFill.position.y=T_PAV-bevel(c.surface)*.7-.002;
     sandBed.scale.set(W,1,D);baseBox.scale.set(W+.7,1,D+.7);sandFill.scale.set(W,D,1);dims(W,D);
     /* field: the same pattern generator as the 2D previews, in inches */
     const rot=S.kind==='h45'||S.kind==='diag',base=S.kind==='h45'?'h90':S.kind==='diag'?'stack':S.kind,Wi=iw*12,Di=idp*12;
