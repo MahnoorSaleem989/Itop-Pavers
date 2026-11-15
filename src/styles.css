@@ -1494,7 +1494,7 @@ section{padding-block:clamp(72px,8.5vw,120px)}
    Photo-field hero (2026-11-13): real iTOP job photos laid like pavers
    (running bond), seen in perspective like looking across a patio.
    Each course drifts slowly; tiles "lay" in on load. The 3D yard is now
-   a section further down (#yard3d).
+   in the paver section further down (#lab).
    ===================================================================== */
 .phx{position:relative;min-height:min(100svh,980px);background:#0c1527;color:#fff;overflow:hidden;isolation:isolate;margin-top:-82px;padding:0!important;display:flex}
 .phx-field{position:absolute;inset:0;z-index:0;perspective:1500px;perspective-origin:62% 35%}

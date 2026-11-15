@@ -684,7 +684,7 @@ def p_home():
         {eyebrow(HERO['eyebrow'])}
         <h1 id="h1" class="display">Crafting unique <em>outdoor</em> spaces.</h1>
         <p class="lede">{e(HERO['lede'])}</p>
-        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#yard3d">{e(HERO['cta2'])} {ic('i-down')}</a></div>
+        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="#lab">{e(HERO['cta2'])} {ic('i-down')}</a></div>
         <ul class="h3d-stats"><li><b>{BIZ['experience']}</b><span>building outdoor spaces</span></li><li><b>Licensed</b><span>Florida {BIZ['licence']}</span></li><li><b>One crew</b><span>pavers to pools</span></li><li><b>Free</b><span>on-site estimate</span></li></ul>
       </div>
     </div>
