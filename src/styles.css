@@ -1992,3 +1992,37 @@ footer .hours dd{white-space:nowrap}
   .quote .done .ctas .btn{justify-content:center;width:100%}
 }
 @media (max-width:380px){.quote .qnav #qNext svg{display:none}}
+
+/* =====================================================================
+   Glass navigation (2026-11-15, client prefers a transparent nav bar):
+   the bar stays see-through everywhere (desktop and phone) but pops out
+   through a strong blur, a bright hairline edge, a deep shadow and text
+   shadows on the links. Over light sections (.on-light, set in app.js)
+   the glass thickens so white links keep a 7:1 contrast. Open menus are
+   near-solid so their lists stay readable.
+   ===================================================================== */
+.bar .wrap,.top.scrolled .bar .wrap{background:rgba(12,22,41,.38);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 18px 44px -18px rgba(5,10,22,.75),0 2px 6px rgba(5,10,22,.25),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04);
+  transition:height .35s ease,background .35s,border-color .35s,box-shadow .35s}
+.top.scrolled .bar .wrap{background:rgba(12,22,41,.5)}
+/* over light sections: white frosted glass with navy text (logo, links, phone and burger follow) */
+.top.on-light:not(.mega-open) .bar .wrap{background:rgba(255,255,255,.55);border-color:rgba(12,22,41,.12);box-shadow:0 16px 38px -18px rgba(12,22,41,.4),0 2px 6px rgba(12,22,41,.08),inset 0 1px 0 rgba(255,255,255,.7)}
+.top.on-light:not(.mega-open) .brand,.top.on-light:not(.mega-open) .nl,.top.on-light:not(.mega-open) .callbox b{color:#0e192d;text-shadow:none!important}
+.top.on-light:not(.mega-open) .nl:hover{color:var(--orange-text,#b84c06)}
+.top.on-light:not(.mega-open) .nl-ind{background:rgba(12,22,41,.07);border-color:rgba(12,22,41,.1)}
+.top.on-light:not(.mega-open) .callbox .ci{border-color:rgba(12,22,41,.2)}
+.top.on-light:not(.mega-open) .burger{color:#0e192d;background:rgba(12,22,41,.06);border-color:rgba(12,22,41,.16)}
+.brand,.nl,.callbox b,.burger{transition:color .3s,background .3s,border-color .3s}
+.bar .wrap .menu a,.bar .wrap .menu button,.bar .wrap .bar-r a:not(.btn){text-shadow:0 1px 10px rgba(5,10,22,.55)}
+.top.on-mixed .bar .wrap{background:rgba(12,22,41,.8)}
+.top.mega-open .bar .wrap,.top.scrolled.mega-open .bar .wrap{background:rgba(12,22,41,.95)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar .wrap,.top.scrolled .bar .wrap{background:rgba(12,22,41,.86)}}
+@media (max-width:760px){
+  .top .bar .wrap,.top.scrolled .bar .wrap{background:rgba(12,22,41,.52)!important;backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;border-color:rgba(255,255,255,.2)}
+  .top.on-mixed .bar .wrap{background:rgba(12,22,41,.84)!important}
+  .top.on-light:not(.mega-open) .bar .wrap{background:rgba(255,255,255,.62)!important;border-color:rgba(12,22,41,.12)}
+  html.lock .top:not(#_) .bar .wrap{background:#0d1628!important;border-color:rgba(255,255,255,.2)}
+  html.lock .top:not(#_) .brand{color:#fff}html.lock .top:not(#_) .burger{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+  .mnav{background:#0d1628}}

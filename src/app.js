@@ -92,9 +92,17 @@ if(hdr){
     addEventListener('resize',()=>{if(!hover)rest();}); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rest); rest();}
 }
 
+/* glass nav: thicken the glass while it floats over a light section so the white links keep their contrast */
+function lum(c){const m=c.match(/[\d.]+/g);if(!m||(m[3]!==undefined&&+m[3]<.5))return -1;const [r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b;}
+function hdrTone(){const w=hdr.querySelector('.bar .wrap');if(!w)return;const r=w.getBoundingClientRect();let lit=0,n=0;
+  for(const f of [.015,.28,.5,.72,.985]){const els=document.elementsFromPoint(r.left+r.width*f,r.top+r.height/2);
+    let L=-1;for(const e of els){if(hdr.contains(e))continue;if(/^(IMG|VIDEO|CANVAS|PICTURE|svg)$/.test(e.tagName)&&e.getBoundingClientRect().width>120){L=0;break;}
+      const cs=getComputedStyle(e);if(cs.backgroundImage.indexOf('url(')>-1){L=0;break;}L=lum(cs.backgroundColor);if(L>=0)break;}
+    if(L<0)L=lum(getComputedStyle(document.body).backgroundColor);n++;if(L>.35)lit++;}
+  hdr.classList.toggle('on-light',lit>=3);hdr.classList.toggle('on-mixed',lit>0&&lit<3);}
 /* ---------------- scroll-linked ---------------- */
 const scrollers=[]; let ticking=false;
-function onScroll(){ticking=false;const y=scrollY;if(hdr){hdr.classList.toggle('scrolled',y>40);const max=document.documentElement.scrollHeight-innerHeight;hdr.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):0);}scrollers.forEach(f=>f());}
+function onScroll(){ticking=false;const y=scrollY;if(hdr){hdr.classList.toggle('scrolled',y>40);const max=document.documentElement.scrollHeight-innerHeight;hdr.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):0);hdrTone();}scrollers.forEach(f=>f());}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(onScroll));
 const stepsEl=$('#steps'); if(stepsEl)scrollers.push(()=>{const r=stepsEl.getBoundingClientRect();stepsEl.style.setProperty('--sp',clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1).toFixed(3));});
