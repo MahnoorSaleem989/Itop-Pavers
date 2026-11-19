@@ -90,7 +90,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0f1b30">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BIZ['name']}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{U(og_img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iTOP Pavers, paver contractor in Northeast Florida">
@@ -284,7 +284,7 @@ PAVER_EDGE = ''  # brick edge strip removed (read as decorative/AI); sections me
 TRUST = [('i-shield', 'Licensed contractor', f'Florida {BIZ["licence"]}'), ('i-clip', 'Permits & HOA handled', 'Approvals done for you'),
          ('i-cube', 'Tremron & Belgard', 'Pavers we install'), ('i-ruler', 'Free on-site estimate', 'Measured and in writing')]
 def trust_bar():
-    return '<section class="trust" aria-label="Why homeowners choose iTOP Pavers"><div class="wrap trust-in">' + ''.join(
+    return '<section class="trust light" aria-label="Why homeowners choose iTOP Pavers"><div class="wrap trust-in">' + ''.join(
         f'<div class="tcard"><span class="tic">{ic(i)}</span><div><b>{e(t)}</b><span>{e(d)}</span></div></div>' for i, t, d in TRUST) + '</div></section>'
 
 def svc_card(s, h='h3'):
@@ -327,10 +327,10 @@ def inspo_block(cats=None, strip=False):
         f'<button class="chip" type="button" data-f="{e(c)}" aria-pressed="false">{e(c)}<span>{sum(1 for x in items if x["t"] == c)}</span></button>' for c in present)
     return f'<div class="gallery" data-gallery><div class="filters" role="group" aria-label="Filter design ideas">{chips}</div><div class="proj-grid inspo-grid">{tiles}</div></div>'
 
-def process_section(light=True):
+def process_section(light=False):
     steps = ''.join(f'<li class="step"><div class="n">0{i + 1}</div><h3>{e(t)}</h3><p>{e(d)}</p><span class="tag">{e(tag)}</span></li>' for i, (t, d, tag) in enumerate(PROCESS))
     adv = ''.join(f'<li>{e(a)}</li>' for a in ADVANTAGE)
-    return f'''<section class="process" id="process" aria-labelledby="proc-h">
+    return f'''<section class="process{' light sand' if light else ''}" id="process" aria-labelledby="proc-h">
   <div class="wrap">
     {sec_head('Our process', 'Four steps. No surprises.', 'You get a clear plan and a written estimate before work begins. We take care of HOA, engineering and permit approvals and keep you updated until the job is done.', 'proc-h')}
     <ol class="steps" id="steps">{steps}</ol>
@@ -394,7 +394,7 @@ def area_card(h='h2', more=True):
 def quote_form(h='h2'):
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
     radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
-    return f"""<section class="quote" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}">
+    return f"""<section class="quote light sand" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}">
     <div class="wrap quote-in">
       <div class="quote-copy">
         {eyebrow('Free estimate')}
@@ -610,22 +610,23 @@ def p_home():
     </div>
   </section>"""
     F = FEATURE
-    slots = ''.join(f'<figure class="slot" data-todo="{e(fname)}"><span>{ic("i-camera")}</span><figcaption><b>{e(t)}</b><small>Photo to come</small></figcaption></figure>' for t, fname in F['slots'])
-    feature = f"""<section class="feature" id="work" aria-labelledby="feat-h">
+    more_jobs = [p for p in PROJ if p['img'] in ('driveway-curved', 'driveway-long', 'driveway-border')]
+    slots = ''.join(f'<a class="fj" href="/projects/"><img src="{img(p["img"])}" alt="{e(p["title"])}: {e(p["sub"])}, by iTOP Pavers" loading="lazy" decoding="async"><span><b>{e(p["title"])}</b><small>{e(p["sub"])}</small></span></a>' for p in more_jobs)
+    feature = f"""<section class="feature light sand" id="work" aria-labelledby="feat-h">
     <div class="wrap">
       <figure class="feat-photo"><img src="{img(F['img'], False)}" srcset="{img(F['img'])} 720w, {img(F['img'], False)} 1600w" sizes="(max-width:1260px) 100vw, 1220px" alt="{e(F['alt'])}" loading="lazy" decoding="async"></figure>
       <div class="feat-in">
         <div>{eyebrow(F['eyebrow'])}<h2 class="display" id="feat-h">{e(F['h2'])}</h2></div>
         <div><p class="lede">{e(F['text'])}</p><div class="ctas"><a class="btn btn-primary" href="/get-a-quote/" data-q="Driveway">Get an estimate like this {ARROW}</a><a class="btn btn-ghost" href="/projects/">See all projects</a></div></div>
       </div>
-      <div class="feat-seq" aria-label="More photos of this project">{slots}</div>
+      <div class="feat-seq" aria-label="More driveways by our crew">{slots}</div>
     </div>
   </section>"""
     reviews = f"""<section class="reviews" id="reviews" aria-labelledby="rev-h">
     <div class="wrap duo">
       <div class="card rev-card">{eyebrow('Reviews')}<h2 class="display h-md" id="rev-h">Hear it from our homeowners.</h2>
         <p class="lede">Read what Jacksonville and St. Johns County homeowners say about working with our crew, in their own words on Google.</p>
-        <div class="rev-slot" data-todo="Google reviews widget"><span class="rev-stars" aria-hidden="true">{ic('i-star')}{ic('i-star')}{ic('i-star')}{ic('i-star')}{ic('i-star')}</span><p>Google reviews appear here once the review feed is connected.</p></div>
+        <figure class="rev-photo"><img src="{img('patio-firepit-lake')}" alt="Lakeside paver patio with fire pit and seat wall by iTOP Pavers" loading="lazy" decoding="async"><figcaption>Lakeside fire pit and seat wall · iTOP Pavers</figcaption></figure>
         <div class="ctas"><a class="btn btn-primary" href="{BIZ['google_reviews']}" target="_blank" rel="noopener">Read our Google reviews {ARROW}</a></div></div>
       {area_card()}
     </div>
@@ -637,9 +638,9 @@ def p_home():
   {styles_explorer()}
   {live_section()}
   {build_section()}
-  {process_section()}
+  {process_section(light=True)}
   {reviews}
-  <section id="faq" class="faq-sec" aria-labelledby="faq-h"><div class="wrap faq-wrap">
+  <section id="faq" class="faq-sec light" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display h-md" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and the free estimate.</p><p class="more-link"><a href="/faq/">All questions {ARROW}</a></p></div>
     {faq_list(HOME_FAQ[:6])}
   </div></section>
@@ -755,7 +756,7 @@ def p_projects():
 def p_about():
     crumbs = [('Home', '/'), ('About', '/about/')]
     aside = (f'<figure class="phero-ph portrait"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>{e(BIZ["manager"])} · Manager</figcaption></figure>' if OWNER_PHOTO
-             else f'<figure class="phero-ph portrait slot" data-todo="new owner photo"><span>{ic("i-camera")}</span><figcaption><b>{e(BIZ["manager"])}</b><small>Manager · new photo to come</small></figcaption></figure>')
+             else f'<figure class="phero-ph"><img src="{img("driveway-gated", False)}" alt="Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>Gated entry driveway · iTOP Pavers</figcaption></figure>')
     main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed paver contractor led by a builder',
                      f'iTOP Pavers is a licensed Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
     story = ''.join(f'<p>{e(p)}</p>' for p in ABOUT['story'])
