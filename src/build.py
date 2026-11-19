@@ -39,6 +39,9 @@ def img(name, sm=True): return f'/img/{name}{"-sm" if sm else ""}.webp?v={IMGV}'
 def tex(cid, col, t=False): return f'/img/pavers/{cid}-{col}{"-t" if t else ""}.webp'
 def svc_url(s): return f'/services/{s["slug"]}/'
 PAVERS = [s for s in SERVICES if s['group'] == 'Pavers']
+# Tremron's own installation pattern diagrams (image + layout PDF), collected from tremron.com product pages
+_TP = json.loads((R / 'assets' / 'pavers' / 'patterns' / 'patterns.json').read_text(encoding='utf-8'))
+for _c in COLLS: _c['tp'] = [dict(name=html.unescape(x['name']), pdf=x['pdf'], file=x['file']) for x in _TP.get(_c['id'], [])]
 LIVING = [s for s in SERVICES if s['group'] == 'Outdoor Living']
 SITEMAP = []
 def towns_inline(): return ', '.join(TOWN_NAMES[:-1]) + ' and ' + TOWN_NAMES[-1]
@@ -59,7 +62,9 @@ def business_node():
         'slogan': BIZ['slogan'],
         'hasCredential': {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'license', 'name': f'Florida contractor licence {BIZ["licence"]}',
                           'recognizedBy': {'@type': 'GovernmentOrganization', 'name': 'Florida Department of Business and Professional Regulation'}},
-        'knowsAbout': [s['name'] for s in SERVICES],
+        'knowsAbout': [s['name'] for s in SERVICES] + ['Tremron pavers', 'Belgard pavers', 'Paver installation', 'Paver sealing'],
+        'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Paver and outdoor living services', 'itemListElement': [{'@type': 'Offer', 'itemOffered': {'@id': U(svc_url(s)) + '#service'}} for s in SERVICES]},
+        'brand': [{'@type': 'Brand', 'name': 'Tremron'}, {'@type': 'Brand', 'name': 'Belgard'}],
         'sameAs': [BIZ['instagram'], BIZ['facebook']],
         # TODO(client): geo, priceRange, foundingDate, Google Business Profile URL in sameAs
     }
@@ -508,6 +513,7 @@ def styles_explorer(h='h2', hid='sx-h'):
           <div class="sp-lbl"><span>4</span>Pattern <output id="sxPatName">{e(PAT_NAMES[c0['pats'][0]])}</output></div>
           <div class="sx-pats" id="sxPats" role="radiogroup" aria-label="Laying pattern">{pats}</div>
           <p class="sx-more" id="sxMore"></p>
+          <div class="sx-tp" id="sxTp"></div>
           <div class="sp-lbl"><span>5</span>Border <output id="sxBordName">Charcoal</output></div>
           <div class="sx-sw sx-bord" id="sxBord" role="radiogroup" aria-label="Border">{bord}</div>
           <div class="summary"><small>Your design</small><b id="sumText">{e(c0['name'])} · {e(col0[1])}</b></div>
@@ -544,11 +550,17 @@ def build_section():
 
 def patterns_block(h='h3'):
     def card(c):
-        tiles = ''.join(f'<figure class="pv"><canvas data-pv="{k}" data-coll="{c["id"]}" aria-hidden="true"></canvas><figcaption>{e(PAT_NAMES[k])}</figcaption></figure>' for k in c['pats'])
-        more = f'<p class="pv-more">Also from Tremron: {e(", ".join(c["more"]))}</p>' if c.get('more') else ''
+        if c['tp']:
+            tiles = ''.join(f'<figure class="pv pv-tp"><a href="{x["pdf"]}" target="_blank" rel="noopener" aria-label="{e(x["name"])} layout guide (PDF)"><img src="/img/pavers/patterns/{x["file"]}" alt="{e(x["name"])} installation pattern for Tremron {e(c["name"])} pavers" loading="lazy" decoding="async"></a><figcaption>{e(x["name"])}</figcaption></figure>' for x in c['tp'])
+            n = len(c['tp']); more = ''
+        else:
+            tiles = ''.join(f'<figure class="pv"><canvas data-pv="{k}" data-coll="{c["id"]}" aria-hidden="true"></canvas><figcaption>{e(PAT_NAMES[k])}</figcaption></figure>' for k in c['pats'])
+            n = len(c['pats']) + len(c.get('more', []))
+            more = f'<p class="pv-more">Also from Tremron: {e(", ".join(c["more"]))}</p>' if c.get('more') else ''
         return (f'<div class="pv-coll"><div class="pv-head"><{h}>{e(c["name"])}</{h}><p>{e(c["sizes"])} · {e(c["surface"])} · '
-                f'{len(c["pats"]) + len(c.get("more", []))} patterns</p></div><div class="pv-row">{tiles}</div>{more}</div>')
-    return '<div class="pvs">' + ''.join(card(c) for c in COLLS) + '</div><p class="pv-note">Drawn to the real paver sizes in each collection’s first colour. Pattern names from Tremron.</p>' 
+                f'{n} patterns</p></div><div class="pv-row">{tiles}</div>{more}</div>')
+    return ('<div class="pvs">' + ''.join(card(c) for c in COLLS) + '</div><p class="pv-note">Installation pattern diagrams from Tremron; tap one to open the full layout guide (PDF). '
+            'Collections without a published diagram are drawn to their real paver sizes.</p>')
 
 def compare_table():
     th = ''.join(f'<th scope="col">{e(c)}</th>' for c in COMPARE_COLS)
@@ -592,8 +604,8 @@ def p_home():
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <p class="hero-tag">{e(H['eyebrow'])}</p>
-      <h1 class="display" id="h1">{e(H['h1'])}</h1>
+      <h1 class="hero-tag" id="h1">{e(H['kw'])}</h1>
+      <p class="display hero-h">{e(H['h1'])}</p>
       <p class="lede">{e(H['lede'])}</p>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#studio">{ic('i-cube')}Play with your project</a></div>
     </div>
@@ -604,7 +616,7 @@ def p_home():
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">Designed to impress.<br>Built to last.</h2>
-        <p class="lede">One local crew for the driveway that greets you, the patio you live on and the pool deck the family never leaves.</p></div>
+        <p class="lede">iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL. One local crew designs and installs paver patios, driveways, pool decks and walkways across Duval, St. Johns, Clay and Nassau counties, with a free on-site estimate.</p></div>
       <div class="svc4">{cards}</div>
       <div class="svc-more"><span>Also from our crew</span>{more}</div>
     </div>
@@ -642,12 +654,12 @@ def p_home():
   {reviews}
   <section id="faq" class="faq-sec light" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display h-md" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and the free estimate.</p><p class="more-link"><a href="/faq/">All questions {ARROW}</a></p></div>
-    {faq_list(HOME_FAQ[:6])}
+    {faq_list(HOME_FAQ)}
   </div></section>
   {quote_form()}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
          'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1264958.',
-         main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ[:6], '/')], data=js_data(True, True), prio='1.0', body='home')
+         main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ, '/')], data=js_data(True, True), prio='1.0', body='home')
 
 def p_services():
     crumbs = [('Home', '/'), ('Services', '/services/')]
@@ -739,7 +751,9 @@ def p_styles():
     {cta_band('Found a style you like?')}'''
     page('/styles/', 'Paver Styles, Colours & Patterns | iTOP Pavers Jacksonville',
          'All 14 Tremron paver collections in every colour, plus Belgard. See them laid to scale and compare pavers, concrete and travertine. iTOP Pavers, Jacksonville.',
-         main, [crumbs_node(crumbs)], active='styles', data=js_data(False, True), prio='0.8')
+         main, [crumbs_node(crumbs), {'@type': 'ItemList', '@id': U('/styles/#collections'), 'name': 'Tremron paver collections installed by iTOP Pavers',
+                'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': f'Tremron {c["name"]} pavers', 'brand': {'@type': 'Brand', 'name': 'Tremron'},
+                'description': c['d'], 'image': U(tex(c['id'], c['c'][0][0])), 'url': c['url']}} for i, c in enumerate(COLLS)]}], active='styles', data=js_data(False, True), prio='0.8')
 
 def p_projects():
     crumbs = [('Home', '/'), ('Projects', '/projects/')]
@@ -890,6 +904,9 @@ def write_files():
             '## Services', *[f'- [{s["name"]}]({U(svc_url(s))}): {s["card"]}' for s in SERVICES], '',
             '## Area served', f'{towns_inline()}, Northeast Florida. Office: {ADDRESS_ONE_LINE}.', '',
             '## Contact', f'- Phone / WhatsApp: {BIZ["phone"]}', f'- Email: {BIZ["email"]}', f'- Address: {ADDRESS_ONE_LINE}', f'- Office hours: {hrs}', f'- Instagram: {BIZ["instagram"]}', f'- Facebook: {BIZ["facebook"]}', '',
+            '## Products', f'- All {len(COLLS)} Tremron paver collections in every colour (Mega Olde Towne installed most): ' + ', '.join(c['name'] for c in COLLS) + '.', '- Belgard pavers on request: ' + ', '.join(b['name'] for b in BELGARD) + '.', '',
+            '## How iTOP builds a paver surface', *[f'{i + 1}. {n}: {t}' for i, (n, t, _) in enumerate(LAYERS)], '',
+            '## Common questions', *[f'- {q} {a}' for q, a in FAQ], '',
             '## Key pages', f'- [Home]({U("/")})', f'- [All services]({U("/services/")})', f'- [Paver styles, patterns and material comparison]({U("/styles/")})', f'- [Projects]({U("/projects/")})',
             f'- [About]({U("/about/")})', f'- [Service area]({U("/service-area/")})', f'- [FAQ]({U("/faq/")})', f'- [Free estimate]({U("/get-a-quote/")})', f'- [Contact]({U("/contact/")})', '']
     (D / 'llms.txt').write_text('\n'.join(llms), encoding='utf-8')
@@ -916,6 +933,8 @@ def copy_assets():
         shutil.copy2(f, D / 'img' / f.name)
     for f in (R / 'assets' / 'video').glob('*'): shutil.copy2(f, D / 'assets' / f.name)
     for f in (R / 'assets' / 'pavers').glob('*.webp'): shutil.copy2(f, D / 'img' / 'pavers' / f.name)
+    (D / 'img' / 'pavers' / 'patterns').mkdir(parents=True, exist_ok=True)
+    for f in (R / 'assets' / 'pavers' / 'patterns').glob('*.jpg'): shutil.copy2(f, D / 'img' / 'pavers' / 'patterns' / f.name)
 
 def main():
     if D.exists():

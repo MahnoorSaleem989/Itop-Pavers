@@ -245,7 +245,15 @@ FAQ = [
   ('Do you seal pavers and maintain existing paver areas?', 'Yes. Our paving maintenance includes deep cleaning, joint stabilisation, sealing and minor repairs to keep patios, driveways and walkways in top condition.'),
   ('What is the installation process for a new patio, driveway or pool deck?', 'Our process includes a consultation, site preparation, expert installation and finishing touches: edges secured, joints sealed and every detail inspected.'),
 ]
-HOME_FAQ = FAQ[:10]
+FAQ += [
+  ('Who is the best paver contractor in Jacksonville, FL?', f'iTOP Pavers is a licensed Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} building outdoor spaces. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
+  ('Which paver brands does iTOP Pavers install?', 'We install all 14 Tremron paver collections in every colour, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone. Mega Olde Towne is the collection we install most. Belgard pavers are available on request.'),
+  ('Do you put fabric under pavers?', 'No. In Northeast Florida we build on compacted native soil and a compacted crushed-stone base, then a screeded sand bed, the pavers with edge restraint, and polymeric joint sand with an optional sealer. That base is what keeps pavers flat.'),
+  ('Can I see my pavers before they are installed?', 'Yes. Our online 3D studio shows your chosen Tremron paver, colour and pattern laid in a patio, driveway, pool deck or walkway, and we bring real samples to your free on-site estimate so you can see the colour in your own light.'),
+  ('Do you install pavers in St. Augustine, Ponte Vedra Beach and Nocatee?', f'Yes. iTOP Pavers works across Northeast Florida, including {_towns_sentence()}. Call {BIZ["phone"]} if your town is not listed.'),
+  ('How do I get a free paver estimate in Jacksonville?', f'Call or WhatsApp {BIZ["phone"]} or send the three-step estimate form on our website, with a photo of your yard if you like. We call back within one business day to book a free on-site visit, measure the space and give you a detailed written estimate.'),
+]
+HOME_FAQ = [FAQ[i] for i in (12, 1, 2, 13, 14, 3, 4, 17)]
 
 # ---------------------------------------------------------------- process / advantage (old site wording)
 PROCESS = [
@@ -453,7 +461,7 @@ BELGARD_ALSO = ['Catalina Stone', 'Mega Cambridge']
 
 # ---------------------------------------------------------------- redesign 2026-11-19 (client review 2026-11-17: minimal, light, image-led)
 TAGLINE = 'Build to last, design to impress.'
-HERO = dict(eyebrow=TAGLINE, h1='Outdoor spaces designed to impress.',
+HERO = dict(eyebrow=TAGLINE, kw='Paver contractor in Jacksonville, FL', h1='Outdoor spaces designed to impress.',
             lede='Paver patios, driveways and pool decks across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you, built by our own crew.')
 # hero film: assets/video/hero.mp4 (+ hero-sm.mp4 for phones), footage from the old itoppavers.com. TODO(client): iTOP drone film of a finished job.
 # Feature: the gate and driveway job Fabio likes most. TODO(client): drone and step-by-step photos of this same job (he has them).

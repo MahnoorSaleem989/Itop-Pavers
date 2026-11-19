@@ -1,0 +1,243 @@
+{
+ "mega-olde-towne": [
+  {
+   "name": "Random Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_RandomRunningBond.jpg",
+   "file": "MegaOldeTowne_RandomRunningBond.jpg"
+  },
+  {
+   "name": "Herringbone",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_Herringbone.jpg",
+   "file": "MegaOldeTowne_Herringbone.jpg"
+  }
+ ],
+ "olde-towne": [
+  {
+   "name": "Random",
+   "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_Random.pdf",
+   "img": "https://www.tremron.com/images/patterns/OldeTowne_Random.jpg",
+   "file": "OldeTowne_Random.jpg"
+  },
+  {
+   "name": "Random Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_RandomRunningBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/OldeTowne_RandomRunningBond.jpg",
+   "file": "OldeTowne_RandomRunningBond.jpg"
+  },
+  {
+   "name": "Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_RunningBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/OldeTowne_RunningBond.jpg",
+   "file": "OldeTowne_RunningBond.jpg"
+  },
+  {
+   "name": "T-Pattern",
+   "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_T-Pattern.pdf",
+   "img": "https://www.tremron.com/images/patterns/OldeTowne_T-Pattern.jpg",
+   "file": "OldeTowne_T-Pattern.jpg"
+  }
+ ],
+ "stonehurst": [
+  {
+   "name": "Random Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_RandomRunningBond.jpg",
+   "file": "MegaOldeTowne_RandomRunningBond.jpg"
+  },
+  {
+   "name": "Herringbone",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_Herringbone.jpg",
+   "file": "MegaOldeTowne_Herringbone.jpg"
+  }
+ ],
+ "stonehurst-smooth": [
+  {
+   "name": "Random Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_RandomRunningBond.jpg",
+   "file": "MegaOldeTowne_RandomRunningBond.jpg"
+  },
+  {
+   "name": "Herringbone",
+   "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+   "img": "https://www.tremron.com/images/patterns/MegaOldeTowne_Herringbone.jpg",
+   "file": "MegaOldeTowne_Herringbone.jpg"
+  }
+ ],
+ "templehurst": [
+  {
+   "name": "Random",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Random.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Random.jpg",
+   "file": "Templehurst_Random.jpg"
+  },
+  {
+   "name": "Parquet",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Parquet.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Parquet.jpg",
+   "file": "Templehurst_Parquet.jpg"
+  },
+  {
+   "name": "Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Running_Bond.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Running_Bond.jpg",
+   "file": "Templehurst_Running_Bond.jpg"
+  }
+ ],
+ "templehurst-smooth": [
+  {
+   "name": "Random",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Random.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Random.jpg",
+   "file": "Templehurst_Random.jpg"
+  },
+  {
+   "name": "Parquet",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Parquet.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Parquet.jpg",
+   "file": "Templehurst_Parquet.jpg"
+  },
+  {
+   "name": "Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Running_Bond.pdf",
+   "img": "https://www.tremron.com/images/patterns/Templehurst_Running_Bond.jpg",
+   "file": "Templehurst_Running_Bond.jpg"
+  }
+ ],
+ "tuscany": [],
+ "park-plaza": [
+  {
+   "name": "Park Plaza A &amp; B",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_AandB.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_AandB.jpg",
+   "file": "ParkPlaza_AandB.jpg"
+  },
+  {
+   "name": "Park Plaza D",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_D.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_D.jpg",
+   "file": "ParkPlaza_D.jpg"
+  },
+  {
+   "name": "Park Plaza F",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_F.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_F.jpg",
+   "file": "ParkPlaza_F.jpg"
+  },
+  {
+   "name": "Park Plaza G",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_G.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_G.jpg",
+   "file": "ParkPlaza_G.jpg"
+  },
+  {
+   "name": "Park Plaza Diagonal",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_Diagonal.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_Diagonal.jpg",
+   "file": "ParkPlaza_Diagonal.jpg"
+  },
+  {
+   "name": "Park Plaza Stack Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_StackBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/ParkPlaza_StackBond.jpg",
+   "file": "ParkPlaza_StackBond.jpg"
+  },
+  {
+   "name": "Park Plaza Ashlar",
+   "pdf": "https://www.tremron.com/pdf/patterns/Park_Plaza_Ashlar.pdf",
+   "img": "https://www.tremron.com/images/patterns/Park_Plaza_Ashlar.jpg",
+   "file": "Park_Plaza_Ashlar.jpg"
+  },
+  {
+   "name": "Park Plaza Herringbone",
+   "pdf": "https://www.tremron.com/pdf/patterns/Park-Plaza-Herringbone.pdf",
+   "img": "https://www.tremron.com/images/patterns/Park-Plaza-Herringbone.gif",
+   "file": "Park-Plaza-Herringbone.gif"
+  }
+ ],
+ "plank": [
+  {
+   "name": "Plank Combo Herringbone",
+   "pdf": "https://www.tremron.com/pdf/patterns/plank_combo_herringbone.pdf",
+   "img": "https://www.tremron.com/images/patterns/plank_combo_herringbone.jpg",
+   "file": "plank_combo_herringbone.jpg"
+  },
+  {
+   "name": "Plank 4x12 & 4x16",
+   "pdf": "https://www.tremron.com/pdf/patterns/plank_combo_running_bond.pdf",
+   "img": "https://www.tremron.com/images/patterns/plank_combo_running_bond.jpg",
+   "file": "plank_combo_running_bond.jpg"
+  }
+ ],
+ "ultra-combo": [
+  {
+   "name": "2 Piece Ultra Combo",
+   "pdf": "https://www.tremron.com/pdf/patterns/2-piece-ultra-combo.pdf",
+   "img": "https://www.tremron.com/images/patterns/2-piece-ultra-combo.gif",
+   "file": "2-piece-ultra-combo.gif"
+  }
+ ],
+ "monaco": [
+  {
+   "name": "Ashlar 01",
+   "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_01.pdf",
+   "img": "https://www.tremron.com/images/patterns/monaco_patterns_ashlar_01.png",
+   "file": "monaco_patterns_ashlar_01.png"
+  },
+  {
+   "name": "Ashlar 02",
+   "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_02.pdf",
+   "img": "https://www.tremron.com/images/patterns/monaco_patterns_ashlar_02.png",
+   "file": "monaco_patterns_ashlar_02.png"
+  },
+  {
+   "name": "Random Running",
+   "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_random_runner.pdf",
+   "img": "https://www.tremron.com/images/patterns/monaco_patterns_ashlar_random_runner.png",
+   "file": "monaco_patterns_ashlar_random_runner.png"
+  }
+ ],
+ "shellstone": [],
+ "aristone": [],
+ "brick": [
+  {
+   "name": "Basketweave",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_Basketweave.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_Basketweave.jpg",
+   "file": "Brick_Basketweave.jpg"
+  },
+  {
+   "name": "Parquet",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_Parquet.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_Parquet.jpg",
+   "file": "Brick_Parquet.jpg"
+  },
+  {
+   "name": "Running Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_RunningBond_4x8.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_RunningBond_4x8.jpg",
+   "file": "Brick_RunningBond_4x8.jpg"
+  },
+  {
+   "name": "Herringbone 45",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_Herringbone45.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_Herringbone45.jpg",
+   "file": "Brick_Herringbone45.jpg"
+  },
+  {
+   "name": "Herringbone 90",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_Herringbone90.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_Herringbone90.jpg",
+   "file": "Brick_Herringbone90.jpg"
+  },
+  {
+   "name": "Stack Bond",
+   "pdf": "https://www.tremron.com/pdf/patterns/Brick_StackBond.pdf",
+   "img": "https://www.tremron.com/images/patterns/Brick_StackBond.jpg",
+   "file": "Brick_StackBond.jpg"
+  }
+ ]
+}

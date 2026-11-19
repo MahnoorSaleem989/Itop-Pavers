@@ -94,12 +94,12 @@ if(hdr){
 
 /* glass nav: thicken the glass while it floats over a light section so the white links keep their contrast */
 function lum(c){const m=c.match(/[\d.]+/g);if(!m||(m[3]!==undefined&&+m[3]<.5))return -1;const [r,g,b]=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b;}
-function hdrTone(){const w=hdr.querySelector('.bar .wrap');if(!w)return;const r=w.getBoundingClientRect();let dark=0,n=0;
-  for(const f of [.1,.3,.5,.7,.9]){const els=document.elementsFromPoint(r.left+r.width*f,r.top+r.height/2);
-    let L=-1;for(const e of els){if(hdr.contains(e))continue;if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)&&e.getBoundingClientRect().width>240){L=e.closest('.hero,.cta-in')?0:.5;break;}
+function hdrTone(){const w=hdr.querySelector('.bar .wrap');if(!w)return;const r=w.getBoundingClientRect();let lit=0;
+  for(const f of [.08,.3,.5,.7,.92]){const els=document.elementsFromPoint(r.left+r.width*f,r.top+r.height/2);
+    let L=-1;for(const e of els){if(hdr.contains(e))continue;if(/^(IMG|VIDEO|CANVAS|PICTURE)$/.test(e.tagName)&&e.getBoundingClientRect().width>240){L=0;break;}
       L=lum(getComputedStyle(e).backgroundColor);if(L>=0)break;}
-    if(L<0)L=1;n++;if(L<.3)dark++;}
-  hdr.classList.toggle('on-dark',dark>=3);}
+    if(L<0)L=lum(getComputedStyle(document.body).backgroundColor);if(L>.5)lit++;}
+  hdr.classList.toggle('on-light',lit>=3);hdr.classList.toggle('at-top',scrollY<40&&!!document.querySelector('body.home'));}
 /* ---------------- scroll-linked ---------------- */
 const scrollers=[]; let ticking=false;
 function onScroll(){ticking=false;const y=scrollY;if(hdr){hdr.classList.toggle('scrolled',y>40);const max=document.documentElement.scrollHeight-innerHeight;hdr.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):0);if(!hdr.classList.contains('mega-open'))hdrTone();}scrollers.forEach(f=>f());}
@@ -334,6 +334,7 @@ if(sxColls&&design){
     if(patsFor!==c){patsFor=c;sxPats.innerHTML=c.pats.map(k=>`<button type="button" class="sx-p" role="radio" data-k="${k}"><canvas aria-hidden="true"></canvas><i>${esc(PATN[k]||k)}</i></button>`).join('');}
     sxPats.querySelectorAll('.sx-p').forEach(b=>{const on=b.dataset.k===design.pat;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});
     $('#sxPatName').textContent=PATN[design.pat]||'';$('#sxMore').textContent=c.more&&c.more.length?`Also from Tremron: ${c.more.join(', ')}`:'';
+    const tpEl=$('#sxTp');if(tpEl)tpEl.innerHTML=c.tp&&c.tp.length?`<p>Tremron layout guides <span>(PDF)</span></p><div>${c.tp.map(x=>`<a href="${x.pdf}" target="_blank" rel="noopener"><img src="/img/pavers/patterns/${x.file}" alt="" loading="lazy"><span>${esc(x.name)}</span></a>`).join('')}</div>`:'';
     $('#spSizes').textContent=c.sizes;$('#spSurf').textContent=c.surface+(c.finish?` · ${c.finish}`:'');$('#spPats').textContent=c.pats.length+(c.more||[]).length;
     sxTex.classList.add('ld');const im=new Image();im.onload=()=>{sxTex.src=im.src;sxTex.alt=`${c.name} pavers in ${col[1]}, close-up`;sxTex.classList.remove('ld');};im.src=texSrc(c.id,col[0]);
     $('#sxColorName').textContent=col[1];const su=$('#sxUrl'),ss=$('#sxSheet');if(su)su.href=c.url||'#';if(ss){ss.hidden=!c.sheet;if(c.sheet)ss.href=c.sheet;}
