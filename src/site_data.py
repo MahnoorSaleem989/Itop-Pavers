@@ -21,8 +21,8 @@ BIZ = {
     'city': 'Jacksonville', 'region': 'FL', 'zip': '32258', 'country': 'US',
     'licence': 'CBC 1264958',
     'experience': '10+ years',
-    'days': 'Mon–Fri 8 am–6 pm · Sat 9 am–1 pm',   # confirmed by the user 2026-11-12
-    'hours': [('Mon–Fri', '8:00 am – 6:00 pm'), ('Saturday', '9:00 am – 1:00 pm'), ('Sunday', 'Closed')],
+    'days': 'Mon to Fri 8 am to 6 pm · Sat 9 am to 1 pm',   # confirmed by the user 2026-11-12
+    'hours': [('Mon to Fri', '8:00 am to 6:00 pm'), ('Saturday', '9:00 am to 1:00 pm'), ('Sunday', 'Closed')],
     'hours_spec': [(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '08:00', '18:00'), (['Saturday'], '09:00', '13:00')],
     'instagram': 'https://www.instagram.com/itoppavers/',
     'facebook': 'https://www.facebook.com/itoppavers/',   # page is titled "ITop Builder" - client to rename
@@ -30,7 +30,7 @@ BIZ = {
     # TODO(client): geo coordinates of the office (GBP pin) -> schema geo
     # TODO(client): founding year -> foundingDate
     'manager': 'Fabio Hesteferson',           # TODO(client): spelling (old site also shows "Hesterferson")
-    'slogan': 'Crafting unique home solutions',
+    'slogan': 'Build to last, design to impress.',   # from the iTOP vehicle wrap (client 2026-11-17)
     'google_reviews': 'https://www.google.com/search?q=iTOP+Pavers+Jacksonville+reviews',  # TODO(client): direct GBP review link
 }
 ADDRESS_ONE_LINE = f"{BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}"
@@ -76,7 +76,7 @@ SERVICES = [
     'faqs': [
       ('What is the best paver pattern for a patio?', 'It depends on the look and the space. Herringbone gives the strongest interlock and suits busy patios, running bond feels clean and calm, and basketweave adds a traditional texture. iTOP Pavers walks you through the options at your free consultation and shows them on your layout.'),
       ('Can my patio include a fire pit or seat wall?', 'Yes. iTOP Pavers builds fire pits, seat walls and retaining walls in matching block, so they can be designed into the patio from the start rather than added later. See our lakeside fire pit project for an example.'),
-      ('How do you stop a paver patio from sinking?', 'Settling is a base problem, not a paver problem. We dig out and compact the subgrade, add geotextile fabric, build a compacted crushed-stone base in layers, screed a level sand bed, then lock the pavers in with edge restraint and polymeric joint sand.'),
+      ('How do you stop a paver patio from sinking?', 'Settling is a base problem, not a paver problem. We dig out and compact the native soil, build a compacted crushed-stone base in layers, screed a level sand bed, then lock the pavers in with edge restraint and polymeric joint sand. We do not use fabric under patios in Florida.'),
       ('How long does a paver patio take to build?', 'It depends on the size, site access and any HOA or permit approval. iTOP Pavers gives you a schedule with your written estimate before work begins.'),  # TODO(client): typical duration range
     ],
   },
@@ -256,14 +256,12 @@ PROCESS = [
 ]
 ADVANTAGE = ['Free on-site consultation & estimate', 'HOA, engineering & permit approvals handled', 'Pools, pavers & enclosures from one team',
              f'Licensed Florida contractor {BIZ["licence"]}', f'{BIZ["experience"]} of experience', 'Low-maintenance, long-lasting construction']
-STATS = [('Free', 'On-site consultation & estimate'), ('10+ years', 'Building outdoor spaces'), ('Permits', 'HOA & permit approvals handled'), ('Licensed', f'Florida contractor {BIZ["licence"]}')]
 
 # ---------------------------------------------------------------- build-up layers
-LAYERS = [
-    ('Compacted subgrade', 'We dig out the soil and compact it so the patio never settles unevenly.', 'Subgrade'),
-    ('Geotextile fabric', 'Keeps soil and stone apart so the base stays clean and strong.', 'Fabric'),
+LAYERS = [  # client 2026-11-17: no geotextile fabric in Florida; stone base, sand, pavers and sealer only
+    ('Compacted native soil', 'We dig out to the right depth and compact the soil so the patio never settles unevenly.', 'Native soil'),
     ('Crushed-stone base', 'Laid and compacted in layers. This is what carries the load.', 'Stone base'),
-    ('Bedding sand', 'A screeded, level bed that the pavers settle into.', 'Sand bed'),
+    ('Sand bedding', 'A screeded, level bed that the pavers settle into.', 'Sand bed'),
     ('Pavers & edge restraint', 'Laid to pattern, cut clean at the border and locked in place.', 'Pavers'),
     ('Joint sand & sealer', 'Polymeric sand locks the joints; sealing protects colour from the Florida sun.', 'Sealer'),
 ]
@@ -292,21 +290,25 @@ COMPARE = [
 # Specs and pattern names are Tremron's published product facts (tremron.com collection pages, read 2026-11-13).
 PAT_NAMES = {'rr': 'Random running bond', 'rb': 'Running bond', 'stack': 'Stack bond', 'diag': 'Diagonal', 'herr': 'Herringbone',
              'h90': 'Herringbone 90°', 'h45': 'Herringbone 45°', 'basket': 'Basketweave', 'ashlar': 'Ashlar'}
+# STUDIO PRODUCT DATA. One entry per collection: 'url' = manufacturer product page, 'sheet' = data sheet PDF ('' = none published),
+# 'c' = colours as [file id, name] (swatch img/pavers/{id}-{colour}.webp, cut patches {..}-p.webp from assets/pavers/patches.py),
+# 'pats' = patterns we can draw to scale, 'more' = other published patterns. Mega Olde Towne first: the line iTOP installs most.
+# TODO(client): confirm any Tremron line or colour to add or drop; Belgard colours are regional, so Belgard stays catalogue-only (BELGARD below).
 COLLS = [
-    {'id': 'olde-towne', 'name': 'Olde Towne', 'd': 'Tumbled, multi-size pavers with softened edges. A timeless, old-world look.', 'sizes': '6×4, 6×6 and 6×9 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 4], [6, 6], [6, 9]], 'pats': ['rr', 'rb'], 'more': ['Random', 'T-Pattern'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
-    {'id': 'mega-olde-towne', 'name': 'Mega Olde Towne', 'd': 'The Olde Towne look in larger units, for broad patios and pool decks.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
-    {'id': 'stonehurst', 'name': 'Stonehurst', 'd': 'A textured face with the character of natural cut stone.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Textured', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
-    {'id': 'stonehurst-smooth', 'name': 'Stonehurst Smooth', 'd': 'Stonehurst proportions with a smooth, easy-to-clean top.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'templehurst', 'name': 'Templehurst', 'd': 'Large, textured stone-look units for a relaxed, natural surface.', 'sizes': '9¼×12½, 12½×12½ and 12½×22 in', 'surface': 'Textured', 'finish': '', 'units': [[9.25, 12.5], [12.5, 12.5], [12.5, 22]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['autumn-blend', 'Autumn Blend'], ['cappuccino', 'Cappuccino'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'templehurst-smooth', 'name': 'Templehurst Smooth', 'd': 'Templehurst sizes with a smooth top for a cleaner, modern finish.', 'sizes': '9×12, 12×12 and 12×21 in', 'surface': 'Smooth top', 'finish': '', 'units': [[9, 12], [12, 12], [12, 21]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'tuscany', 'name': 'Tuscany', 'd': 'Small split-face cobbles with an aged, European feel.', 'sizes': '4×4 in', 'surface': 'Hard split', 'finish': '', 'units': [[4, 4]], 'pats': ['stack', 'diag'], 'more': [], 'c': [['glacier', 'Glacier'], ['granite', 'Granite'], ['oak-run', 'Oak Run'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'park-plaza', 'name': 'Park Plaza', 'd': 'Smooth, crisp-edged slabs for a clean, contemporary finish.', 'sizes': '8×12 to 24×24 in', 'surface': 'Flat top', 'finish': '', 'units': [[12, 12], [12, 24], [24, 24]], 'pats': ['ashlar', 'stack', 'diag', 'herr'], 'more': ['A & B', 'D', 'F', 'G'], 'c': [['charcoal', 'Charcoal'], ['natural', 'Natural'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'plank', 'name': 'Plank', 'd': 'Long, slim planks for a linear, wood-deck rhythm in concrete.', 'sizes': '4×12 and 4×16 in', 'surface': 'Flat top', 'finish': '', 'units': [[4, 12], [4, 16]], 'pats': ['rr', 'rb'], 'more': ['Plank combo herringbone'], 'c': [['charcoal', 'Charcoal'], ['coral', 'Coral'], ['dark-brown', 'Dark Brown'], ['light-huntington', 'Light Huntington'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'ultra-combo', 'name': 'Ultra Combo', 'd': 'Two smooth square and rectangular units that lay quickly and cleanly.', 'sizes': '8¾×8¾ and 8¾×11¾ in', 'surface': 'Smooth top', 'finish': '', 'units': [[8.75, 8.75], [8.75, 11.75]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'monaco', 'name': 'Monaco', 'd': 'Smooth multi-size pavers in soft, blended tones.', 'sizes': '4×8, 8×8 and 8×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[4, 8], [8, 8], [8, 12]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'shellstone', 'name': 'Shellstone', 'd': 'Ground-shell finish that shows crushed shell, a Florida coastal favourite.', 'sizes': '4×8 to 16×16 in', 'surface': 'Ground shell', 'finish': '', 'units': [[4, 8], [8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack', 'h90'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'aristone', 'name': 'Aristone', 'd': 'Smooth exposed-aggregate slabs that stay cool and grippy around pools.', 'sizes': '8×8 to 16×16 in', 'surface': 'Exposed aggregate', 'finish': '', 'units': [[8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'brick', 'name': '4×8 Brick', 'd': 'The classic brick shape, ideal for herringbone driveways and borders.', 'sizes': '4×8 in', 'surface': 'Flat top', 'finish': 'Standard or antiqued', 'units': [[4, 8]], 'pats': ['h90', 'h45', 'basket', 'rb', 'stack'], 'more': ['Parquet'], 'c': [['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['charcoal', 'Charcoal'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['santa-fe', 'Santa Fe'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'mega-olde-towne', 'url': 'https://www.tremron.com/pavers/mega-olde-towne', 'sheet': 'https://www.tremron.com/pdf/data_sheets/MOT.pdf', 'name': 'Mega Olde Towne', 'd': 'The Olde Towne look in larger units, for broad patios and pool decks.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron', 'top': 'Most installed by iTOP'},
+    {'id': 'olde-towne', 'url': 'https://www.tremron.com/pavers/olde-towne', 'sheet': 'https://www.tremron.com/pdf/data_sheets/OT.pdf', 'name': 'Olde Towne', 'd': 'Tumbled, multi-size pavers with softened edges. A timeless, old-world look.', 'sizes': '6×4, 6×6 and 6×9 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 4], [6, 6], [6, 9]], 'pats': ['rr', 'rb'], 'more': ['Random', 'T-Pattern'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
+    {'id': 'stonehurst', 'url': 'https://www.tremron.com/pavers/stonehurst', 'sheet': 'https://www.tremron.com/pdf/data_sheets/STONEHURST.pdf', 'name': 'Stonehurst', 'd': 'A textured face with the character of natural cut stone.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Textured', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
+    {'id': 'stonehurst-smooth', 'url': 'https://www.tremron.com/pavers/stonehurst-smooth', 'sheet': 'https://www.tremron.com/pdf/data_sheets/stonehurst_smooth_sell_sheets.pdf', 'name': 'Stonehurst Smooth', 'd': 'Stonehurst proportions with a smooth, easy-to-clean top.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'templehurst', 'url': 'https://www.tremron.com/pavers/templehurst', 'sheet': 'https://www.tremron.com/pdf/data_sheets/templehurst_flyer.pdf', 'name': 'Templehurst', 'd': 'Large, textured stone-look units for a relaxed, natural surface.', 'sizes': '9¼×12½, 12½×12½ and 12½×22 in', 'surface': 'Textured', 'finish': '', 'units': [[9.25, 12.5], [12.5, 12.5], [12.5, 22]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['autumn-blend', 'Autumn Blend'], ['cappuccino', 'Cappuccino'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'templehurst-smooth', 'url': 'https://www.tremron.com/pavers/templehurst', 'sheet': '', 'name': 'Templehurst Smooth', 'd': 'Templehurst sizes with a smooth top for a cleaner, modern finish.', 'sizes': '9×12, 12×12 and 12×21 in', 'surface': 'Smooth top', 'finish': '', 'units': [[9, 12], [12, 12], [12, 21]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'tuscany', 'url': 'https://www.tremron.com/pavers/tuscany', 'sheet': '', 'name': 'Tuscany', 'd': 'Small split-face cobbles with an aged, European feel.', 'sizes': '4×4 in', 'surface': 'Hard split', 'finish': '', 'units': [[4, 4]], 'pats': ['stack', 'diag'], 'more': [], 'c': [['glacier', 'Glacier'], ['granite', 'Granite'], ['oak-run', 'Oak Run'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'park-plaza', 'url': 'https://www.tremron.com/pavers/park-plaza', 'sheet': 'https://www.tremron.com/pdf/data_sheets/12X12_PARK_PLAZA.pdf', 'name': 'Park Plaza', 'd': 'Smooth, crisp-edged slabs for a clean, contemporary finish.', 'sizes': '8×12 to 24×24 in', 'surface': 'Flat top', 'finish': '', 'units': [[12, 12], [12, 24], [24, 24]], 'pats': ['ashlar', 'stack', 'diag', 'herr'], 'more': ['A & B', 'D', 'F', 'G'], 'c': [['charcoal', 'Charcoal'], ['natural', 'Natural'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'plank', 'url': 'https://www.tremron.com/pavers/plank', 'sheet': 'https://www.tremron.com/pdf/data_sheets/plank_flyer.pdf', 'name': 'Plank', 'd': 'Long, slim planks for a linear, wood-deck rhythm in concrete.', 'sizes': '4×12 and 4×16 in', 'surface': 'Flat top', 'finish': '', 'units': [[4, 12], [4, 16]], 'pats': ['rr', 'rb'], 'more': ['Plank combo herringbone'], 'c': [['charcoal', 'Charcoal'], ['coral', 'Coral'], ['dark-brown', 'Dark Brown'], ['light-huntington', 'Light Huntington'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'ultra-combo', 'url': 'https://www.tremron.com/pavers/ultra-combo.php', 'sheet': 'https://www.tremron.com/pdf/data_sheets/ultra-combo-data-sheet.pdf', 'name': 'Ultra Combo', 'd': 'Two smooth square and rectangular units that lay quickly and cleanly.', 'sizes': '8¾×8¾ and 8¾×11¾ in', 'surface': 'Smooth top', 'finish': '', 'units': [[8.75, 8.75], [8.75, 11.75]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'monaco', 'url': 'https://www.tremron.com/pavers/monaco', 'sheet': 'https://www.tremron.com/pdf/data_sheets/monaco-sell-sheet.pdf', 'name': 'Monaco', 'd': 'Smooth multi-size pavers in soft, blended tones.', 'sizes': '4×8, 8×8 and 8×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[4, 8], [8, 8], [8, 12]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'shellstone', 'url': 'https://www.tremron.com/pavers/shellstone', 'sheet': 'https://www.tremron.com/pdf/data_sheets/Tremron-Shellstone-Cut-Sheet.pdf', 'name': 'Shellstone', 'd': 'Ground-shell finish that shows crushed shell, a Florida coastal favourite.', 'sizes': '4×8 to 16×16 in', 'surface': 'Ground shell', 'finish': '', 'units': [[4, 8], [8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack', 'h90'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'aristone', 'url': 'https://www.tremron.com/pavers/aristone', 'sheet': 'https://www.tremron.com/pdf/data_sheets/Tremron-Aristone-Cut-Sheet.pdf', 'name': 'Aristone', 'd': 'Smooth exposed-aggregate slabs that stay cool and grippy around pools.', 'sizes': '8×8 to 16×16 in', 'surface': 'Exposed aggregate', 'finish': '', 'units': [[8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'brick', 'url': 'https://www.tremron.com/pavers/4x8-brick', 'sheet': 'https://www.tremron.com/pdf/data_sheets/4X8.pdf', 'name': '4×8 Brick', 'd': 'The classic brick shape, ideal for herringbone driveways and borders.', 'sizes': '4×8 in', 'surface': 'Flat top', 'finish': 'Standard or antiqued', 'units': [[4, 8]], 'pats': ['h90', 'h45', 'basket', 'rb', 'stack'], 'more': ['Parquet'], 'c': [['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['charcoal', 'Charcoal'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['santa-fe', 'Santa Fe'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
 ]
 BORD = [{'id': 'charcoal', 'name': 'Charcoal', 'tex': ['brick', 'charcoal']}, {'id': 'match', 'name': 'Matching', 'tex': None}, {'id': 'tan', 'name': 'Tan', 'tex': ['brick', 'tan']}]
 
@@ -328,14 +330,6 @@ PROJ = [  # f = filter group, svc = service slug it belongs to
     {'t': 'Driveway', 'svc': 'driveways', 'img': 'driveway-border', 'title': 'Driveway with soldier border', 'sub': 'Clean lines from the street to the door'},
 ]
 PROJ_FILTERS = [('All', 'All work'), ('Driveway', 'Driveways'), ('Patio', 'Patios & entries'), ('Pool deck', 'Pool decks'), ('Outdoor living', 'Outdoor living')]
-HERO_SLIDES = [  # img, full, tag, quote type, title, sub
-    ('driveway-gated', 1, 'Driveway', 'Driveway', 'Gated entry driveway', 'Tumbled pavers with a charcoal soldier course'),
-    ('patio-firepit-lake', 0, 'Patio', 'Patio', 'Lakeside fire pit & seat wall', 'Built-in fire pit wrapped by a curved seat wall'),
-    ('pool-deck', 0, 'Pool deck', 'Pool deck', 'Pool deck & coping', 'Blended pavers with bullnose coping'),
-    ('screen-enclosure', 1, 'Screen enclosure', 'Screen enclosure', 'Screen enclosure & patio', 'Screened outdoor room over a new paver patio'),
-    ('front-entry', 0, 'Entry', 'Walkway', 'Front entry & steps', 'Curved paver steps up to the front porch'),
-    ('patio-circle', 1, 'Patio', 'Patio', 'Circular garden patio', 'Round patio with a soldier-course edge'),
-]
 QUOTE_TYPES = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Paving maintenance', 'Fiberglass pool', 'Outdoor kitchen', 'Pergola or gazebo', 'Fire pit or retaining wall', 'Screen enclosure', 'Not sure yet']
 
 # ---------------------------------------------------------------- about (old site About page)
@@ -348,41 +342,11 @@ ABOUT = {
     # TODO(client): confirm the story is current, the spelling of the surname, and permission to show Fabio's photo
 }
 
-# 3D backyard hero: the four features you can fly to (positions live in app.js)
-HERO_SPOTS = [
-    dict(id='patio', name='Paver patio', type='Patio',
-         text='Herringbone pavers on a compacted base, finished with a soldier-course border and set flush with the sliding doors.'),
-    dict(id='pool', name='Pool deck', type='Pool deck',
-         text='Light, slip-resistant pavers and bullnose coping around a fiberglass pool. One crew builds the pool and the deck.'),
-    dict(id='kitchen', name='Outdoor kitchen & pergola', type='Outdoor kitchen',
-         text='Stone-clad counters, a built-in grill and a pergola that shades dinner, planned around how you cook and host.'),
-    dict(id='fire', name='Fire pit & seat wall', type='Fire pit or retaining wall',
-         text='A built-in fire pit wrapped by a curved seat wall in matching block. The spot everyone ends up at.'),
-]
-
-# Full-bleed photo moment right under the 3D hero (scroll grows the photo to full screen).
-REVEAL_SHOT = dict(img='driveway-gated', pre='No renders. A real iTOP job.',
-                   eyebrow='Recent iTOP job', h2='Built to be the first thing you see.',
-                   sub='Gated entry driveway: tumbled pavers with a charcoal soldier course.',
-                   alt='Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers')
-
-# Scroll tour through the 3D hero: one caption per HERO_SPOTS feature, then this closing chapter.
-TOUR_HINT = 'Scroll to walk through the yard'
-TOUR_END = dict(h='Your backyard, built by one crew.',
-                text='Patios, pool decks, kitchens and fire features from one licensed local team. Free on-site estimate, detailed and in writing.')
-
-# Home hero (2026-11-13): real job photos laid like a paver field in perspective; the 3D yard moved further down.
-HERO = dict(eyebrow='Paver contractor · Northeast Florida',
-            lede='Paver patios, driveways, pool decks and complete outdoor living across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you and built by our own crew.',
-            cta2='See it in 3D')
-STUDIO = dict(eyebrow='3D yard tour', h2='Walk through a finished backyard.',
-              lede='Patio, pool deck, outdoor kitchen and fire pit: see how the pieces fit together. Drag to look around, or keep scrolling to tour each feature.')
-
 # "Make memories" staged carousel right before the estimate form (client 2026-11-13: people need to picture
 # themselves in the space, like a staged house). Example designs from the old site / media library until the
 # client sends furnished, lived-in photos of real iTOP jobs. TODO(client): replace with real staged iTOP photos.
-LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
-            lede='A new patio is easier to picture with the furniture in place. Here is how these spaces get lived in, from slow mornings on the lanai to late nights by the fire.',
+LIVE = dict(eyebrow='Made for living', h2='Picture it in your backyard.',
+            lede='Slow mornings on the lanai, long lunches by the pool, late nights around the fire. This is how these spaces get lived in.',
             note='Example designs, shown for inspiration.',
             slides=[
                 dict(img='family-pool-example', pos='58% 50%', tag='Pool deck', h='Summer days by the pool', t='Coping that is comfortable to sit on, a deck that stays cool underfoot and room for the whole family.'),
@@ -398,10 +362,6 @@ LIVE = dict(eyebrow='Picture it', h2='Make memories and cherish moments.',
 # Leave both empty and messages go out as a pre-filled text or email (no lead lost). TODO(client): set one of these.
 CHAT = dict(webhook='',          # URL that accepts a JSON POST {name, first_name, last_name, phone, message, page, source}
             crm_widget_id='')    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours
-
-# 3D yard as part of the paver picker (2026-11-13): the patio repaints with the chosen collection, colour, pattern and border.
-YARD = dict(eyebrow='See it in a backyard', h='Your pavers, laid in a real yard.',
-            text='Choose a collection, colour and pattern above and the patio updates in 3D. Drag to look around, switch from day to night, or tap a feature to fly to it.')
 
 # Design ideas (2026-11-14, client: "take all the pictures I have on my old website"): every scene photo from
 # itoppavers.com, shown as "Example design" (most are manufacturer or stock images, not iTOP jobs). Logos, swatches,
@@ -490,3 +450,24 @@ BELGARD = [
     {'id': 'papyrus', 'name': 'Papyrus', 'd': 'Extra-large 18×36 in slabs for a minimal, modern look.', 'sizes': '18×36 in'},
 ]
 BELGARD_ALSO = ['Catalina Stone', 'Mega Cambridge']
+
+# ---------------------------------------------------------------- redesign 2026-11-19 (client review 2026-11-17: minimal, light, image-led)
+TAGLINE = 'Build to last, design to impress.'
+HERO = dict(eyebrow=TAGLINE, h1='Outdoor spaces designed to impress.',
+            lede='Paver patios, driveways and pool decks across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you, built by our own crew.')
+# hero film: assets/video/hero.mp4 (+ hero-sm.mp4 for phones), footage from the old itoppavers.com. TODO(client): iTOP drone film of a finished job.
+# Feature: the gate and driveway job Fabio likes most. TODO(client): drone and step-by-step photos of this same job (he has them).
+FEATURE = dict(img='driveway-gated', eyebrow='Featured project', h2='First impressions, built to last.',
+               text='A gated entry driveway in tumbled pavers, framed by a charcoal soldier course and laid on a compacted stone base, so it stays flat under daily traffic.',
+               alt='Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers',
+               slots=[('Drone view', 'gate-driveway-drone.jpg'), ('Base and edging', 'gate-driveway-base.jpg'), ('Laying the field', 'gate-driveway-laying.jpg')])
+# "Play with your project": the spaces the studio shows, each on its own furnished 3D scene (straight edges).
+SPACES = [  # id, label, quote type, width ft, depth ft, starting pattern
+    ('patio', 'Patio', 'Patio', 16, 12, 'rr'), ('driveway', 'Driveway', 'Driveway', 18, 30, 'h45'),
+    ('pool', 'Pool deck', 'Pool deck', 26, 20, 'rr'), ('walkway', 'Walkway', 'Walkway', 5, 22, 'rb')]
+CATALOGS = [('Tremron South catalogue', 'https://www.tremron.com/pdf/brochures/tremron-south-catalog.pdf', 'PDF'),
+            ('All Tremron products and data sheets', 'https://www.tremron.com/products', 'tremron.com'),
+            ('Belgard pavers', 'https://www.belgard.com/', 'belgard.com')]
+# Estimate form: set webhook to the CRM form endpoint to receive the request and the backyard photo directly.
+QUOTE = dict(webhook='')   # TODO(client): CRM webhook URL (multipart POST: the fields plus a 'photo' file)
+OWNER_PHOTO = ''           # TODO(client): new photo of Fabio (no sunglasses): put it in assets/photos and set the name, e.g. 'fabio-new'

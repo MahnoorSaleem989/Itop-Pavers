@@ -6,3 +6,6 @@ __pycache__/
 *.zip
 *.docx
 .vercel
+
+# client-call hero mockups (PNG, not part of the site)
+hero-samples/
