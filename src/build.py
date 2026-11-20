@@ -42,6 +42,10 @@ PAVERS = [s for s in SERVICES if s['group'] == 'Pavers']
 # Tremron's own installation pattern diagrams (image + layout PDF), collected from tremron.com product pages
 _TP = json.loads((R / 'assets' / 'pavers' / 'patterns' / 'patterns.json').read_text(encoding='utf-8'))
 for _c in COLLS: _c['tp'] = [dict(name=html.unescape(x['name']), pdf=x['pdf'], file=x['file']) for x in _TP.get(_c['id'], [])]
+TR = json.loads((R / 'assets' / 'tremron' / 'tremron.json').read_text(encoding='utf-8'))
+def trimg(f): return f'/img/tremron/{f}'
+for _c in COLLS: _c['ph'] = [dict(src=trimg(x['img']), th=trimg(x['thumb']), color=x['color']) for x in TR.get(_c['id'], {}).get('photos', [])]
+def coll_url(c): return f'/styles/{c["id"]}/'
 LIVING = [s for s in SERVICES if s['group'] == 'Outdoor Living']
 SITEMAP = []
 def towns_inline(): return ', '.join(TOWN_NAMES[:-1]) + ' and ' + TOWN_NAMES[-1]
@@ -95,7 +99,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0f1b30">
+<meta name="theme-color" content="#092947">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BIZ['name']}"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="{U(og_img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="iTOP Pavers, paver contractor in Northeast Florida">
@@ -186,6 +190,7 @@ def footer():
     </div>
     {col('Pavers', [li(svc_url(s), s['nav']) for s in PAVERS])}
     {col('Outdoor living', [li(svc_url(s), s['nav']) for s in LIVING])}
+    <div><h2 class="fh">Catalogs</h2><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in FOOT_CATALOGS)}<li><a href="/styles/">Tremron paver styles</a></li></ul></div>
     {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate')])}
     <div><h2 class="fh">Contact</h2>
       <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
@@ -317,6 +322,23 @@ def projects_block(items, filters=True):
             f'<button class="chip" type="button" data-f="{k}" aria-pressed="{str(i == 0).lower()}">{l}<span>{len(items) if k == "All" else sum(1 for p in items if p["t"] == k)}</span></button>' for i, (k, l) in enumerate(PROJ_FILTERS)) + '</div>'
     return '<div class="gallery" data-gallery>' + f + '<div class="proj-grid" id="projGrid">' + ''.join(proj_tile(p, i) for i, p in enumerate(items)) + '</div></div>'
 
+def gtile(src, full, title, sub, cat, dup=False):
+    return (f'<button type="button" class="gt" data-src="{full}" data-title="{e(title)}" data-sub="{e(sub)}" data-f="{e(cat)}"{" data-dup=\"1\" aria-hidden=\"true\" tabindex=\"-1\"" if dup else ""} aria-label="View photo: {e(title)}">'
+            f'<img src="{src}" alt="{"" if dup else e(title)}" loading="lazy" decoding="async"><span><b>{e(title)}</b><small>{e(sub)}</small></span></button>')
+def marquee(items, cat, rev=False):
+    n = len(items); dur = max(40, n * 7)
+    tiles = ''.join(gtile(*it, cat) for it in items) + ''.join(gtile(*it, cat, True) for it in items)
+    return f'<div class="mq{" rev" if rev else ""}" data-gallery><div class="mq-track" style="--dur:{dur}s">{tiles}</div></div>'
+def work_rows():
+    pj = lambda p: (img(p['img']), img(p['img'], not p.get('full')), p['title'], f'{p["sub"]} · iTOP Pavers')
+    ex = lambda x: (img(x['img']), img(x['img'], False), x['title'], 'Example design')
+    pick = lambda cats: [ex(x) for x in INSPO if x['t'] in cats]
+    rows = [('Driveways & walkways', [pj(p) for p in PROJ if p['t'] == 'Driveway' or p['svc'] == 'walkways'] + pick(['Driveways', 'Walkways'])),
+            ('Patios & pool decks', [pj(p) for p in PROJ if p['t'] in ('Patio', 'Pool deck') and p['svc'] != 'walkways'] + pick(['Patios', 'Pool decks', 'Fire pits'])),
+            ('Outdoor living', [pj(p) for p in PROJ if p['t'] == 'Outdoor living'] + pick(['Outdoor kitchens', 'Pergolas & covers', 'Screen enclosures', 'Pools'])),
+            ('Tremron pavers, installed', [(x['th'], x['src'], f'Tremron {c["name"]}', f'{x["color"]} · Photo: Tremron') for c in COLLS for x in c['ph'][:3]])]
+    return ''.join(f'<div class="mq-row"><p class="mq-h">{e(t)}</p>{marquee(items, t, i % 2 == 1)}</div>' for i, (t, items) in enumerate(rows))
+
 def inspo_items(cats=None):
     sel = [x for x in INSPO if not cats or x['t'] in cats]
     if cats: sel.sort(key=lambda x: cats.index(x['t']))  # the page's own category first
@@ -399,7 +421,7 @@ def area_card(h='h2', more=True):
 def quote_form(h='h2'):
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
     radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
-    return f"""<section class="quote light sand" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}">
+    return f"""<section class="quote light" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}">
     <div class="wrap quote-in">
       <div class="quote-copy">
         {eyebrow('Free estimate')}
@@ -499,6 +521,7 @@ def styles_explorer(h='h2', hid='sx-h'):
             <div class="lc"><span class="lc-l">Joint sand</span><div class="seg2" data-k="sand">{seg([('tan', 'Tan'), ('grey', 'Grey'), ('charcoal', 'Charcoal')], 'tan')}</div></div>
             <button type="button" class="lc-relay" id="labRelay">{ic('i-right')}Lay it again</button>
           </div>
+          <div class="sx-real" id="sxReal"></div>
         </div>
         <div class="sx-panel">
           <div class="sp-lbl"><span>1</span>Space</div>
@@ -528,7 +551,7 @@ def styles_explorer(h='h2', hid='sx-h'):
 
 def build_section():
     layers = ''.join(f'<li data-short="{e(sh)}"><span class="ln">0{i + 1}</span><div><b>{e(n)}</b><small>{e(t)}</small></div></li>' for i, (n, t, sh) in enumerate(LAYERS))
-    return f'''<section class="build" id="build" aria-labelledby="build-h">
+    return f'''<section class="build light" id="build" aria-labelledby="build-h">
     <div class="build-track" id="buildTrack">
       <div class="wrap build-sticky">
         <div class="build-copy">
@@ -562,6 +585,30 @@ def patterns_block(h='h3'):
     return ('<div class="pvs">' + ''.join(card(c) for c in COLLS) + '</div><p class="pv-note">Installation pattern diagrams from Tremron; tap one to open the full layout guide (PDF). '
             'Collections without a published diagram are drawn to their real paver sizes.</p>')
 
+def p_product(c):
+    t = TR[c['id']]; crumbs = [('Home', '/'), ('Paver styles', '/styles/'), (c['name'], coll_url(c))]
+    hero_img = trimg(t['gallery'][0]['img']) if t['gallery'] else (c['ph'][0]['src'] if c['ph'] else tex(c['id'], c['c'][0][0]))
+    aside = f'<figure class="phero-ph"><img src="{hero_img}" alt="Tremron {e(c["name"])} pavers installed" fetchpriority="high" decoding="async"><figcaption>Photo: Tremron</figcaption></figure>'
+    lede = ' '.join(t['desc']) or c['d']
+    main = page_hero(crumbs, 'Tremron pavers', f'{e(c["name"])} pavers', e(lede), aside)
+    units = ''.join(f"""<article class="unit"><figure><img src="{trimg(u['img'])}" alt="{e(u['name'])}" loading="lazy" decoding="async"></figure><div><h3>{e(u['name'])}</h3>
+        <dl>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in u['specs'])}</dl>{''.join(f'<p class="fine">{e(f)}</p>' for f in u['fine'])}</div></article>""" for u in t['units'])
+    cols = ''.join(f"""<div class="cgroup"><h3>{e(g['name'])}</h3><div class="cgrid">{''.join(f'<figure class="csw"><img src="{trimg(x["img"])}" alt="Tremron {e(c["name"])} in {e(x["name"])}" loading="lazy" decoding="async"><figcaption><b>{e(x["name"])}</b><small>{e(x["type"])}</small></figcaption></figure>' for x in g['colors'])}</div>{''.join(f'<p class="fine">{e(f)}</p>' for f in g['fine'])}</div>""" for g in t['colors'])
+    pats = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['patterns'])
+    sheets = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['sheets'])
+    photos = ''.join(gtile(x['th'], x['src'], f'Tremron {c["name"]}', f'{x["color"]} · Photo: Tremron', c['name']) for x in c['ph'])
+    try_btn = f'<a class="btn btn-primary" href="/styles/#studio" data-try-coll="{c["id"]}">Design it in 3D {ARROW}</a>'
+    main += f"""<section class="sec-tight light" aria-labelledby="spec-h"><div class="wrap">{sec_head('Product specs', 'Sizes, thickness and finish.', f'Tremron publishes these specifications for every {e(c["name"])} unit. We confirm quantities and the right thickness for your driveway, patio or pool deck at your free estimate.', 'spec-h')}<div class="units">{units}</div></div></section>
+    <section class="sec-tight" aria-labelledby="col-h"><div class="wrap">{sec_head('Colours', f'{e(c["name"])} colours.', 'Photos of each colour blend from Tremron. Colours vary by batch and screen, so we bring real samples to your free estimate.', 'col-h')}{cols}<div class="ctas">{try_btn}</div></div></section>
+    <section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap duo docs-duo"><div>{eyebrow('Patterns')}<h2 class="display h-md" id="pat-h">Installation patterns</h2><div class="docs">{pats or '<p class="lede">Laid to the layout we plan with you on site.</p>'}</div></div>
+      <div>{eyebrow('Data sheets')}<h2 class="display h-md">Technical data sheets</h2><div class="docs">{sheets or '<p class="lede">Ask us for the technical sheet at your free estimate.</p>'}</div></div></div></section>"""
+    if photos:
+        main += f"""<section class="sec-tight" aria-labelledby="ph-h"><div class="wrap">{sec_head('Photos', f'{e(c["name"])} paver photos.', 'Real installations in Tremron photos. Tap any photo to see it larger.', 'ph-h')}<div class="gallery pgrid" data-gallery>{photos}</div></div></section>"""
+    main += cta_band(f'Like {c["name"]}? Let’s plan your project.')
+    prod = {'@type': 'Product', 'name': f'Tremron {c["name"]} pavers', 'brand': {'@type': 'Brand', 'name': 'Tremron'}, 'description': lede, 'image': [U(hero_img)], 'url': U(coll_url(c))}
+    page(coll_url(c), f'Tremron {c["name"]} Pavers in Jacksonville | iTOP Pavers', f'Tremron {c["name"]} pavers installed by iTOP Pavers in Jacksonville and Northeast Florida: sizes, colours, patterns, data sheets and real photos. Free estimate.',
+         main, [crumbs_node(crumbs), prod], active='styles', data=js_data(False, True), prio='0.7')
+
 def compare_table():
     th = ''.join(f'<th scope="col">{e(c)}</th>' for c in COMPARE_COLS)
     rows = ''.join(f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>' for r in COMPARE)
@@ -591,7 +638,7 @@ PAT_NAME = {k: n for k, n, _, _ in PATTERNS}
 def js_data(proj=True, styles=False):
     d = {}
     if proj: d['proj'] = PROJ; d['imgv'] = IMGV
-    if styles: d['colls'] = COLLS; d['bord'] = BORD; d['patn'] = PAT_NAMES; d['spaces'] = [dict(id=a, label=b, type=c, w=w, d=dd, pat=k) for a, b, c, w, dd, k in SPACES]
+    if styles: d['rooms'] = [dict(id=a, coll=c, col=cl, pat=pk) for a, _, _, c, cl, pk, _, _ in ROOMS]; d['colls'] = COLLS; d['bord'] = BORD; d['patn'] = PAT_NAMES; d['spaces'] = [dict(id=a, label=b, type=c, w=w, d=dd, pat=k) for a, b, c, w, dd, k in SPACES]
     return d
 
 # ------------------------------------------------------------------ pages
@@ -615,26 +662,30 @@ def p_home():
     more = ''.join(f'<a href="{svc_url(s)}">{e(s["name"])}</a>' for s in LIVING + [SVC['paving-maintenance']])
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
-      <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">Designed to impress.<br>Built to last.</h2>
-        <p class="lede">iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL. One local crew designs and installs paver patios, driveways, pool decks and walkways across Duval, St. Johns, Clay and Nassau counties, with a free on-site estimate.</p></div>
+      <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">{e(SVC_HEAD['h2'])}</h2>
+        <p class="lede">{e(SVC_HEAD['lede'])} iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
       <div class="svc4">{cards}</div>
       <div class="svc-more"><span>Also from our crew</span>{more}</div>
     </div>
   </section>"""
-    F = FEATURE
-    more_jobs = [p for p in PROJ if p['img'] in ('driveway-curved', 'driveway-long', 'driveway-border')]
-    slots = ''.join(f'<a class="fj" href="/projects/"><img src="{img(p["img"])}" alt="{e(p["title"])}: {e(p["sub"])}, by iTOP Pavers" loading="lazy" decoding="async"><span><b>{e(p["title"])}</b><small>{e(p["sub"])}</small></span></a>' for p in more_jobs)
-    feature = f"""<section class="feature light sand" id="work" aria-labelledby="feat-h">
-    <div class="wrap">
-      <figure class="feat-photo"><img src="{img(F['img'], False)}" srcset="{img(F['img'])} 720w, {img(F['img'], False)} 1600w" sizes="(max-width:1260px) 100vw, 1220px" alt="{e(F['alt'])}" loading="lazy" decoding="async"></figure>
-      <div class="feat-in">
-        <div>{eyebrow(F['eyebrow'])}<h2 class="display" id="feat-h">{e(F['h2'])}</h2></div>
-        <div><p class="lede">{e(F['text'])}</p><div class="ctas"><a class="btn btn-primary" href="/get-a-quote/" data-q="Driveway">Get an estimate like this {ARROW}</a><a class="btn btn-ghost" href="/projects/">See all projects</a></div></div>
-      </div>
-      <div class="feat-seq" aria-label="More driveways by our crew">{slots}</div>
-    </div>
-  </section>"""
-    reviews = f"""<section class="reviews" id="reviews" aria-labelledby="rev-h">
+    brands = f"""<section class="brands light" aria-label="Premium materials from trusted brands"><div class="wrap"><p class="brands-h">Premium materials from trusted brands</p>
+      <div class="brands-mq"><div class="brands-track">{''.join(f'<a href="{u}" class="brand-logo"{" aria-hidden=" + chr(34) + "true" + chr(34) + " tabindex=" + chr(34) + "-1" + chr(34) if k else ""}><img src="{im}" alt="{"" if k else e(n)}" loading="lazy"></a>' for k in range(4) for n, im, u in BRANDS)}</div></div></div></section>"""
+    roomsec = f"""<section class="rooms light sand" id="rooms" aria-labelledby="rooms-h"><div class="wrap rooms-in">
+      <figure class="rooms-stage" id="roomStage"><img class="rooms-poster" src="/assets/rooms-poster.webp" alt="" aria-hidden="true" decoding="async" loading="lazy"><canvas id="roomCanvas" data-3d aria-label="3D preview of the selected outdoor room. Drag to turn it."></canvas><figcaption id="roomCap"></figcaption></figure>
+      <div class="rooms-copy">{eyebrow('iTOP Rooms')}<h2 class="display" id="rooms-h">Plan your project</h2>
+        <p class="lede">Ready-to-build outdoor rooms, laid in real Tremron pavers. Pick a space to see it in 3D, then make it yours in the design studio.</p>
+        <p class="rooms-q">What type of space are you looking to build?</p>
+        <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Type of space">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}" data-space="{sp}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))}</div>
+        <div class="ctas"><a class="btn btn-primary" href="#studio" id="roomGo">Design it in 3D {ARROW}</a><a class="btn btn-ghost" href="/get-a-quote/" id="roomQuote">Get a free estimate</a></div></div></div></section>"""
+    ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
+      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference pavers make.</h2><p class="lede">Drag the handle to compare tired concrete with the same space laid in Tremron pavers.</p></div>
+      <div class="ba-tabs" role="tablist" aria-label="Space">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}">{lab}</button>' for k, (sid, lab) in enumerate([('driveway', 'Driveway'), ('patio', 'Patio'), ('pool', 'Pool deck')]))}</div>
+      <div class="ba" id="ba"><img class="ba-a" src="/assets/ba-driveway-after.webp" alt="Driveway laid in Tremron Mega Olde Towne pavers (3D visualisation)" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-driveway-before.webp" alt="The same driveway as cracked plain concrete (3D visualisation)" decoding="async" loading="lazy"></div>
+        <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
+      <p class="ba-note">3D visualisation of the same space before and after. Send us a photo of yours and we will show you the difference.</p></div></section>"""
+    work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
+      {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
+    reviews = f"""<section class="reviews light sand" id="reviews" aria-labelledby="rev-h">
     <div class="wrap duo">
       <div class="card rev-card">{eyebrow('Reviews')}<h2 class="display h-md" id="rev-h">Hear it from our homeowners.</h2>
         <p class="lede">Read what Jacksonville and St. Johns County homeowners say about working with our crew, in their own words on Google.</p>
@@ -646,13 +697,15 @@ def p_home():
     main = f"""{hero}
   {trust_bar()}
   {intro}
-  {feature}
+  {brands}
+  {roomsec}
   {styles_explorer()}
-  {live_section()}
+  {ba}
+  {work}
   {build_section()}
-  {process_section(light=True)}
+  {process_section()}
   {reviews}
-  <section id="faq" class="faq-sec light" aria-labelledby="faq-h"><div class="wrap faq-wrap">
+  <section id="faq" class="faq-sec" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display h-md" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and the free estimate.</p><p class="more-link"><a href="/faq/">All questions {ARROW}</a></p></div>
     {faq_list(HOME_FAQ)}
   </div></section>
@@ -742,7 +795,7 @@ def p_styles():
     main = page_hero(crumbs, 'Paver styles', 'Paver styles, colours & patterns',
                      f'iTOP Pavers installs all {len(COLLS)} Tremron paver collections, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone, and Belgard collections on request. Choose a collection and colour below, see it laid to scale, and compare pavers with concrete and travertine.', cls='short edge-dark', bg='/img/pavers/installed-olde-towne.webp')
     main += f'''<section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', f'The {len(COLLS)} Tremron collections we install.', 'Every collection comes in several colour blends. We help you choose at your free consultation and bring real samples.', 'col-h')}
-      <div class="colls">{''.join(f'<div class="coll"><img src="{tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers in {e(c["c"][0][1])}" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">{e(c["sizes"])} · {len(c["c"])} colours</p></div>' for c in COLLS)}</div></div></section>'''
+      <div class="colls">{''.join(f'<a class="coll" href="{coll_url(c)}"><img src="{c["ph"][0]["th"] if c["ph"] else tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">{e(c["sizes"])} · {len(c["c"])} colours · View specs</p></a>' for c in COLLS)}</div></div></section>'''
     main += styles_explorer('h2', 'sx-h2')
     main += f'''<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head('Installation patterns', 'Patterns for each collection.', 'Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.', 'pat-h')}{patterns_block()}</div></section>
     <section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head('Compare materials', 'Pavers vs concrete vs travertine.', 'A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.', 'cmp-h')}{compare_table()}</div></section>
@@ -910,7 +963,7 @@ def write_files():
             '## Key pages', f'- [Home]({U("/")})', f'- [All services]({U("/services/")})', f'- [Paver styles, patterns and material comparison]({U("/styles/")})', f'- [Projects]({U("/projects/")})',
             f'- [About]({U("/about/")})', f'- [Service area]({U("/service-area/")})', f'- [FAQ]({U("/faq/")})', f'- [Free estimate]({U("/get-a-quote/")})', f'- [Contact]({U("/contact/")})', '']
     (D / 'llms.txt').write_text('\n'.join(llms), encoding='utf-8')
-    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#0f1b30', 'theme_color': '#0f1b30',
+    (D / 'site.webmanifest').write_text(json.dumps({'name': BIZ['name'], 'short_name': 'iTOP Pavers', 'start_url': '/', 'display': 'standalone', 'background_color': '#092947', 'theme_color': '#092947',
         'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1), encoding='utf-8')
     vercel = {'trailingSlash': True,
               'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS],
@@ -933,6 +986,9 @@ def copy_assets():
         shutil.copy2(f, D / 'img' / f.name)
     for f in (R / 'assets' / 'video').glob('*'): shutil.copy2(f, D / 'assets' / f.name)
     for f in (R / 'assets' / 'pavers').glob('*.webp'): shutil.copy2(f, D / 'img' / 'pavers' / f.name)
+    (D / 'img' / 'tremron').mkdir(parents=True, exist_ok=True); (D / 'img' / 'brands').mkdir(parents=True, exist_ok=True)
+    for f in (R / 'assets' / 'tremron' / 'img').glob('*.webp'): shutil.copy2(f, D / 'img' / 'tremron' / f.name)
+    for f in (R / 'assets' / 'brands').glob('*'): shutil.copy2(f, D / 'img' / 'brands' / f.name)
     (D / 'img' / 'pavers' / 'patterns').mkdir(parents=True, exist_ok=True)
     for f in (R / 'assets' / 'pavers' / 'patterns').glob('*.jpg'): shutil.copy2(f, D / 'img' / 'pavers' / 'patterns' / f.name)
 
@@ -945,7 +1001,9 @@ def main():
     copy_assets()
     p_home(); p_services()
     for s in SERVICES: p_service(s)
-    p_styles(); p_projects(); p_about(); p_area(); p_faq(); p_contact(); p_quote()
+    p_styles(); p_projects()
+    for c in COLLS: p_product(c)
+    p_about(); p_area(); p_faq(); p_contact(); p_quote()
     p_legal('privacy-policy', 'Privacy Policy', 'Privacy Policy | iTOP Pavers (iTop Pavers LLC), Jacksonville')
     p_legal('terms-of-use', 'Terms of Use', 'Terms of Use | iTOP Pavers (iTop Pavers LLC), Jacksonville')
     p_legal('cookie-policy', 'Cookie Policy', 'Cookie Policy | iTOP Pavers (iTop Pavers LLC), Jacksonville')

@@ -1,0 +1,3430 @@
+{
+ "mega-olde-towne": {
+  "id": "mega-olde-towne",
+  "url": "https://www.tremron.com/pavers/mega-olde-towne",
+  "title": "Mega Olde Towne Pavers",
+  "desc": [
+   "Our classic European look on a larger scale. Mega Olde Towne pavers are the perfect choice for large projects or when your design demands a dramatic paving style. Mega Olde Towne provides all the features of the popular Stonehurst paver, while offering a sleek smooth surface."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-stonegate_4.webp",
+    "alt": "Mega Olde Towne Pavers"
+   },
+   {
+    "img": "product_slider-mega_olde_towne_3.webp",
+    "alt": "Mega Olde Towne Pavers"
+   },
+   {
+    "img": "product_slider-mega_olde_towne_1.webp",
+    "alt": "Mega Olde Towne Pavers"
+   },
+   {
+    "img": "product_slider-mega_olde_towne_2.webp",
+    "alt": "Mega Olde Towne Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Mega Olde Towne",
+    "img": "products-mega_olde_towne.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21330"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Mega Olde Towne Antiqued",
+    "img": "products-mega_olde_towne_antiqued.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21330T"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Finish",
+      "Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Mega Olde Towne Remodel",
+    "img": "products-mega_olde_towne_tiles.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11330"
+     ],
+     [
+      "Thickness",
+      "1 3⁄16\" (30mm) Pedestrian use only, not for vehicular applications"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "1508 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Mega Olde Towne 80MM",
+    "img": "products-mega_olde_towne.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV31330"
+     ],
+     [
+      "Thickness",
+      "3-⅛\" (80mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "93"
+     ],
+     [
+      "Cube Weight",
+      "3222 LBS"
+     ],
+     [
+      "Finish",
+      "Standard or Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-mega_old_town_autumn_blend.webp",
+      "name": "Autumn Blend",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-mega_old_town_glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-mega_old_town_sand_dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-mega_old_town_sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   },
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-1820-megaoldetowne-granite.webp",
+      "name": "Granite",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-1820-megaoldetowne-heritage.webp",
+      "name": "Heritage",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-1820-megaoldetowne-lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: Whit"
+     },
+     {
+      "img": "colors-santa_fe.webp",
+      "name": "Santa Fe",
+      "type": "Blend: Grey"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+    "img": "patterns-megaoldetowne_randomrunningbond.webp"
+   },
+   {
+    "name": "Herringbone",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+    "img": "patterns-megaoldetowne_herringbone.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-mega_olde_towne_22.webp",
+    "thumb": "product_gallery-mega_olde_towne_22_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_21.webp",
+    "thumb": "product_gallery-mega_olde_towne_21_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_20.webp",
+    "thumb": "product_gallery-mega_olde_towne_20_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_19.webp",
+    "thumb": "product_gallery-mega_olde_towne_19_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_17.webp",
+    "thumb": "product_gallery-mega_olde_towne_17_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_18.webp",
+    "thumb": "product_gallery-mega_olde_towne_18_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_15.webp",
+    "thumb": "product_gallery-mega_olde_towne_15_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_16.webp",
+    "thumb": "product_gallery-mega_olde_towne_16_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_01.webp",
+    "thumb": "product_gallery-mega_olde_towne_01_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_02.webp",
+    "thumb": "product_gallery-mega_olde_towne_02_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_03.webp",
+    "thumb": "product_gallery-mega_olde_towne_03_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_04.webp",
+    "thumb": "product_gallery-mega_olde_towne_04_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_05.webp",
+    "thumb": "product_gallery-mega_olde_towne_05_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_06.webp",
+    "thumb": "product_gallery-mega_olde_towne_06_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_07.webp",
+    "thumb": "product_gallery-mega_olde_towne_07_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_08.webp",
+    "thumb": "product_gallery-mega_olde_towne_08_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_09.webp",
+    "thumb": "product_gallery-mega_olde_towne_09_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_10.webp",
+    "thumb": "product_gallery-mega_olde_towne_10_thumb.webp",
+    "color": "Cappuccino"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_11.webp",
+    "thumb": "product_gallery-mega_olde_towne_11_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_12.webp",
+    "thumb": "product_gallery-mega_olde_towne_12_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-mega_olde_towne_13.webp",
+    "thumb": "product_gallery-mega_olde_towne_13_thumb.webp",
+    "color": "Sierra"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Mega Olde Towne",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/MOT.pdf",
+    "img": "data_sheets-mot.webp"
+   },
+   {
+    "name": "Mega Olde Towne Remodel",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/MOT_1_INCH.pdf",
+    "img": "data_sheets-mot_1_inch.webp"
+   },
+   {
+    "name": "Mega Olde Towne 80MM",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/MOT_80MM.pdf",
+    "img": "data_sheets-mot_80mm.webp"
+   },
+   {
+    "name": "Mega Olde Towne",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/mega_olde_towne_flyer.pdf",
+    "img": "data_sheets-mega_olde_towne_flyer.webp"
+   }
+  ]
+ },
+ "olde-towne": {
+  "id": "olde-towne",
+  "url": "https://www.tremron.com/pavers/olde-towne",
+  "title": "Olde Towne Pavers",
+  "desc": [
+   "Olde Towne is the classic choice for hardscape projects where the smaller format of classic European elegance is more appealing. The smaller sizes are ideal for traditional or random patterns, while the natural cobblestone appearance gives long-lasting beauty and old-world charm to any hardscape project."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-olde_towne_2.webp",
+    "alt": "Olde Towne Pavers"
+   },
+   {
+    "img": "product_slider-olde_towne_1.webp",
+    "alt": "Olde Towne Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Olde Towne",
+    "img": "products-olde_towne_3pc.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21340"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x4\", 6\"x6\", 6\"x9\""
+     ],
+     [
+      "SF per Cube",
+      "124"
+     ],
+     [
+      "Cube Weight",
+      "3225 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Olde Towne Antiqued",
+    "img": "products-olde_towne_antiqued.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21340T"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x4\", 6\"x6\", 6\"x9\""
+     ],
+     [
+      "SF per Cube",
+      "124"
+     ],
+     [
+      "Cube Weight",
+      "3225 LBS"
+     ],
+     [
+      "Finish",
+      "Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Olde Towne 2PC",
+    "img": "products-olde_towne_2pc.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21385"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x6\", 6\"x9\""
+     ],
+     [
+      "SF per Cube",
+      "124"
+     ],
+     [
+      "Cube Weight",
+      "3225 LBS"
+     ],
+     [
+      "Finish",
+      "Standard or Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Olde Towne 6x9",
+    "img": "products-olde_towne_6x9.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21380"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\""
+     ],
+     [
+      "SF per Cube",
+      "124"
+     ],
+     [
+      "Cube Weight",
+      "3225 LBS"
+     ],
+     [
+      "Finish",
+      "Standard or Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": [
+     "* Sold in full cubes and in bands of 25 square feet"
+    ]
+   },
+   {
+    "name": "Olde Towne Remodel",
+    "img": "products-olde_towne_tiles.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11340"
+     ],
+     [
+      "Thickness",
+      "1 3/16\" (30mm) Pedestrian use only, not for vehicular applications"
+     ],
+     [
+      "Dimensions",
+      "6\"x4\", 6\"x6\", 6\"x9\""
+     ],
+     [
+      "SF per Cube",
+      "104"
+     ],
+     [
+      "Cube Weight",
+      "1351 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Pillow Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-olde_towne_autumn_blend.webp",
+      "name": "Autumn Blend",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-olde_towne_glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-olde_towne_sand_dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-olde_towne_sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   },
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-olde_towne_granite.webp",
+      "name": "Granite",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-olde_towne_heritage.webp",
+      "name": "Heritage",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-olde_towne_lions_bridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: Whit"
+     },
+     {
+      "img": "colors-santa_fe.webp",
+      "name": "Santa Fe",
+      "type": "Blend: Grey"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random",
+    "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_Random.pdf",
+    "img": "patterns-oldetowne_random.webp"
+   },
+   {
+    "name": "Random Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_RandomRunningBond.pdf",
+    "img": "patterns-oldetowne_randomrunningbond.webp"
+   },
+   {
+    "name": "Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_RunningBond.pdf",
+    "img": "patterns-oldetowne_runningbond.webp"
+   },
+   {
+    "name": "T-Pattern",
+    "pdf": "https://www.tremron.com/pdf/patterns/OldeTowne_T-Pattern.pdf",
+    "img": "patterns-oldetowne_t-pattern.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-olde_towne_15.webp",
+    "thumb": "product_gallery-olde_towne_15_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-olde_towne_14.webp",
+    "thumb": "product_gallery-olde_towne_14_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_13.webp",
+    "thumb": "product_gallery-olde_towne_13_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-olde_towne_12.webp",
+    "thumb": "product_gallery-olde_towne_12_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-olde_towne_10.webp",
+    "thumb": "product_gallery-olde_towne_10_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_11.webp",
+    "thumb": "product_gallery-olde_towne_11_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_07.webp",
+    "thumb": "product_gallery-olde_towne_07_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_01.webp",
+    "thumb": "product_gallery-olde_towne_01_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-olde_towne_02.webp",
+    "thumb": "product_gallery-olde_towne_02_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-olde_towne_03.webp",
+    "thumb": "product_gallery-olde_towne_03_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_04.webp",
+    "thumb": "product_gallery-olde_towne_04_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_05.webp",
+    "thumb": "product_gallery-olde_towne_05_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_06.webp",
+    "thumb": "product_gallery-olde_towne_06_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-olde_towne_08.webp",
+    "thumb": "product_gallery-olde_towne_08_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-olde_towne_09.webp",
+    "thumb": "product_gallery-olde_towne_09_thumb.webp",
+    "color": "Sand Dune"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Olde Towne",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/OT.pdf",
+    "img": "data_sheets-ot.webp"
+   },
+   {
+    "name": "Olde Towne Remodel",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/OT_1_INCH.pdf",
+    "img": "data_sheets-ot_1_inch.webp"
+   },
+   {
+    "name": "Olde Towne 2PC",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/OT_2PC.pdf",
+    "img": "data_sheets-ot_2pc.webp"
+   },
+   {
+    "name": "Olde Towne 6x9",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/OT_6X9.pdf",
+    "img": "data_sheets-ot_6x9.webp"
+   },
+   {
+    "name": "Slip Resistance Test",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/Rp_Olde_Towne.pdf",
+    "img": "data_sheets-rp_olde_towne.webp"
+   },
+   {
+    "name": "Olde Towne Pavers",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/olde_towne_flyer.pdf",
+    "img": "data_sheets-olde_towne_flyer.webp"
+   }
+  ]
+ },
+ "stonehurst": {
+  "id": "stonehurst",
+  "url": "https://www.tremron.com/pavers/stonehurst",
+  "title": "Stonehurst Pavers",
+  "desc": [
+   "The muted sophistication and dimensions of Stonehurst compliments a diverse range of hardscape installations, regardless of size and complexity. The natural textured stone finish of these premium pavers adds an elegant, upscale character to your home."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-stonehurst_3.webp",
+    "alt": "Stonehurst Pavers"
+   },
+   {
+    "img": "product_slider-stonehurst_1.webp",
+    "alt": "Stonehurst Pavers"
+   },
+   {
+    "img": "product_slider-stonehurst_2.webp",
+    "alt": "Stonehurst Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Stonehurst",
+    "img": "products-stonehurst.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21490"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Textured"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Stonehurst Antiqued",
+    "img": "products-stonehurst_antiqued.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21490T"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Finish",
+      "Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Textured"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Stonehurst Remodel Pavers",
+    "img": "products-stonehurst_tiles.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11490"
+     ],
+     [
+      "Thickness",
+      "1 3⁄16\" (30mm) Pedestrian use only, not for vehicular applications"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "1508 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Textured"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Stonehurst 80MM Pavers",
+    "img": "products-stonehurst.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV31490"
+     ],
+     [
+      "Thickness",
+      "3-⅛\" (80mm)"
+     ],
+     [
+      "Dimensions",
+      "6\"x9\", 9\"x9\", 9\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "93"
+     ],
+     [
+      "Cube Weight",
+      "3222 LBS"
+     ],
+     [
+      "Finish",
+      "Standard or Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Textured"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-stonehurst_autumn_blend.webp",
+      "name": "Autumn Blend",
+      "type": "Blend: White Blend"
+     },
+     {
+      "img": "colors-stonehurst_glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-stonehurst_sand_dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-stonehurst_sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   },
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-1820-stonehurst-granite.webp",
+      "name": "Granite",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-heritage.webp",
+      "name": "Heritage",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-1820-stonehurst-lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-1820-stonehurst-santafe.webp",
+      "name": "Santa Fe",
+      "type": "Blend: Grey"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+    "img": "patterns-megaoldetowne_randomrunningbond.webp"
+   },
+   {
+    "name": "Herringbone",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+    "img": "patterns-megaoldetowne_herringbone.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-stonehurst_26.webp",
+    "thumb": "product_gallery-stonehurst_26_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-stonehurst_24.webp",
+    "thumb": "product_gallery-stonehurst_24_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-stonehurst_23.webp",
+    "thumb": "product_gallery-stonehurst_23_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-stonehurst_21.webp",
+    "thumb": "product_gallery-stonehurst_21_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_19.webp",
+    "thumb": "product_gallery-stonehurst_19_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-stonehurst_13.webp",
+    "thumb": "product_gallery-stonehurst_13_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_01.webp",
+    "thumb": "product_gallery-stonehurst_01_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_02.webp",
+    "thumb": "product_gallery-stonehurst_02_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_03.webp",
+    "thumb": "product_gallery-stonehurst_03_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_04.webp",
+    "thumb": "product_gallery-stonehurst_04_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-stonehurst_05.webp",
+    "thumb": "product_gallery-stonehurst_05_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_06.webp",
+    "thumb": "product_gallery-stonehurst_06_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_07.webp",
+    "thumb": "product_gallery-stonehurst_07_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_08.webp",
+    "thumb": "product_gallery-stonehurst_08_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_18.webp",
+    "thumb": "product_gallery-stonehurst_18_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-stonehurst_20.webp",
+    "thumb": "product_gallery-stonehurst_20_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-stonehurst_22.webp",
+    "thumb": "product_gallery-stonehurst_22_thumb.webp",
+    "color": "Sierra"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Stonehurst",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/STONEHURST.pdf",
+    "img": "data_sheets-stonehurst.webp"
+   },
+   {
+    "name": "Stonehurst Remodel",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/STONEHURST_1_INCH.pdf",
+    "img": "data_sheets-stonehurst_1_inch.webp"
+   },
+   {
+    "name": "Stonehurst 80MM",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/STONEHURST_80MM.pdf",
+    "img": "data_sheets-stonehurst_80mm.webp"
+   },
+   {
+    "name": "Stonehurst Pavers",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/stonehurst_flyer.pdf",
+    "img": "data_sheets-stonehurst_flyer.webp"
+   }
+  ]
+ },
+ "stonehurst-smooth": {
+  "id": "stonehurst-smooth",
+  "url": "https://www.tremron.com/pavers/stonehurst-smooth",
+  "title": "Stonehurst Smooth",
+  "desc": [
+   "Stonehurst Smooth is a re-creation of a popular classic paver, featuring a clean contemporary look with a smooth surface. The 3-pc system enhances the upscale appeal of any outdoor space."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-stonehurst-smooth-1.webp",
+    "alt": "Stonehurst Smooth"
+   }
+  ],
+  "units": [
+   {
+    "name": "Stonehurst Smooth",
+    "img": "products-stonehurst_smooth_blocks_together_3x.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21495"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "6x9\", 9x9\", 9x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3016 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Stonehurst Smooth 30mm",
+    "img": "products-stonehurst_smooth_blocks_together_3x.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11495"
+     ],
+     [
+      "Thickness",
+      "1 3⁄16\" (30mm)"
+     ],
+     [
+      "Dimensions",
+      "6x9\", 9x9\", 9x12\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "1508 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Stonehurst Smooth 80mm",
+    "img": "products-stonehurst_smooth_blocks_together_3x.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV31495"
+     ],
+     [
+      "Thickness",
+      "3 1⁄8\" (80mm)"
+     ],
+     [
+      "Dimensions",
+      "6x9\", 9x9\", 9x12\""
+     ],
+     [
+      "SF per Cube",
+      "93"
+     ],
+     [
+      "Cube Weight",
+      "3222.05 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-stonehurst_smooth_glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-stonehurst_smooth_lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-stonehurst_smooth_sanddune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-stonehurst_smooth_sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_RandomRunningBond.pdf",
+    "img": "patterns-megaoldetowne_randomrunningbond.webp"
+   },
+   {
+    "name": "Herringbone",
+    "pdf": "https://www.tremron.com/pdf/patterns/MegaOldeTowne_Herringbone.pdf",
+    "img": "patterns-megaoldetowne_herringbone.webp"
+   }
+  ],
+  "photos": [],
+  "sheets": [
+   {
+    "name": "Stonehurst Smooth Sell Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/stonehurst_smooth_sell_sheets.pdf",
+    "img": "data_sheets-stonehurst-smooth-sell-sheet.webp"
+   }
+  ]
+ },
+ "templehurst": {
+  "id": "templehurst",
+  "url": "https://www.tremron.com/pavers/templehurst",
+  "title": "Templehurst Pavers",
+  "desc": [
+   "Templehurst redefines the classic stone paver with a contemporary flair. Featuring simplicity at its finest with clean lines and grand size, yet still offering a natural touch with distinctive texture and color blends. Use Templehurst pavers to create exquisite pool decks, pathways, and patios."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-templehurst_3.webp",
+    "alt": "Templehurst Pavers"
+   },
+   {
+    "img": "product_slider-templehurst_1.webp",
+    "alt": "Templehurst Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Templehurst Pavers",
+    "img": "products-templehurst.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21210"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "22\"x12.5\", 12.5\"x12.5\", 12.5\"x9.25\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Textured"
+     ]
+    ],
+    "fine": [
+     "* Not suitable for vehicular applications"
+    ]
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-autumn_blend_flat.webp",
+      "name": "Autumn Blend",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-cappuccino_flat.webp",
+      "name": "Cappuccino",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-glacier_flat.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-sand_dune_flat.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-sierra_flat.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Random.pdf",
+    "img": "patterns-templehurst_random.webp"
+   },
+   {
+    "name": "Parquet",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Parquet.pdf",
+    "img": "patterns-templehurst_parquet.webp"
+   },
+   {
+    "name": "Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Running_Bond.pdf",
+    "img": "patterns-templehurst_running_bond.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-templehurst_16.webp",
+    "thumb": "product_gallery-templehurst_16_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-templehurst_11.webp",
+    "thumb": "product_gallery-templehurst_11_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-templehurst_12.webp",
+    "thumb": "product_gallery-templehurst_12_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-templehurst_4.webp",
+    "thumb": "product_gallery-templehurst_4_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-templehurst_13.webp",
+    "thumb": "product_gallery-templehurst_13_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-templehurst_5.webp",
+    "thumb": "product_gallery-templehurst_5_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-templehurst_14.webp",
+    "thumb": "product_gallery-templehurst_14_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-templehurst_15.webp",
+    "thumb": "product_gallery-templehurst_15_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-templehurst_3.webp",
+    "thumb": "product_gallery-templehurst_3_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-templehurst_1.webp",
+    "thumb": "product_gallery-templehurst_1_thumb.webp",
+    "color": "Sand Dune"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Templehurst Pavers",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/templehurst_flyer.pdf",
+    "img": "data_sheets-templehurst_flyer.webp"
+   }
+  ]
+ },
+ "templehurst-smooth": {
+  "id": "templehurst-smooth",
+  "url": "https://www.tremron.com/pavers/templehurst-smooth",
+  "title": "Templehurst Smooth",
+  "desc": [
+   "Templehurst Smooth features a larger format - 9x12, 12x12, and 12x21 - and is an enhanced version of the popular Templehurst paver, adding a smooth, contemporary finish that complements modern architectural design, making it an excellent choice for today's outdoor spaces."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-templehurst_smooth_hero.webp",
+    "alt": "Templehurst Smooth"
+   }
+  ],
+  "units": [
+   {
+    "name": "Templehurst Smooth",
+    "img": "products-templehurst_smooth_blocks_together_3x.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21310"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "9x12\", 12x12\", 12x21\""
+     ],
+     [
+      "SF per Cube",
+      "116"
+     ],
+     [
+      "Cube Weight",
+      "3015 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-templehurst_smooth_glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-templehurst_smooth_lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-templehurst_smooth_sanddune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-templehurst_smooth_sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Random",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Random.pdf",
+    "img": "patterns-templehurst_random.webp"
+   },
+   {
+    "name": "Parquet",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Parquet.pdf",
+    "img": "patterns-templehurst_parquet.webp"
+   },
+   {
+    "name": "Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/Templehurst_Running_Bond.pdf",
+    "img": "patterns-templehurst_running_bond.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-templehurst-smooth-01.webp",
+    "thumb": "product_gallery-templehurst-smooth-01-thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-templehurst-smooth-02.webp",
+    "thumb": "product_gallery-templehurst-smooth-02-thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-templehurst-smooth-03.webp",
+    "thumb": "product_gallery-templehurst-smooth-03-thumb.webp",
+    "color": ""
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Templehurst Smooth Sell Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/templehurst-smooth-sell-sheet.pdf",
+    "img": "data_sheets-templehurst-smooth-sell-sheet.webp"
+   }
+  ]
+ },
+ "tuscany": {
+  "id": "tuscany",
+  "url": "https://www.tremron.com/pavers/tuscany",
+  "title": "Tuscany Pavers",
+  "desc": [
+   "Tuscany is a unique split-faced, antiqued paver mimicking granite cobbles with an exposed aggregate finish. Tuscany offers panache and elegance and is often the paver of choice for high-end entryways, driveways and streetscapes."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-tuscany_2.webp",
+    "alt": "Tuscany Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Tuscany Pavers",
+    "img": "products-tuscany.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV41390"
+     ],
+     [
+      "Thickness",
+      "4\" (100mm)"
+     ],
+     [
+      "Dimensions",
+      "4\" x 4\""
+     ],
+     [
+      "SF per Cube",
+      "72"
+     ],
+     [
+      "Cube Weight",
+      "3200 LBS"
+     ],
+     [
+      "Finish",
+      "Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Hard Split"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-granite.webp",
+      "name": "Granite",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-oak_run.webp",
+      "name": "Oak Run",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [],
+  "photos": [
+   {
+    "img": "product_gallery-tuscany_07.webp",
+    "thumb": "product_gallery-tuscany_07_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-tuscany_06.webp",
+    "thumb": "product_gallery-tuscany_06_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-tuscany_01.webp",
+    "thumb": "product_gallery-tuscany_01_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-tuscany_02.webp",
+    "thumb": "product_gallery-tuscany_02_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-tuscany_03.webp",
+    "thumb": "product_gallery-tuscany_03_thumb.webp",
+    "color": "Granite"
+   },
+   {
+    "img": "product_gallery-tuscany_04.webp",
+    "thumb": "product_gallery-tuscany_04_thumb.webp",
+    "color": "Granite"
+   },
+   {
+    "img": "product_gallery-tuscany_05.webp",
+    "thumb": "product_gallery-tuscany_05_thumb.webp",
+    "color": "Granite"
+   }
+  ],
+  "sheets": []
+ },
+ "park-plaza": {
+  "id": "park-plaza",
+  "url": "https://www.tremron.com/pavers/park-plaza",
+  "title": "Park Plaza Pavers",
+  "desc": [
+   "With a wide variety of sizes and colors Park Plaza is our most versatile paver. Designed to create some of the most distinctive designs in landscape architecture through mixing and matching of coordinating styles. With multiple colors available for each shape, you can further customize your ideal. Suitable for both residential and commercial applications."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-park_plaza_1.webp",
+    "alt": "Park Plaza Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Park Plaza 8x12 Pavers",
+    "img": "products-park_plaza_8x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21430"
+     ],
+     [
+      "Thickness",
+      "2 3/8\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "8\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "106"
+     ],
+     [
+      "Cube Weight",
+      "2780 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Only suitable for pedestrian traffic"
+    ]
+   },
+   {
+    "name": "Park Plaza 12x12 Pavers",
+    "img": "products-park_plaza_12x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21440"
+     ],
+     [
+      "Thickness",
+      "2 3/8\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "12\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Only suitable for pedestrian traffic"
+    ]
+   },
+   {
+    "name": "Park Plaza 16x16 Pavers",
+    "img": "products-park_plaza_16x16.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21450"
+     ],
+     [
+      "Thickness",
+      "2 3/8\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "16\" x 16\""
+     ],
+     [
+      "SF per Cube",
+      "107"
+     ],
+     [
+      "Cube Weight",
+      "2780 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Only suitable for pedestrian traffic"
+    ]
+   },
+   {
+    "name": "Park Plaza 12x24 Pavers",
+    "img": "products-park_plaza_12x24.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21443"
+     ],
+     [
+      "Thickness",
+      "2 3/8\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "12\" x 24\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Only suitable for pedestrian traffic"
+    ]
+   },
+   {
+    "name": "Park Plaza 12x24 4\" Pavers",
+    "img": "products-park_plaza_12x24.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV41445"
+     ],
+     [
+      "Thickness",
+      "4\" (100mm)"
+     ],
+     [
+      "Dimensions",
+      "12\" x 24\""
+     ],
+     [
+      "SF per Cube",
+      "60"
+     ],
+     [
+      "Cube Weight",
+      "2580 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Park Plaza 24x24 Pavers",
+    "img": "products-park_plaza_24x24.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21455"
+     ],
+     [
+      "Thickness",
+      "2 3/8\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "24\" x 24\""
+     ],
+     [
+      "SF per Cube",
+      "96"
+     ],
+     [
+      "Cube Weight",
+      "2500 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Only suitable for pedestrian traffic"
+    ]
+   }
+  ],
+  "colors": [
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-parkplaza_charcoal.webp",
+      "name": "Charcoal",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-parkplaza_naturalgrey.webp",
+      "name": "Natural",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-park_plaza_sandstone.webp",
+      "name": "Sandstone",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-park_plaza_tan.webp",
+      "name": "Tan",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-taupe.webp",
+      "name": "Taupe",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-park_plaza_white.webp",
+      "name": "White",
+      "type": "White Solid"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Park Plaza A & B",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_AandB.pdf",
+    "img": "patterns-parkplaza_aandb.webp"
+   },
+   {
+    "name": "Park Plaza D",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_D.pdf",
+    "img": "patterns-parkplaza_d.webp"
+   },
+   {
+    "name": "Park Plaza F",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_F.pdf",
+    "img": "patterns-parkplaza_f.webp"
+   },
+   {
+    "name": "Park Plaza G",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_G.pdf",
+    "img": "patterns-parkplaza_g.webp"
+   },
+   {
+    "name": "Park Plaza Diagonal",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_Diagonal.pdf",
+    "img": "patterns-parkplaza_diagonal.webp"
+   },
+   {
+    "name": "Park Plaza Stack Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/ParkPlaza_StackBond.pdf",
+    "img": "patterns-parkplaza_stackbond.webp"
+   },
+   {
+    "name": "Park Plaza Ashlar",
+    "pdf": "https://www.tremron.com/pdf/patterns/Park_Plaza_Ashlar.pdf",
+    "img": "patterns-park_plaza_ashlar.webp"
+   },
+   {
+    "name": "Park Plaza Herringbone",
+    "pdf": "https://www.tremron.com/pdf/patterns/Park-Plaza-Herringbone.pdf",
+    "img": "patterns-park-plaza-herringbone.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-parkplaza24x24_glacier_4x8brick_charcoal.webp",
+    "thumb": "product_gallery-parkplaza24x24_glacier_4x8brick_charcoal_thumb.webp",
+    "color": "Charcoal"
+   },
+   {
+    "img": "product_gallery-park_plaza_07.webp",
+    "thumb": "product_gallery-park_plaza_07_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-park_plaza_05.webp",
+    "thumb": "product_gallery-park_plaza_05_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-park_plaza_06.webp",
+    "thumb": "product_gallery-park_plaza_06_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-park_plaza_01.webp",
+    "thumb": "product_gallery-park_plaza_01_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-park_plaza_02.webp",
+    "thumb": "product_gallery-park_plaza_02_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-park_plaza_03.webp",
+    "thumb": "product_gallery-park_plaza_03_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-park_plaza_04.webp",
+    "thumb": "product_gallery-park_plaza_04_thumb.webp",
+    "color": ""
+   }
+  ],
+  "sheets": [
+   {
+    "name": "8x12 Park Plaza",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/8X12_PARK_PLAZA.pdf",
+    "img": "data_sheets-8x12_park_plaza.webp"
+   },
+   {
+    "name": "24x24",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/598X598X60_SQUARE.pdf",
+    "img": "data_sheets-598x598x60_square.webp"
+   },
+   {
+    "name": "12x12 Park Plaza",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/12X12_PARK_PLAZA.pdf",
+    "img": "data_sheets-12x12_park_plaza.webp"
+   },
+   {
+    "name": "16x16 Park Plaza",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/park_plaza_16x16.pdf",
+    "img": "data_sheets-park_plaza_16x16.webp"
+   },
+   {
+    "name": "12x24 Park Plaza",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/Park_Plaza_12x24.pdf",
+    "img": "data_sheets-park_plaza_12x24.webp"
+   }
+  ]
+ },
+ "plank": {
+  "id": "plank",
+  "url": "https://www.tremron.com/pavers/plank",
+  "title": "Plank Pavers",
+  "desc": [
+   "Rethinking traditional brick pavers, Plank pavers provide a simple yet bold statement with grand proportions perfect for driveways and patios. Plank pavers are available in a variety of 9 solid colors which offer effortless design options to complement most settings. Available in 2 ⅜\" thickness, ideal for residential patios and pool decks; as well as the 4\" thick pavers which can withstand light vehicular traffic."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-plank_5.webp",
+    "alt": "Plank Pavers"
+   },
+   {
+    "img": "product_slider-plank_3.webp",
+    "alt": "Plank Pavers"
+   },
+   {
+    "img": "product_slider-plank_4.webp",
+    "alt": "Plank Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Plank 4x12",
+    "img": "products-plank_4x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21705"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "102"
+     ],
+     [
+      "Cube Weight",
+      "2650 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Not for vehicular applications"
+    ]
+   },
+   {
+    "name": "Plank 4x12 100mm",
+    "img": "products-plank_4x12-100mm.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV41705"
+     ],
+     [
+      "Thickness",
+      "4\""
+     ],
+     [
+      "Dimensions",
+      "4\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "61"
+     ],
+     [
+      "Cube Weight",
+      "2623 LBS"
+     ],
+     [
+      "Finish",
+      "Regular"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Plank 4x16",
+    "img": "products-plank_4x16.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21710"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x16\""
+     ],
+     [
+      "SF per Cube",
+      "101"
+     ],
+     [
+      "Cube Weight",
+      "2626 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Not for vehicular applications"
+    ]
+   },
+   {
+    "name": "Plank Combo",
+    "img": "products-plank_combo.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV41715"
+     ],
+     [
+      "Thickness",
+      "4\" (100mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x12\", 4\"x16\""
+     ],
+     [
+      "SF per Cube",
+      "58"
+     ],
+     [
+      "Cube Weight",
+      "2510 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Each cube contains: 16 SF of 4\"x12\", 42 SF of 4\"x16\""
+    ]
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-1820-plankpaver-charcoal.webp",
+      "name": "Charcoal",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-coral.webp",
+      "name": "Coral",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-dark_brown.webp",
+      "name": "Dark Brown",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-light_huntington.webp",
+      "name": "Light Huntington",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-natural_grey.webp",
+      "name": "Natural Grey",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-sandstone.webp",
+      "name": "Sandstone",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-tan.webp",
+      "name": "Tan",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-taupe.webp",
+      "name": "Taupe",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-white.webp",
+      "name": "White",
+      "type": "White Solid"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Plank Combo Herringbone",
+    "pdf": "https://www.tremron.com/pdf/patterns/plank_combo_herringbone.pdf",
+    "img": "patterns-plank_combo_herringbone.webp"
+   },
+   {
+    "name": "Plank 4x12 & 4x16",
+    "pdf": "https://www.tremron.com/pdf/patterns/plank_combo_running_bond.pdf",
+    "img": "patterns-plank_combo_running_bond.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-plank_14.webp",
+    "thumb": "product_gallery-plank_14_thumb.webp",
+    "color": "White & Natural Grey"
+   },
+   {
+    "img": "product_gallery-plank_13.webp",
+    "thumb": "product_gallery-plank_13_thumb.webp",
+    "color": "White, Natural Grey & Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_06.webp",
+    "thumb": "product_gallery-plank_06_thumb.webp",
+    "color": "Light Huntington/Natural Grey/Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_07.webp",
+    "thumb": "product_gallery-plank_07_thumb.webp",
+    "color": "Light Huntington/Natural Grey/Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_05.webp",
+    "thumb": "product_gallery-plank_05_thumb.webp",
+    "color": "White/Natural Grey/Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_01.webp",
+    "thumb": "product_gallery-plank_01_thumb.webp",
+    "color": "Tan/Taupe/Dark Brown"
+   },
+   {
+    "img": "product_gallery-plank_02.webp",
+    "thumb": "product_gallery-plank_02_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-plank_03.webp",
+    "thumb": "product_gallery-plank_03_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-plank_04.webp",
+    "thumb": "product_gallery-plank_04_thumb.webp",
+    "color": "White/Natural Grey/Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_08.webp",
+    "thumb": "product_gallery-plank_08_thumb.webp",
+    "color": "White/Natural Grey/Charcoal"
+   },
+   {
+    "img": "product_gallery-plank_12.webp",
+    "thumb": "product_gallery-plank_12_thumb.webp",
+    "color": "Sandstone/Tan/Dark Brown"
+   },
+   {
+    "img": "product_gallery-plank_09.webp",
+    "thumb": "product_gallery-plank_09_thumb.webp",
+    "color": "Sandstone/Tan/Dark Brown"
+   },
+   {
+    "img": "product_gallery-plank_10.webp",
+    "thumb": "product_gallery-plank_10_thumb.webp",
+    "color": "Taupe/Tan/Dark Brown"
+   },
+   {
+    "img": "product_gallery-plank_11.webp",
+    "thumb": "product_gallery-plank_11_thumb.webp",
+    "color": "Charcoal"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Plank 4x12",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/plank_60mm_4x12.pdf",
+    "img": "data_sheets-plank_60mm_4x12.webp"
+   },
+   {
+    "name": "Plank 4x16",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/plank_60mm_4x16.pdf",
+    "img": "data_sheets-plank_60mm_4x16.webp"
+   },
+   {
+    "name": "Plank Combo",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/plank_combo.pdf",
+    "img": "data_sheets-plank_100mm_4x12.webp"
+   },
+   {
+    "name": "Plank Pavers",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/plank_flyer.pdf",
+    "img": "data_sheets-plank_flyer.webp"
+   }
+  ]
+ },
+ "ultra-combo": {
+  "id": "ultra-combo",
+  "url": "https://www.tremron.com/pavers/ultra-combo.php",
+  "title": "Ultra Combo",
+  "desc": [
+   "Looking to add a contemporary feel to your hardscape design? Our two-piece Ultra Combo provides a modern lineal look that works well in both small and large settings. Available in our most popular colors, Ultra Combo is ideal for driveways, patios and pool decks."
+  ],
+  "gallery": [],
+  "units": [
+   {
+    "name": "Ultra Combo (60mm)",
+    "img": "products-ultra_combo_8x8_glacier.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21410"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "8.75\"x8.75\", 8.75\"x11.75\""
+     ],
+     [
+      "SF per Cube",
+      "107"
+     ],
+     [
+      "Cube Weight",
+      "2800 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Ultra Combo (30mm)",
+    "img": "products-ultra_combo_8x8_glacier.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11410"
+     ],
+     [
+      "Thickness",
+      "1 3/16\" (30mm)"
+     ],
+     [
+      "Dimensions",
+      "8\"x8\", 8\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "107"
+     ],
+     [
+      "Cube Weight",
+      "1390 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-ultra-combo-glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-ultra-combo-lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-ultra-combo-sand-dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-ultra-combo-sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "2 Piece Ultra Combo",
+    "pdf": "https://www.tremron.com/pdf/patterns/2-piece-ultra-combo.pdf",
+    "img": "patterns-2-piece-ultra-combo.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-ultra_combo_01.webp",
+    "thumb": "product_gallery-ultra_combo_01_thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-ultra_combo_02.webp",
+    "thumb": "product_gallery-ultra_combo_02_thumb.webp",
+    "color": ""
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Ultra Combo Data Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/ultra-combo-data-sheet.pdf",
+    "img": "data_sheets-ultra-combo-data-sheet.webp"
+   }
+  ]
+ },
+ "monaco": {
+  "id": "monaco",
+  "url": "https://www.tremron.com/pavers/monaco",
+  "title": "Monaco Pavers",
+  "desc": [
+   "The Monaco is offered in three popular modular sizes – 4x8, 8x8, and 8x12 – with a flat surface and a slightly beveled edge. It features a contemporary farmhouse design with a clean, flat finish, available in four colors, making it an ideal choice for pool decks, patios and driveways."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-monaco_1.webp",
+    "alt": "Monaco Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Monaco",
+    "img": "products-monaco-all.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21290"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x8\", 8\"x8\", 8\"x12\""
+     ],
+     [
+      "SF per Cube",
+      "103"
+     ],
+     [
+      "Cube Weight",
+      "2700 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-monaco-glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-monaco-lionsbridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-monaco-sand-dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-monaco-sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Ashlar 01",
+    "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_01.pdf",
+    "img": "patterns-monaco_patterns_ashlar_01.webp"
+   },
+   {
+    "name": "Ashlar 02",
+    "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_02.pdf",
+    "img": "patterns-monaco_patterns_ashlar_02.webp"
+   },
+   {
+    "name": "Random Running",
+    "pdf": "https://www.tremron.com/pdf/patterns/monaco_patterns_ashlar_random_runner.pdf",
+    "img": "patterns-monaco_patterns_ashlar_random_runner.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-monaco-01.webp",
+    "thumb": "product_gallery-monaco-01-thumb.webp",
+    "color": ""
+   },
+   {
+    "img": "product_gallery-monaco-02.webp",
+    "thumb": "product_gallery-monaco-02-thumb.webp",
+    "color": ""
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Monaco Sell Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/monaco-sell-sheet.pdf",
+    "img": "data_sheets-monaco-sell-sheet.webp"
+   }
+  ]
+ },
+ "shellstone": {
+  "id": "shellstone",
+  "url": "https://www.tremron.com/pavers/shellstone",
+  "title": "Shellstone Pavers",
+  "desc": [
+   "Available in 4\"x8\", 8\"x8\", 8\"x12\", 12\"x12\" and 16\"x16\" sizes, Shellstone pavers are a ground-face product that blends oyster shells and coquina with our standard paver formula.",
+   "The pavers are then ground to expose the shells and aggregates inside, creating an exposed coquina-shell finish with an airy coastal appeal for borders, pool decks, lanais, walkways, porches and more."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-shellstone_2.webp",
+    "alt": "Shellstone Pavers"
+   },
+   {
+    "img": "product_slider-shellstone_1.webp",
+    "alt": "Shellstone Pavers"
+   },
+   {
+    "img": "product_slider-shellstone_3.webp",
+    "alt": "Shellstone Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Shellstone 4x8 Pavers",
+    "img": "products-shellstone_4x8.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21040G"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\" x 8\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Ground Shell, Square Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Shellstone 8x8 Pavers",
+    "img": "products-shellstone_8x8.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21420G"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "8\" x 8\""
+     ],
+     [
+      "SF per Cube",
+      "106"
+     ],
+     [
+      "Cube Weight",
+      "2756 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Ground Shell, Chamfered Edge or Square Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Shellstone 8x12 Pavers",
+    "img": "products-shellstone_8x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21430G"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "8\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "106"
+     ],
+     [
+      "Cube Weight",
+      "2756 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Ground Shell, Chamfered Edge or Square Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Shellstone 12x12 Pavers",
+    "img": "products-shellstone_12x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21440G"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "12\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Ground Shell, Chamfered Edge or Square Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Shellstone 16x16 Pavers",
+    "img": "products-shellstone_16x16.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21450G"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "16\" x 16\""
+     ],
+     [
+      "SF per Cube",
+      "107"
+     ],
+     [
+      "Cube Weight",
+      "2780 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Ground Shell, Chamfered Edge or Square Edge"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-grey.webp",
+      "name": "Natural",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-sandstone.webp",
+      "name": "Sandstone",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-white.webp",
+      "name": "White",
+      "type": ""
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [],
+  "photos": [
+   {
+    "img": "product_gallery-shellstone_01.webp",
+    "thumb": "product_gallery-shellstone_01_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_02.webp",
+    "thumb": "product_gallery-shellstone_02_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_03.webp",
+    "thumb": "product_gallery-shellstone_03_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_04.webp",
+    "thumb": "product_gallery-shellstone_04_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_05.webp",
+    "thumb": "product_gallery-shellstone_05_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_06.webp",
+    "thumb": "product_gallery-shellstone_06_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_07.webp",
+    "thumb": "product_gallery-shellstone_07_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_08.webp",
+    "thumb": "product_gallery-shellstone_08_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_09.webp",
+    "thumb": "product_gallery-shellstone_09_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_10.webp",
+    "thumb": "product_gallery-shellstone_10_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_11.webp",
+    "thumb": "product_gallery-shellstone_11_thumb.webp",
+    "color": "White"
+   },
+   {
+    "img": "product_gallery-shellstone_12.webp",
+    "thumb": "product_gallery-shellstone_12_thumb.webp",
+    "color": "White"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "Shellstone Cut Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/Tremron-Shellstone-Cut-Sheet.pdf",
+    "img": "data_sheets-tremron-shellstone-cut-sheet.webp"
+   }
+  ]
+ },
+ "aristone": {
+  "id": "aristone",
+  "url": "https://www.tremron.com/pavers/aristone",
+  "title": "Aristone Pavers",
+  "desc": [
+   "Aristone pavers are available in the following sizes: 8\"x12\", 12\"x12\",16\"x16\", and have ground face that exposes the aggregates within the paver to provide a uniquely elegant alternative to traditinal pavers. Although they are commonly used for commercial applications, Aristone pavers are also well-suited for residential pool decks and patios."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-aristone-pavers-slider.webp",
+    "alt": "Aristone Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "Aristone 8x8 Pavers",
+    "img": "products-tremron-aristone_8x8.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21420F"
+     ],
+     [
+      "Thickness",
+      "2-⅜\""
+     ],
+     [
+      "Dimensions",
+      "8\" x 8\""
+     ],
+     [
+      "SF per Cube",
+      "106"
+     ],
+     [
+      "Cube Weight",
+      "2756 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Smooth, Exposed Aggregate, Chamfered Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Aristone 8x12 Pavers",
+    "img": "products-aristone_8x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21430F"
+     ],
+     [
+      "Thickness",
+      "2-⅜\""
+     ],
+     [
+      "Dimensions",
+      "8\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "106"
+     ],
+     [
+      "Cube Weight",
+      "2756 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth, Exposed Aggregate, Chamfered Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Aristone 12x12 Pavers",
+    "img": "products-aristone_12x12.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21440F"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "12\" x 12\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth, Exposed Aggregate, Chamfered Edge"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "Aristone 16x16 Pavers",
+    "img": "products-aristone_16x16.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21450F"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "16\" x 16\""
+     ],
+     [
+      "SF per Cube",
+      "107"
+     ],
+     [
+      "Cube Weight",
+      "2780 LBS"
+     ],
+     [
+      "Surface Texture",
+      "Smooth, Exposed Aggregate, Chamfered Edge"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-tremron-aristone-grey-swatch.webp",
+      "name": "Natural",
+      "type": ""
+     },
+     {
+      "img": "colors-tremron-aristone-sandstone-swatch.webp",
+      "name": "Sandstone",
+      "type": ""
+     },
+     {
+      "img": "colors-tremron-aristone-white-swatch.webp",
+      "name": "White",
+      "type": ""
+     }
+    ],
+    "fine": []
+   }
+  ],
+  "patterns": [],
+  "photos": [],
+  "sheets": [
+   {
+    "name": "Aristone Cut Sheet",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/Tremron-Aristone-Cut-Sheet.pdf",
+    "img": "data_sheets-tremron-aristone-cut-sheet.webp"
+   }
+  ]
+ },
+ "brick": {
+  "id": "brick",
+  "url": "https://www.tremron.com/pavers/4x8-brick",
+  "title": "4x8 Brick Pavers",
+  "desc": [
+   "Tremron's 4x8 Brick Pavers offer durable quality that stand the test of time. The tried and true shape of our brick pavers combines simplicity with sophistication and versatility. Offered in a variety of colors these pavers will look great whether you install them in running bond, basket weave, or herringbone patterns."
+  ],
+  "gallery": [
+   {
+    "img": "product_slider-4x8_brick_1.webp",
+    "alt": "4x8 Brick Pavers"
+   },
+   {
+    "img": "product_slider-4x8_brick_2.webp",
+    "alt": "4x8 Brick Pavers"
+   }
+  ],
+  "units": [
+   {
+    "name": "4x8 Brick Pavers",
+    "img": "products-4x8_brick_pavers.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21040"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x8\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": [
+     "* Sold in full cubes and in bands of 20 square feet"
+    ]
+   },
+   {
+    "name": "4x8 Brick Pavers Antiqued",
+    "img": "products-4x8_brick_pavers_antiqued.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV21040T"
+     ],
+     [
+      "Thickness",
+      "2-⅜\" (60mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x8\""
+     ],
+     [
+      "SF per Cube",
+      "120"
+     ],
+     [
+      "Cube Weight",
+      "3120 LBS"
+     ],
+     [
+      "Finish",
+      "Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "4x8 Brick Remodel Pavers",
+    "img": "products-4x8_brick_paver_tiles.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV11040"
+     ],
+     [
+      "Thickness",
+      "1 3⁄16\" (30mm) Pedestrian use only, not for vehicular applications"
+     ],
+     [
+      "Dimensions",
+      "4\"x8\""
+     ],
+     [
+      "SF per Cube",
+      "212"
+     ],
+     [
+      "Cube Weight",
+      "2330 LBS"
+     ],
+     [
+      "Finish",
+      "Standard"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": []
+   },
+   {
+    "name": "4x8 Brick 80MM Pavers",
+    "img": "products-4x8_brick_pavers.webp",
+    "specs": [
+     [
+      "Product Code",
+      "PV31040"
+     ],
+     [
+      "Thickness",
+      "3-⅛\" (80mm)"
+     ],
+     [
+      "Dimensions",
+      "4\"x8\""
+     ],
+     [
+      "SF per Cube",
+      "96"
+     ],
+     [
+      "Cube Weight",
+      "3325 LBS"
+     ],
+     [
+      "Finish",
+      "Standard or Antiqued"
+     ],
+     [
+      "Surface Texture",
+      "Flat Top"
+     ]
+    ],
+    "fine": []
+   }
+  ],
+  "colors": [
+   {
+    "name": "Standard Colors",
+    "colors": [
+     {
+      "img": "colors-glacier.webp",
+      "name": "Glacier",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-sand_dune.webp",
+      "name": "Sand Dune",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-sierra.webp",
+      "name": "Sierra",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-1820-4x8brick-granite.webp",
+      "name": "Granite",
+      "type": "Blend: Grey"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   },
+   {
+    "name": "Offered Colors",
+    "colors": [
+     {
+      "img": "colors-1820-4x8brick-charcoal.webp",
+      "name": "Charcoal",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-1820-4x8brick-heritage.webp",
+      "name": "Heritage",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-lions_bridge.webp",
+      "name": "Lions Bridge",
+      "type": "Blend: White"
+     },
+     {
+      "img": "colors-1820-4x8brick-natural.webp",
+      "name": "Natural Grey",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-1820-4x8brick-sandstone.webp",
+      "name": "Sandstone",
+      "type": "White Solid"
+     },
+     {
+      "img": "colors-1820-4x8brick-santafe.webp",
+      "name": "Santa Fe",
+      "type": "Blend: Grey"
+     },
+     {
+      "img": "colors-1820-4x8brick-tan.webp",
+      "name": "Tan",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-1820-4x8brick-taupe.webp",
+      "name": "Taupe",
+      "type": "Grey Solid"
+     },
+     {
+      "img": "colors-white.webp",
+      "name": "White",
+      "type": "White Solid"
+     }
+    ],
+    "fine": [
+     "* White based colors may be subject to an upcharge"
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "name": "Basketweave",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_Basketweave.pdf",
+    "img": "patterns-brick_basketweave.webp"
+   },
+   {
+    "name": "Parquet",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_Parquet.pdf",
+    "img": "patterns-brick_parquet.webp"
+   },
+   {
+    "name": "Running Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_RunningBond_4x8.pdf",
+    "img": "patterns-brick_runningbond_4x8.webp"
+   },
+   {
+    "name": "Herringbone 45",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_Herringbone45.pdf",
+    "img": "patterns-brick_herringbone45.webp"
+   },
+   {
+    "name": "Herringbone 90",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_Herringbone90.pdf",
+    "img": "patterns-brick_herringbone90.webp"
+   },
+   {
+    "name": "Stack Bond",
+    "pdf": "https://www.tremron.com/pdf/patterns/Brick_StackBond.pdf",
+    "img": "patterns-brick_stackbond.webp"
+   }
+  ],
+  "photos": [
+   {
+    "img": "product_gallery-4x8_brick_10.webp",
+    "thumb": "product_gallery-4x8_brick_10_thumb.webp",
+    "color": "Cappuccino"
+   },
+   {
+    "img": "product_gallery-4x8_brick_09.webp",
+    "thumb": "product_gallery-4x8_brick_09_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-4x8_brick_01.webp",
+    "thumb": "product_gallery-4x8_brick_01_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-4x8_brick_02.webp",
+    "thumb": "product_gallery-4x8_brick_02_thumb.webp",
+    "color": "Glacier"
+   },
+   {
+    "img": "product_gallery-4x8_brick_03.webp",
+    "thumb": "product_gallery-4x8_brick_03_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-4x8_brick_04.webp",
+    "thumb": "product_gallery-4x8_brick_04_thumb.webp",
+    "color": "Sand Dune"
+   },
+   {
+    "img": "product_gallery-4x8_brick_05.webp",
+    "thumb": "product_gallery-4x8_brick_05_thumb.webp",
+    "color": "Autumn Blend"
+   },
+   {
+    "img": "product_gallery-4x8_brick_06.webp",
+    "thumb": "product_gallery-4x8_brick_06_thumb.webp",
+    "color": "Sierra"
+   },
+   {
+    "img": "product_gallery-4x8_brick_07.webp",
+    "thumb": "product_gallery-4x8_brick_07_thumb.webp",
+    "color": "Sand Dune"
+   }
+  ],
+  "sheets": [
+   {
+    "name": "4x8 Brick Pavers Flyer",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/4x8_brick_flyer.pdf",
+    "img": "data_sheets-4x8_brick_flyer.webp"
+   },
+   {
+    "name": "4x8 Brick Pavers",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/4X8.pdf",
+    "img": "data_sheets-4x8.webp"
+   },
+   {
+    "name": "4x8 Brick Mold Layout",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/4X8_80mm_mold_layout.pdf",
+    "img": "data_sheets-4x8_80mm_mold_layout.webp"
+   },
+   {
+    "name": "4x8 Brick Pavers Detail",
+    "pdf": "https://www.tremron.com/pdf/data_sheets/4X8_80mm_stone_detail.pdf",
+    "img": "data_sheets-4x8_80mm_stone_detail.webp"
+   }
+  ]
+ }
+}

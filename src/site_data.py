@@ -479,3 +479,18 @@ CATALOGS = [('Tremron South catalogue', 'https://www.tremron.com/pdf/brochures/t
 # Estimate form: set webhook to the CRM form endpoint to receive the request and the backyard photo directly.
 QUOTE = dict(webhook='')   # TODO(client): CRM webhook URL (multipart POST: the fields plus a 'photo' file)
 OWNER_PHOTO = ''           # TODO(client): new photo of Fabio (no sunglasses): put it in assets/photos and set the name, e.g. 'fabio-new'
+
+# ---------------------------------------------------------------- 2026-11-20 additions
+# Services heading (client's own lines from the old site)
+SVC_HEAD = dict(h2='Built to last & Designed to impress', lede='Explore our custom driveways, patios, and outdoor spaces crafted for beauty and durability.')
+# "Plan your project" (Belgard Rooms style): ready-made outdoor rooms shown in 3D on a paver island
+ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, studio space
+    ('living', 'Outdoor living room', 's-wall', 'templehurst', 'sand-dune', 'rr', 'Fire pit or retaining wall', 'patio'),
+    ('kitchen', 'Outdoor kitchen', 's-kitchen', 'mega-olde-towne', 'sierra', 'rr', 'Outdoor kitchen', 'patio'),
+    ('dining', 'Outdoor dining room', 's-pergola', 'park-plaza', 'sandstone', 'ashlar', 'Patio', 'patio'),
+    ('pool', 'Pool lounge', 's-pool', 'shellstone', 'sandstone', 'stack', 'Pool deck', 'pool'),
+]
+# Footer catalogues (client: like jaxoutdoorspaces.com)
+FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/flipbook/south_hardscape_book/'),
+                 ('Belgard Catalog', 'https://www.belgard.com/resources/?_resource_type=brochures&_user_type=homeowner')]
+BRANDS = [('Tremron', '/img/brands/tremron.png', '/styles/'), ('Belgard', '/img/brands/belgard.svg', '/styles/#belgard')]
