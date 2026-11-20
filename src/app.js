@@ -901,7 +901,9 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     groups.forEach((g,i)=>{g.position.y=defs[i].base+i*gap*e;});
     if(idx!==active){active=idx;defs.forEach((d,i)=>{d.mat.emissiveIntensity=i===idx?.28:0;if(d.extra)d.extra.emissiveIntensity=i===idx?.28:0;});defs[NL-1].mat.opacity=idx===NL-1?.3:.14;
       if(!narrow)lis.forEach((l,i)=>l.classList.toggle('on',idx===-1?false:i<=idx));tags.forEach((t,i)=>t.classList.toggle('on',i===idx));}
-    const cy=lerp(1.1,2.9,e), r=narrow?14.5:13, az=.62+tS*.9, el=.4+.08*(1-e);
+    /* keep the whole stack in frame: aim at its middle and pull back as the layers separate */
+    const H0=defs.reduce((t,d)=>t+d.h,0),Hs=H0+(NL-1)*gap*e,fit=st.w/st.h<1.05?1.18:1;
+    const cy=Hs/2+.25, r=((narrow?14.5:13.5)+e*3.3)*fit, az=.62+tS*.9, el=.4+.08*(1-e);
     cam.position.set(Math.sin(az)*Math.cos(el)*r,cy+Math.sin(el)*r,Math.cos(az)*Math.cos(el)*r);cam.lookAt(0,cy,0);
     st.renderer.render(scene,cam);
     tags.forEach((t,i)=>{const sx=Math.sin(az)>0?hs:-hs;pv.set(sx,groups[i].position.y+defs[i].h/2,hs).project(cam);const x=(pv.x+1)/2*st.w,y=(1-pv.y)/2*st.h;t.style.opacity=e>.6?1:0;t.style.transform=`translate3d(${(x+14).toFixed(1)}px,${(y-11).toFixed(1)}px,0)`;});
