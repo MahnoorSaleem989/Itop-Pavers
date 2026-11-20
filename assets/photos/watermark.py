@@ -41,24 +41,8 @@ LOGO = logo_rgba()
 def mark(src: pathlib.Path, dst: pathlib.Path):
     im = Image.open(src).convert('RGBA')
     W, H = im.size
-    lw = max(96, int(W * .17))
-    lg = LOGO.resize((lw, int(LOGO.height * lw / LOGO.width)), Image.LANCZOS)
-    fs = max(10, int(lw * .115))
-    font = ImageFont.truetype(FONT, fs) if FONT else ImageFont.load_default()
-    text = 'itoppavers.com'
-    tw = int(ImageDraw.Draw(im).textlength(text, font=font))
-    bw, bh = max(lw, tw), lg.height + int(fs * 1.6)
-    # keep the corner mark inside the area that survives the site's crops (16:10 slides, 4:3 cards)
-    x0, y0 = W - int(W * .085) - bw, H - int(H * .075) - bh
-    layer = Image.new('RGBA', im.size, (0, 0, 0, 0))
-    layer.alpha_composite(lg, (x0 + bw - lw, y0))
-    ImageDraw.Draw(layer).text((x0 + bw - tw, y0 + lg.height + int(fs * .35)), text, font=font, fill=(255, 255, 255, 255))
-    # soft shadow so the mark reads on bright concrete and sky, then the mark itself at partial opacity
-    a = layer.getchannel('A')
-    shadow = Image.new('RGBA', im.size, (8, 14, 28, 0)); shadow.putalpha(a.filter(ImageFilter.GaussianBlur(max(2, W // 300))).point(lambda v: int(v * .45)))
-    layer.putalpha(a.point(lambda v: int(v * .72)))
-    im.alpha_composite(shadow); im.alpha_composite(layer)
-    if True:  # every size: faint centred mark, survives any crop (square phone slides, 2:1 hero tiles) and can't be cropped off
+    # only the faint centred mark (user 2026-11-20: corner logos got cut off by the site's crops and looked bad)
+    if True:  # faint centred mark, survives any crop (square phone slides, 2:1 hero tiles) and can't be cropped off
         cw = int(W * .34); c = LOGO.resize((cw, int(LOGO.height * cw / LOGO.width)), Image.LANCZOS)
         c = Image.merge('RGBA', (*Image.new('RGB', c.size, (255, 255, 255)).split(), c.getchannel('A').point(lambda v: int(v * .24))))  # white silhouette
         im.alpha_composite(c, ((W - cw) // 2, (H - c.height) // 2))
