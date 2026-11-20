@@ -224,9 +224,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('#sxReal .gt');if
 /* ---------------- before / after slider ---------------- */
 (function(){const ba=$('#ba');if(!ba)return;const r=ba.querySelector('.ba-r'),a=ba.querySelector('.ba-a'),b=ba.querySelector('.ba-b img');
   const set=v=>ba.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));
-  const NAMES={driveway:'Driveway',patio:'Patio',pool:'Pool deck'};
   $$('.ba-tabs button').forEach(t=>t.addEventListener('click',()=>{$$('.ba-tabs button').forEach(x=>x.setAttribute('aria-selected',x===t));const k=t.dataset.ba;
-    a.src=`/assets/ba-${k}-after.webp`;b.src=`/assets/ba-${k}-before.webp`;a.alt=`${NAMES[k]} laid in Tremron pavers (3D visualisation)`;b.alt=`The same ${NAMES[k].toLowerCase()} as plain concrete (3D visualisation)`;r.value=50;set(50);}));})();
+    ba.style.aspectRatio=t.dataset.ar;a.src=`/assets/ba-${k}-after.webp`;b.src=`/assets/ba-${k}-before.webp`;a.alt=t.dataset.altA;b.alt=t.dataset.altB;r.value=50;set(50);}));})();
 
 /* product pages: "Design it in 3D" opens the studio with that collection */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]');if(!a)return;try{const c=COLLS.find(x=>x.id===a.dataset.tryColl);

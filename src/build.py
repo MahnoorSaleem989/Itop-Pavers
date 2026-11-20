@@ -663,7 +663,7 @@ def p_home():
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">{e(SVC_HEAD['h2'])}</h2>
-        <p class="lede">{e(SVC_HEAD['lede'])} iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
+        <p class="lede">{e(SVC_HEAD['lede'])}</p><p class="lede-sm">iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
       <div class="svc4">{cards}</div>
       <div class="svc-more"><span>Also from our crew</span>{more}</div>
     </div>
@@ -677,12 +677,15 @@ def p_home():
         <p class="rooms-q">What type of space are you looking to build?</p>
         <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Type of space">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}" data-space="{sp}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))}</div>
         <div class="ctas"><a class="btn btn-primary" href="#studio" id="roomGo">Design it in 3D {ARROW}</a><a class="btn btn-ghost" href="/get-a-quote/" id="roomQuote">Get a free estimate</a></div></div></div></section>"""
+    BA = [('driveway', 'Driveway', '971 / 705', 'A stained concrete driveway', 'The same driveway laid in pavers'),
+          ('restore', 'Patio restoration', '1200 / 711', 'A paver patio overgrown with weeds and lost joint sand', 'The same patio cleaned, re-sanded and restored')]
+    k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
-      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference pavers make.</h2><p class="lede">Drag the handle to compare tired concrete with the same space laid in Tremron pavers.</p></div>
-      <div class="ba-tabs" role="tablist" aria-label="Space">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}">{lab}</button>' for k, (sid, lab) in enumerate([('driveway', 'Driveway'), ('patio', 'Patio'), ('pool', 'Pool deck')]))}</div>
-      <div class="ba" id="ba"><img class="ba-a" src="/assets/ba-driveway-after.webp" alt="Driveway laid in Tremron Mega Olde Towne pavers (3D visualisation)" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-driveway-before.webp" alt="The same driveway as cracked plain concrete (3D visualisation)" decoding="async" loading="lazy"></div>
+      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations: tired concrete replaced with pavers, and a weedy patio brought back to life. Drag the handle to compare.</p></div>
+      <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
+      <div class="ba" id="ba" style="aspect-ratio:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
         <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
-      <p class="ba-note">3D visualisation of the same space before and after. Send us a photo of yours and we will show you the difference.</p></div></section>"""
+      <p class="ba-note">Real projects · Photos: Belgard. <a href="/services/paving-maintenance/">Paver restoration and sealing</a> · <a href="/services/driveways/">Paver driveways</a></p></div></section>"""
     work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
       {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
     reviews = f"""<section class="reviews light sand" id="reviews" aria-labelledby="rev-h">

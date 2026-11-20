@@ -843,7 +843,7 @@ footer .nap{font-size:14.5px}
 .ba-tabs{display:flex;justify-content:center;gap:6px;margin:0 0 18px}
 .ba-tabs button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);font:600 14px/1 var(--f-display);color:var(--ink-2);cursor:pointer}
 .ba-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-.ba{--p:50%;position:relative;max-width:1180px;margin:0 auto;aspect-ratio:16/9;border-radius:calc(var(--r) + 4px);overflow:hidden;background:var(--sand);user-select:none;box-shadow:var(--shadow-lg)}
+.ba{--p:50%;position:relative;max-width:1080px;margin:0 auto;aspect-ratio:16/9;border-radius:calc(var(--r) + 4px);overflow:hidden;background:var(--sand);user-select:none;box-shadow:var(--shadow-lg)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .ba-b{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-r{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
@@ -853,7 +853,8 @@ footer .nap{font-size:14.5px}
 .ba-l{position:absolute;top:16px;z-index:2;padding:7px 13px;border-radius:999px;background:rgba(9,41,71,.72);color:#fff;font:600 13px/1 var(--f-display);pointer-events:none}
 .ba-lb{left:16px}.ba-la{right:16px}
 .ba-note{text-align:center;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
-@media (max-width:640px){.ba{aspect-ratio:4/3}}
+.ba-note a{color:var(--orange-text)}
+@media (max-width:640px){.ba{border-radius:14px}.ba-tabs button{padding:0 14px;font-size:13.5px}}
 /* our work: sliding photo rows that open in the lightbox */
 .mq-row{margin-top:26px}
 .mq-h{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto 14px;padding:0 var(--gut);font:600 13px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
@@ -903,3 +904,16 @@ footer .nap{font-size:14.5px}
 .sx-real>div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
 .sx-real .gt{width:150px;aspect-ratio:4/3;border-radius:10px}
 .sx-real .gt span{display:none}
+
+/* phone polish (2026-11-20: "website should look clean on mobile") */
+.lede-sm{margin:10px auto 0;max-width:62ch;font-size:14px;color:var(--muted)}
+@media (max-width:640px){
+  .trust-in{grid-template-columns:1fr 1fr}
+  .tcard{flex-direction:row;align-items:center;gap:10px;padding:14px 10px}
+  .tcard span:not(.tic){display:none}
+  .tcard b{font-size:13.5px}
+  .tic{width:34px;height:34px;border-radius:10px}.tic svg{width:18px;height:18px}
+  .lab-cams{display:none}
+  .sec-intro .lede{font-size:16px}
+  h2.display{font-size:clamp(28px,8vw,36px)}
+}
