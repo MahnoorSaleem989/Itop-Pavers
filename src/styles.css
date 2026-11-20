@@ -917,3 +917,40 @@ footer .nap{font-size:14.5px}
   .sec-intro .lede{font-size:16px}
   h2.display{font-size:clamp(28px,8vw,36px)}
 }
+
+/* phone polish, round 2 (iPhone review 2026-11-20) */
+.hours dd{white-space:nowrap}
+@media (max-width:980px){
+  .build-stage{height:auto;aspect-ratio:4/3}
+  .build-sticky{gap:20px}
+}
+@media (max-width:640px){
+  /* built to last: picture first, compact numbered list */
+  .build-copy .lede{font-size:15.5px}
+  .layers{grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+  .layers li{padding:8px 10px;background:var(--bg-2);border-radius:10px;gap:8px}
+  .layers li:last-child{grid-column:1/-1}
+  .layers small{display:none}
+  .layers b{font-size:14px}
+  .ln{width:auto}
+  .build-stage{aspect-ratio:1/1;border-radius:14px}
+  /* also from our crew: a tidy two-column grid */
+  .svc-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+  .svc-more span{grid-column:1/-1;text-align:center;margin:0 0 2px}
+  .svc-more a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;font-size:13.5px;line-height:1.25;border-radius:12px}
+  /* footer: link columns side by side, contact and catalogs full width, less height */
+  footer{padding-top:44px}
+  footer>.wrap{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .f-brand,.f-contact,.legal{grid-column:1/-1}
+  .f-contact .nap{display:grid;gap:4px}
+  .hours{grid-template-columns:auto auto;justify-content:start;gap:3px 16px}
+  footer ul{gap:6px}
+  .fh{margin-bottom:10px}
+  .legal{font-size:12px;padding-bottom:6px}
+}
+
+@media (max-width:640px){
+  .lab-ctrl,.sx-tp,.studio-note,.sx-more{display:none!important}
+  .sx-real{margin:12px 0 0}
+  .cats{gap:8px}.cats p{width:100%;margin:0 0 2px}.cats a{flex:1 1 100%}
+}
