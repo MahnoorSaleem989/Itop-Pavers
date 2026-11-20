@@ -485,7 +485,7 @@ OWNER_PHOTO = ''           # TODO(client): new photo of Fabio (no sunglasses): p
 SVC_HEAD = dict(h2='Built to last & Designed to impress', lede='Explore our custom driveways, patios, and outdoor spaces crafted for beauty and durability.')
 # "Plan your project" (Belgard Rooms style): ready-made outdoor rooms shown in 3D on a paver island
 ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, studio space
-    ('living', 'Outdoor living room', 's-wall', 'templehurst', 'sand-dune', 'rr', 'Fire pit or retaining wall', 'patio'),
+    ('living', 'Outdoor living room', 's-wall', 'templehurst', 'autumn-blend', 'rr', 'Fire pit or retaining wall', 'patio'),
     ('kitchen', 'Outdoor kitchen', 's-kitchen', 'mega-olde-towne', 'sierra', 'rr', 'Outdoor kitchen', 'patio'),
     ('dining', 'Outdoor dining room', 's-pergola', 'park-plaza', 'sandstone', 'ashlar', 'Patio', 'patio'),
     ('pool', 'Pool lounge', 's-pool', 'shellstone', 'sandstone', 'stack', 'Pool deck', 'pool'),
