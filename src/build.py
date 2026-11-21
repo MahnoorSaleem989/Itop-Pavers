@@ -685,7 +685,7 @@ def p_home():
         <p class="rc-l">Centrepiece</p>
         <div class="rc-chips" id="roomCenter" role="radiogroup" aria-label="Centrepiece">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-v="{v}">{e(t)}</button>' for k, (v, t) in enumerate(centers))}</div>
         <p class="rc-l">Add to your room</p>
-        <div class="rc-chips rc-add" id="roomAdd">{''.join(f'<button type="button" aria-pressed="{str(v in ("bench", "seating", "planting")).lower()}" data-v="{v}">{e(t)}</button>' for v, t in addons)}</div>
+        <div class="rc-chips rc-add" id="roomAdd">{''.join(f'<button type="button" aria-pressed="{str(v in ("bench", "seating", "planting")).lower()}" data-v="{v}">{e(t)}</button>' for v, t in addons)}</div><p class="rc-note" id="roomNote" aria-live="polite"></p>
         <p class="rc-l">Pavers <output id="roomPavName"></output></p>
         <div class="rc-pav"><select id="roomColl" aria-label="Tremron paver collection">{copts}</select><div class="rc-pat" id="roomPat" role="radiogroup" aria-label="Laying pattern"></div></div>
         <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Colour"></div>
