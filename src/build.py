@@ -692,13 +692,13 @@ def p_home():
         <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Colour"></div>
         <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">Add this room to my estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Open the full 3D studio</a></div>
       </div></div></div></section>"""
-    BA = [('pool', 'Pool deck', '1000 / 688', 'Cracked, patched concrete around the pool', 'The same pool with a new paver deck'),
-          ('entrance', 'Entrance court', '600 / 800', 'A cracked concrete court by the house', 'The same court laid in pavers')]
+    BA = [('pool', 'Pool deck', '50% 55%', 'Cracked, patched concrete around the pool', 'The same pool with a new paver deck'),
+          ('entrance', 'Entrance court', '50% 45%', 'A cracked concrete court by the house', 'The same court laid in pavers')]
     k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
       <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations from cracked concrete to pavers. Drag the handle to compare.</p></div>
       <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
-      <div class="ba" id="ba" style="aspect-ratio:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
+      <div class="ba" id="ba" style="--pos:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
         <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
       <p class="ba-note">Real projects · Photos: Belgard. <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
     work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>

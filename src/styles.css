@@ -1069,3 +1069,8 @@ footer .nap{font-size:14.5px}
 
 @media (min-width:1101px){.tcard span:not(.tic){white-space:nowrap}.tcard>div{min-width:0}}
 @media (max-width:640px){.tcard b{white-space:normal;font-size:13px;line-height:1.25}.tcard{min-width:0}}
+
+/* before/after: one fixed wide frame for every project; photos fill it */
+.ba,.ba.tall{aspect-ratio:16/10!important;max-width:1040px!important}
+.ba img{object-position:var(--pos,50% 50%)}
+@media (max-width:640px){.ba,.ba.tall{aspect-ratio:4/3!important}}
