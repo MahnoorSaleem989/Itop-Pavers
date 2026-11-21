@@ -706,7 +706,7 @@ def p_home():
     BA = [('pool', 'Pool', '50% 50%', 'A torn-up pool surround with bare dirt and a covered pool', 'The same pool with a new paver deck and coping'),
           ('yard', 'Backyard', '50% 55%', 'A plain lawn behind the house', 'The same backyard with a new pool, paver patio and fire pit lounge'),
           ('porch', 'Entrance', '50% 60%', 'A worn front porch and old pavers', 'The same entrance with a raised paver porch and steps'),
-          ('driveway', 'Driveway', '50% 50%', 'A worn gravel driveway between hedges', 'The same driveway laid in pavers')]
+          ('driveway', 'Driveway', '50% 50%', 'A cracked, broken asphalt driveway', 'The same driveway rebuilt with a clean new surface')]
     k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
       <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations, from tired yards to finished paver spaces. Drag the handle to compare.</p></div>
