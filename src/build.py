@@ -291,7 +291,8 @@ def sec_head(eb, h2, lede, hid=None):
 
 PAVER_EDGE = ''  # brick edge strip removed (read as decorative/AI); sections meet on a clean straight line
 
-TRUST = [('i-shield', 'Licensed & insured contractor', f'Florida {BIZ["licence"]}'),   # client 2026-11-21: licensed and insured ('i-clip', 'Permits & HOA handled', 'Approvals done for you'),
+# client 2026-11-21: "Licensed & insured contractor"
+TRUST = [('i-shield', 'Licensed & insured', f'Florida contractor {BIZ["licence"]}'), ('i-clip', 'Permits & HOA handled', 'Approvals done for you'),
          ('i-cube', 'Tremron & Belgard', 'Pavers we install'), ('i-ruler', 'Free on-site estimate', 'Measured and in writing')]
 def trust_bar():
     return '<section class="trust light" aria-label="Why homeowners choose iTOP Pavers"><div class="wrap trust-in">' + ''.join(
@@ -651,7 +652,7 @@ def p_home():
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <h1 class="hero-tag" id="h1">{e(H['kw'])}</h1>
+      <h1 class="hero-tag" id="h1">{ic('i-pin')}<span>{e(H['kw'])}</span></h1>
       <p class="display hero-h">{e(H['h1'])}</p>
       <p class="hero-sub">{e(H['lede'])}</p>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#studio">{ic('i-cube')}Play with your project</a></div>
@@ -705,7 +706,7 @@ def p_home():
     import urllib.parse as _up
     q = _up.quote_plus(f'{BIZ["name"]}, {ADDRESS_ONE_LINE}')
     meet = f"""<section class="meet" id="meet" aria-labelledby="meet-h"><div class="wrap meet-in">
-      <figure class="meet-ph"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ['manager'])}, Manager of iTOP Pavers" loading="lazy" decoding="async" width="900" height="900"></figure>
+      <figure class="meet-ph"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ['manager'])}, Manager of iTOP Pavers" loading="lazy" decoding="async" width="720" height="900"></figure>
       <div>{eyebrow('Meet the manager')}<h2 class="display" id="meet-h">{e(BIZ['manager'])}</h2><p class="meet-role">Manager, iTOP Pavers</p>
         <p class="lede">{e(ABOUT['intro'])}</p><p class="meet-story">{e(ABOUT['story'][1])}</p>
         <ul class="ticks"><li>Licensed and insured Florida contractor {BIZ['licence']}</li><li>{BIZ['experience']} building outdoor spaces</li><li>Pavers, pools and remodeling from one team</li></ul>

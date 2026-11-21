@@ -1006,12 +1006,12 @@ footer .nap{font-size:14.5px}
 
 /* meet the manager */
 .meet-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
-.meet-ph{margin:0;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1;max-width:520px}
+.meet-ph{margin:0;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:4/5;max-width:460px;justify-self:center}
 .meet-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .meet-role{margin:6px 0 0;font:600 15px/1.3 var(--f-display);color:var(--orange-text)}
 .meet-story{color:var(--ink-2);margin:12px 0 0;max-width:62ch}
 .phero-ph.portrait{background:#000}
-@media (max-width:900px){.meet-in{grid-template-columns:1fr}.meet-ph{max-width:420px;aspect-ratio:4/4}}
+@media (max-width:900px){.meet-in{grid-template-columns:1fr}.meet-ph{max-width:380px;aspect-ratio:4/5}}
 /* location (Rooted in Jacksonville) */
 .loc-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
 .loc-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:18px}
@@ -1026,8 +1026,7 @@ footer .nap{font-size:14.5px}
 @media (max-width:900px){.loc-in{grid-template-columns:1fr}.loc-map{aspect-ratio:1/1}}
 
 /* the portrait's black backdrop blends into the navy */
-.meet-ph,.phero-ph.portrait{background:var(--navy)!important}
-.meet-ph img,.phero-ph.portrait img{mix-blend-mode:lighten}
+.meet-ph,.phero-ph.portrait{background:#2a2a2c!important;box-shadow:var(--shadow-lg)}
 
 .ba.tall{max-width:520px}
 @media (max-width:640px){.ba.tall{max-width:100%}}
@@ -1040,3 +1039,32 @@ footer .nap{font-size:14.5px}
 .rooms .rooms-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.rooms .rooms-opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:480px){.rooms .rooms-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* keyword line as a glass badge at the top of the hero (client 2026-11-21) */
+.hero .hero-tag{position:absolute;left:max(var(--gut),calc((100vw - var(--max))/2));top:calc(var(--hdr) + 22px);margin:0;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;
+  background:rgba(9,41,71,.45);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);border:1px solid rgba(255,255,255,.22);
+  font:600 13px/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.hero .hero-tag svg{width:16px;height:16px;color:var(--orange);flex:none}
+.hero-in{position:static}
+@media (max-width:760px){.hero .hero-tag{top:calc(var(--hdr) + 16px);left:var(--gut);font-size:11.5px;padding:8px 13px 8px 10px}}
+
+/* trust strip: four equal, centred columns */
+.trust-in{max-width:var(--max);margin:0 auto}
+.tcard{justify-content:center}
+.tcard b{white-space:nowrap}
+@media (max-width:1100px) and (min-width:641px){.tcard{flex-direction:column;text-align:center;gap:8px;padding:20px 10px}.tcard b{white-space:normal}}
+@media (max-width:640px){.tcard{justify-content:flex-start}}
+
+/* tablets (iPad portrait/landscape): balanced estimate columns; phone-style quick bar instead of the floating chat bubble */
+@media (min-width:1001px) and (max-width:1240px){.quote-in{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px}}
+@media (min-width:761px) and (max-width:1100px){
+  .mbar{position:fixed;left:0;right:0;margin:0 auto;width:min(560px,calc(100% - 40px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:16px;overflow:hidden;background:#092947;border:1px solid #1c4670;box-shadow:0 18px 40px -14px rgba(var(--shade),.6);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  body.mbar-on .mbar{transform:none}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font:600 15px/1 var(--f-display);color:#fff;background:none;border:0;border-left:1px solid #1c4670;text-decoration:none;cursor:pointer;padding:0}
+  .mbar a:first-child{border-left:0}.mbar svg{width:18px;height:18px;color:var(--orange)}
+  .mbar a:last-child{background:var(--orange);color:var(--on-orange);border-left:0}
+  .chat-btn{display:none}.chat{right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}.chat-p{bottom:0}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (min-width:1101px){.tcard span:not(.tic){white-space:nowrap}.tcard>div{min-width:0}}
