@@ -227,7 +227,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('#sxReal .gt');if
 (function(){const ba=$('#ba');if(!ba)return;const r=ba.querySelector('.ba-r'),a=ba.querySelector('.ba-a'),b=ba.querySelector('.ba-b img');
   const set=v=>ba.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));
   $$('.ba-tabs button').forEach(t=>t.addEventListener('click',()=>{$$('.ba-tabs button').forEach(x=>x.setAttribute('aria-selected',x===t));const k=t.dataset.ba;
-    ba.style.setProperty('--pos',t.dataset.ar);a.src=`/assets/ba-${k}-after.webp`;b.src=`/assets/ba-${k}-before.webp`;a.alt=t.dataset.altA;b.alt=t.dataset.altB;r.value=50;set(50);}));})();
+    ba.style.setProperty('--pos',t.dataset.ar);a.src=t.dataset.a;b.src=t.dataset.b;a.alt=t.dataset.altA;b.alt=t.dataset.altB;r.value=50;set(50);}));})();
 
 /* product pages: "Design it in 3D" opens the studio with that collection */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]');if(!a)return;try{const c=COLLS.find(x=>x.id===a.dataset.tryColl);
