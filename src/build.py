@@ -291,7 +291,7 @@ def sec_head(eb, h2, lede, hid=None):
 
 PAVER_EDGE = ''  # brick edge strip removed (read as decorative/AI); sections meet on a clean straight line
 
-TRUST = [('i-shield', 'Licensed contractor', f'Florida {BIZ["licence"]}'), ('i-clip', 'Permits & HOA handled', 'Approvals done for you'),
+TRUST = [('i-shield', 'Licensed & insured contractor', f'Florida {BIZ["licence"]}'),   # client 2026-11-21: licensed and insured ('i-clip', 'Permits & HOA handled', 'Approvals done for you'),
          ('i-cube', 'Tremron & Belgard', 'Pavers we install'), ('i-ruler', 'Free on-site estimate', 'Measured and in writing')]
 def trust_bar():
     return '<section class="trust light" aria-label="Why homeowners choose iTOP Pavers"><div class="wrap trust-in">' + ''.join(
@@ -653,7 +653,7 @@ def p_home():
     <div class="wrap hero-in">
       <h1 class="hero-tag" id="h1">{e(H['kw'])}</h1>
       <p class="display hero-h">{e(H['h1'])}</p>
-      <p class="lede">{e(H['lede'])}</p>
+      <p class="hero-sub">{e(H['lede'])}</p>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#studio">{ic('i-cube')}Play with your project</a></div>
     </div>
     <button type="button" class="hero-vctl" id="heroVctl" aria-label="Pause background video" hidden>{ic('i-pause', 'vp-pause')}{ic('i-play', 'vp-play')}</button>
@@ -670,22 +670,38 @@ def p_home():
   </section>"""
     brands = f"""<section class="brands light" aria-label="Premium materials from trusted brands"><div class="wrap"><p class="brands-h">Premium materials from trusted brands</p>
       <div class="brands-mq"><div class="brands-track">{''.join(f'<a href="{u}" class="brand-logo"{" aria-hidden=" + chr(34) + "true" + chr(34) + " tabindex=" + chr(34) + "-1" + chr(34) if k else ""}><img src="{im}" alt="{"" if k else e(n)}" loading="lazy"></a>' for k in range(4) for n, im, u in BRANDS)}</div></div></div></section>"""
-    roomsec = f"""<section class="rooms light sand" id="rooms" aria-labelledby="rooms-h"><div class="wrap rooms-in">
-      <figure class="rooms-stage" id="roomStage"><img class="rooms-poster" src="/assets/rooms-poster.webp" alt="" aria-hidden="true" decoding="async" loading="lazy"><canvas id="roomCanvas" data-3d aria-label="3D preview of the selected outdoor room. Drag to turn it."></canvas><figcaption id="roomCap"></figcaption></figure>
-      <div class="rooms-copy">{eyebrow('iTOP Rooms')}<h2 class="display" id="rooms-h">Plan your project</h2>
-        <p class="lede">Ready-to-build outdoor rooms, laid in real Tremron pavers. Pick a space to see it in 3D, then make it yours in the design studio.</p>
-        <p class="rooms-q">What type of space are you looking to build?</p>
-        <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Type of space">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}" data-space="{sp}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))}</div>
-        <div class="ctas"><a class="btn btn-primary" href="#studio" id="roomGo">Design it in 3D {ARROW}</a><a class="btn btn-ghost" href="/get-a-quote/" id="roomQuote">Get a free estimate</a></div></div></div></section>"""
-    BA = [('driveway', 'Driveway', '971 / 705', 'A stained concrete driveway', 'The same driveway laid in pavers'),
-          ('restore', 'Patio restoration', '1200 / 711', 'A paver patio overgrown with weeds and lost joint sand', 'The same patio cleaned, re-sanded and restored')]
-    k0 = BA[0]
+    pres = ''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))
+    centers = [('fire', 'Fire pit'), ('dining', 'Dining table'), ('pool', 'Plunge pool'), ('none', 'Open patio')]
+    addons = [('bench', 'Seat wall bench'), ('kitchen', 'Outdoor kitchen'), ('seating', 'Lounge seating'), ('pergola', 'Pergola'), ('planting', 'Planting')]
+    copts = ''.join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in COLLS)
+    roomsec = f"""<section class="rooms light sand" id="rooms" aria-labelledby="rooms-h"><div class="wrap">
+      <div class="sec-intro center">{eyebrow('iTOP Rooms')}<h2 class="display" id="rooms-h">Design your outdoor room</h2>
+        <p class="lede">Start from a room, add a fire pit, kitchen, benches or a pergola, and choose your Tremron pavers. It changes live in 3D.</p></div>
+      <div class="rooms-in">
+      <figure class="rooms-stage" id="roomStage"><img class="rooms-poster" src="/assets/rooms-poster.webp" alt="" aria-hidden="true" decoding="async" loading="lazy"><canvas id="roomCanvas" data-3d aria-label="3D preview of your outdoor room. Drag to turn it."></canvas><figcaption id="roomCap"></figcaption><p class="rooms-hint">{ic('i-drag')}Drag to turn</p></figure>
+      <div class="rooms-copy" id="roomCfg">
+        <p class="rc-l">Start from</p>
+        <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Start from a room">{pres}</div>
+        <p class="rc-l">Centrepiece</p>
+        <div class="rc-chips" id="roomCenter" role="radiogroup" aria-label="Centrepiece">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-v="{v}">{e(t)}</button>' for k, (v, t) in enumerate(centers))}</div>
+        <p class="rc-l">Add to your room</p>
+        <div class="rc-chips rc-add" id="roomAdd">{''.join(f'<button type="button" aria-pressed="{str(v in ("bench", "seating", "planting")).lower()}" data-v="{v}">{e(t)}</button>' for v, t in addons)}</div>
+        <p class="rc-l">Pavers <output id="roomPavName"></output></p>
+        <div class="rc-pav"><select id="roomColl" aria-label="Tremron paver collection">{copts}</select><div class="rc-pat" id="roomPat" role="radiogroup" aria-label="Laying pattern"></div></div>
+        <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Colour"></div>
+        <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">Add this room to my estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Open the full 3D studio</a></div>
+      </div></div></div></section>"""
+    BA = [('pool', 'Pool deck', 'Cracked, patched concrete around the pool', 'The same pool with a new paver deck'),
+          ('driveway', 'Driveway', 'A stained concrete driveway', 'The same driveway laid in pavers'),
+          ('entrance', 'Entrance court', 'A cracked concrete court by the house', 'The same court laid in pavers')]
+    cards = ''.join(f"""<figure class="bac"><div class="bac-pair" data-gallery>
+        <button type="button" class="gt bac-i" data-src="/assets/ba-{k}-before.webp" data-title="{e(t)}: before" data-sub="{e(b)} · Photo: Belgard" data-f="Before and after"><img src="/assets/ba-{k}-before.webp" alt="{e(b)}" loading="lazy" decoding="async"><em>Before</em></button>
+        <button type="button" class="gt bac-i" data-src="/assets/ba-{k}-after.webp" data-title="{e(t)}: after" data-sub="{e(a)} · Photo: Belgard" data-f="Before and after"><img src="/assets/ba-{k}-after.webp" alt="{e(a)}" loading="lazy" decoding="async"><em class="aft">After</em></button></div>
+        <figcaption><b>{e(t)}</b><span>Concrete to pavers</span></figcaption></figure>""" for k, t, b, a in BA)
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
-      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations: tired concrete replaced with pavers, and a weedy patio brought back to life. Drag the handle to compare.</p></div>
-      <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
-      <div class="ba" id="ba" style="aspect-ratio:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
-        <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
-      <p class="ba-note">Real projects · Photos: Belgard. <a href="/services/paving-maintenance/">Paver restoration and sealing</a> · <a href="/services/driveways/">Paver driveways</a></p></div></section>"""
+      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">From tired concrete to pavers.</h2><p class="lede">Real transformations of pool decks, driveways and entries. Tap any photo to see it full size.</p></div>
+      <div class="bacs">{cards}</div>
+      <p class="ba-note">Photos: Belgard. <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
     work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
       {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
     reviews = f"""<section class="reviews light sand" id="reviews" aria-labelledby="rev-h">

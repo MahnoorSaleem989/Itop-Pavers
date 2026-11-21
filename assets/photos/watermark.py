@@ -36,6 +36,7 @@ def logo_rgba():
 
 
 LOGO = logo_rgba()
+MARK = LOGO.crop((0, 0, 207, LOGO.height)); MARK = MARK.crop(MARK.getbbox())   # the house mark only, no wordmark (user 2026-11-21)
 
 
 def mark(src: pathlib.Path, dst: pathlib.Path):
@@ -43,7 +44,7 @@ def mark(src: pathlib.Path, dst: pathlib.Path):
     W, H = im.size
     # only the faint centred mark (user 2026-11-20: corner logos got cut off by the site's crops and looked bad)
     if True:  # faint centred mark, survives any crop (square phone slides, 2:1 hero tiles) and can't be cropped off
-        cw = int(W * .34); c = LOGO.resize((cw, int(LOGO.height * cw / LOGO.width)), Image.LANCZOS)
+        cw = int(min(W, H) * .22); c = MARK.resize((cw, int(MARK.height * cw / MARK.width)), Image.LANCZOS)
         c = Image.merge('RGBA', (*Image.new('RGB', c.size, (255, 255, 255)).split(), c.getchannel('A').point(lambda v: int(v * .24))))  # white silhouette
         im.alpha_composite(c, ((W - cw) // 2, (H - c.height) // 2))
     im.convert('RGB').save(dst, quality=82, method=6)

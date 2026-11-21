@@ -462,7 +462,7 @@ BELGARD_ALSO = ['Catalina Stone', 'Mega Cambridge']
 # ---------------------------------------------------------------- redesign 2026-11-19 (client review 2026-11-17: minimal, light, image-led)
 TAGLINE = 'Build to last, design to impress.'
 HERO = dict(eyebrow=TAGLINE, kw='Paver contractor in Jacksonville, FL', h1='Outdoor spaces designed to impress.',
-            lede='Paver patios, driveways and pool decks across Jacksonville, St.\u00a0Augustine and St.\u00a0Johns County. Planned with you, built by our own crew.')
+            lede='Paver, Pool and Remodeling Contractor')   # client 2026-11-21
 # hero film: assets/video/hero.mp4 (+ hero-sm.mp4 for phones), footage from the old itoppavers.com. TODO(client): iTOP drone film of a finished job.
 # Feature: the gate and driveway job Fabio likes most. TODO(client): drone and step-by-step photos of this same job (he has them).
 FEATURE = dict(img='driveway-gated', eyebrow='Featured project', h2='First impressions, built to last.',
