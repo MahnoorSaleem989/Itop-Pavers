@@ -486,9 +486,11 @@ OWNER_PHOTO_OLD = ''           # TODO(client): new photo of Fabio (no sunglasses
 SVC_HEAD = dict(h2='Built to last & Designed to impress', lede='Explore our custom driveways, patios, and outdoor spaces crafted for beauty and durability.')
 # "Plan your project" (Belgard Rooms style): ready-made outdoor rooms shown in 3D on a paver island
 ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, studio space
-    ('living', 'Outdoor living room', 's-wall', 'templehurst', 'autumn-blend', 'rr', 'Fire pit or retaining wall', 'patio'),
+    ('living', 'Fire pit lounge', 's-wall', 'templehurst', 'autumn-blend', 'rr', 'Fire pit or retaining wall', 'patio'),
+    ('fireplace', 'Fireplace lounge', 's-fireplace', 'olde-towne', 'santa-fe', 'rr', 'Patio', 'patio'),
+    ('covered', 'Covered lounge', 's-pergola', 'plank', 'taupe', 'rb', 'Pergola or gazebo', 'patio'),
     ('kitchen', 'Outdoor kitchen', 's-kitchen', 'mega-olde-towne', 'sierra', 'rr', 'Outdoor kitchen', 'patio'),
-    ('dining', 'Outdoor dining room', 's-pergola', 'park-plaza', 'sandstone', 'ashlar', 'Patio', 'patio'),
+    ('dining', 'Outdoor dining', 's-dining', 'park-plaza', 'sandstone', 'ashlar', 'Patio', 'patio'),
     ('pool', 'Pool lounge', 's-pool', 'shellstone', 'sandstone', 'stack', 'Pool deck', 'pool'),
 ]
 # Footer catalogues (client: like jaxoutdoorspaces.com)

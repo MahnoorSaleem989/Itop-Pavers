@@ -35,5 +35,7 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
     <symbol id="i-cube" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="s-fireplace" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M18 4h12v10M8 14h32v30H8zM16 44V30a8 8 0 0 1 16 0v14M24 41c-3-2-3-5 0-8 3 3 3 6 0 8z"/></symbol>
+    <symbol id="s-dining" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M8 22h32M12 22v18M36 22v18M4 30h6v10M44 30h-6v10M20 12a4 4 0 1 0 8 0"/></symbol>
   </defs>
 </svg>

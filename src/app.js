@@ -234,14 +234,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]'
   sessionStorage.setItem('itop-design',JSON.stringify({c:a.dataset.tryColl,col:c?c.c[0][0]:'',b:'charcoal',p:c?c.pats[0]:'',sp:'patio',u:false}));}catch(_){}});
 /* ---------------- iTOP Rooms configurator: presets + features + pavers; the 3D follows live ---------------- */
 (function(){const cfg=$('#roomCfg');if(!cfg||!COLLS.length)return;
-  const PRE={living:{center:'fire',add:['bench','seating','planting']},kitchen:{center:'none',add:['kitchen','pergola','seating','planting']},
-    dining:{center:'dining',add:['pergola','planting']},pool:{center:'pool',add:['seating','planting']}};
+  const PRE={living:{center:'fire',add:['bench','seating','planting']},fireplace:{center:'fireplace',add:['seating','planting']},covered:{center:'none',add:['seating','pergola','planting']},
+    kitchen:{center:'none',add:['kitchen','seating','planting']},dining:{center:'dining',add:['kitchen','pergola','planting']},pool:{center:'pool',add:['seating','planting']}};
   const PN=DATA.patn||{};
   /* what fits with each centrepiece (1 = yes, 'kitchen' = only over/with the kitchen, 0 = no) */
-  const RULES={fire:{bench:1,kitchen:1,seating:1,pergola:'kitchen',planting:1},dining:{bench:0,kitchen:1,seating:1,pergola:1,planting:1},
-    pool:{bench:0,kitchen:0,seating:1,pergola:0,planting:1},none:{bench:1,kitchen:1,seating:1,pergola:'kitchen',planting:1}};
-  const WHY={bench:'The curved seat wall wraps a fire pit or an open patio',kitchen:'A pool lounge keeps the deck clear for loungers',pergola:'The pergola shades a kitchen or a dining table'};
-  const SEAT={fire:'Lounge chairs',none:'Lounge chairs',dining:'Lounge sofa',pool:'Sun loungers'};
+  const RULES={fire:{bench:1,kitchen:1,seating:1,pergola:'kitchen',planting:1},fireplace:{bench:0,kitchen:1,seating:1,pergola:1,planting:1},dining:{bench:0,kitchen:1,seating:1,pergola:1,planting:1},
+    pool:{bench:0,kitchen:0,seating:1,pergola:0,planting:1},none:{bench:0,kitchen:1,seating:1,pergola:1,planting:1}};
+  const WHY={bench:'The curved seat wall wraps a fire pit',kitchen:'A pool lounge keeps the deck clear for loungers',pergola:'The pergola shades a kitchen or a dining table'};
+  const SEAT={fire:'Lounge chairs',fireplace:'Sofa & armchairs',none:'Sofa & armchairs',dining:'Lounge sofa',pool:'Sun loungers'};
   const ok=k=>{const r=(RULES[st.center]||RULES.none)[k];return r===1||(r==='kitchen'&&!!st.add.kitchen);};
   function fit(){Object.keys(st.add).forEach(k=>{if(st.add[k]&&!ok(k))st.add[k]=false;});}
   const ADD=['bench','kitchen','seating','pergola','planting'];
@@ -961,10 +961,29 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   function lounger(x,z,rot){const g=grp(x,z,rot);rb(g,2.4,.5,6.3,.18,M.white,0,.5,0);rb(g,2.15,.34,4.3,.3,M.cushion,0,.92,.9);const b=rb(g,2.15,.34,2.3,.3,M.cushion,0,1.45,-2.05);b.rotation.x=.72;rb(g,1.7,.22,.9,.2,M.pillow,0,1.25,2.4);}
   function stool(x,z){rb(G,1.25,.32,1.25,.3,M.cushion,x,2.85,z);rb(G,1.15,.1,1.15,.2,M.metal,x,2.66,z);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>box(G,.08,2.6,.08,M.metal,x+a*.42,1.3,z+b*.42));}
   function plants(x,z,n,lav){for(let i=0;i<n+3;i++){const a=Math.random()*6.28,r=Math.random()*1.25;grassClump(G,x+Math.cos(a)*r,z+Math.sin(a)*r,1.5+Math.random()*1.3,58,i%3===0&&lav?M.lav:(i%2?M.leaf:M.grass),.55,.24);}}
-  let fire=null;
+  let fire=null;const fires=[];
+  M.rug=std(0xd8cdbb,1);M.rug.map=canvasTex(256,(g,S)=>{g.fillStyle='#dcd2c1';g.fillRect(0,0,S,S);g.strokeStyle='rgba(120,100,80,.35)';g.lineWidth=5;g.strokeRect(14,14,S-28,S-28);g.lineWidth=2;g.strokeRect(30,30,S-60,S-60);for(let i=0;i<3000;i++){g.fillStyle=`rgba(90,80,60,${Math.random()*.08})`;g.fillRect(Math.random()*S,Math.random()*S,2,2);}},{wrap:false});
+  M.bulb=new T.MeshBasicMaterial({color:0xffe2a8});M.dark=std(0x1d1814,1);
+  function rug(x,z,w,d,rot){const m=new T.Mesh(new T.PlaneGeometry(w,d),M.rug);m.rotation.set(-Math.PI/2,0,rot||0);m.position.set(x,.03,z);m.receiveShadow=true;G.add(m);}
+  function sideTable(x,z){rb(G,1.4,.12,1.4,.6,M.teak,x,1.7,z);box(G,.14,1.6,.14,M.metal,x,.8,z);const l=new T.Group();l.position.set(x,1.76,z);G.add(l);box(l,.5,.8,.5,M.metal,0,.4,0);const gl=new T.Mesh(new T.BoxGeometry(.38,.6,.38),new T.MeshStandardMaterial({color:0xfff1d6,emissive:0xffc77a,emissiveIntensity:.5,transparent:true,opacity:.85}));gl.position.y=.42;l.add(gl);}
+  /* a sofa facing the focal point, two armchairs, a coffee table and a rug: how people actually furnish a lounge */
+  function lounge(cx,cz,face){const r=face||0,c=Math.cos(r),s=Math.sin(r),P=(x,z)=>[cx+x*c+z*s,cz-x*s+z*c];
+    const [rx,rz]=P(0,0);rug(rx,rz,10,8.4,r);const [sx,sz]=P(0,2.9);sofa(sx,sz,r+Math.PI);const [tx,tz]=P(0,-.2);ctableR(tx,tz,r);
+    [[-4.3,-1.4],[4.3,-1.4]].forEach(([x,z])=>{const [ax,az]=P(x,z);club(ax,az,Math.atan2(tx-ax,tz-az));});const [stx,stz]=P(4.6,2.9);sideTable(stx,stz);}
+  function ctableR(x,z,r){const g=grp(x,z,r);rb(g,3.6,.25,2.2,.12,M.teak,0,1.4,0);rb(g,3.2,1.2,1.8,.1,M.wicker,0,.6,0);rb(g,.9,.3,.9,.12,M.stone,.8,1.68,0);}
+  function stringLights(x0,x1,z0,z1,y){const bg=new T.SphereGeometry(.09,8,6);[z0,z1].forEach(z=>{for(let i=0;i<=14;i++){const t=i/14,b=new T.Mesh(bg,M.bulb);b.position.set(x0+(x1-x0)*t,y-.5*Math.sin(Math.PI*t),z);G.add(b);}});
+    for(let i=0;i<=8;i++){const t=i/8,b=new T.Mesh(bg,M.bulb);b.position.set((x0+x1)/2,y-.45*Math.sin(Math.PI*t),z0+(z1-z0)*t);G.add(b);}}
+  function pergolaAt(cx,cz,w,d){const hw=w/2,hd=d/2;[[-hw,-hd],[hw,-hd],[-hw,hd],[hw,hd]].forEach(([x,z])=>box(G,.45,7.8,.45,M.white,cx+x,3.9,cz+z));
+    box(G,w+.8,.55,.38,M.white,cx,7.6,cz-hd);box(G,w+.8,.55,.38,M.white,cx,7.6,cz+hd);for(let x=-hw+.2;x<=hw-.15;x+=.85)box(G,.18,.4,d+.8,M.white,cx+x,8,cz);stringLights(cx-hw,cx+hw,cz-hd,cz+hd,7.2);}
+  function fireplace(cx,cz){const g=new T.Group();g.position.set(cx,0,cz);G.add(g);
+    rb(g,7.6,.5,3.4,.08,M.cap,0,.25,0);rb(g,6.6,5.4,2.6,.06,M.block,0,3.2,-.2);rb(g,3.2,2.6,1.7,.06,M.block,0,7.2,-.5);rb(g,4,.35,2.2,.06,M.cap,0,6.05,-.3);rb(g,3.6,.3,1.9,.06,M.cap,0,8.6,-.5);
+    box(g,3.4,2.6,.6,M.dark,0,2.2,1);const em=new T.Mesh(new T.PlaneGeometry(2.8,.5),new T.MeshStandardMaterial({color:0x140a05,emissive:0xff5a10,emissiveIntensity:.9}));em.position.set(0,1.05,1.32);g.add(em);
+    const sp=[];for(let i=0;i<5;i++){const s=new T.Sprite(new T.SpriteMaterial({map:flameTex(),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));s.position.set(-1+i*.5,1.3,1.35);s.userData={p:Math.random()*6};g.add(s);sp.push(s);}
+    fires.push({update:t=>sp.forEach((s,i)=>{const f=1+Math.sin(t*(9+i)+s.userData.p)*.2;s.scale.set(.7*(1.1-.1*f),1.3*f,1);s.position.y=1.15+.65*f*.5;s.material.opacity=.75+.25*Math.sin(t*(12+i)+s.userData.p);})});}
   /* features, each in its own zone so any combination fits on the island */
   const F={
     fire(){const w=new T.Group();w.scale.setScalar(2.4);w.position.set(C[0],0,C[1]);G.add(w);fire=firePit(w,0,0,.85,M.block,M.cap);},
+    fireplace(){fireplace(C[0],C[1]-6.2);},
     dining(){const [cx,cz]=C;rb(G,7.5,.18,3.6,.08,M.teak,cx,2.5,cz);[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>box(G,.2,2.5,.2,M.metal,cx+a*3.3,1.25,cz+b*1.45));
       [-2.4,0,2.4].forEach(x=>{chair(cx+x,cz-2.5,0);chair(cx+x,cz+2.5,Math.PI);});chair(cx-4.8,cz,Math.PI/2);chair(cx+4.8,cz,-Math.PI/2);},
     pool(){const x0=C[0]-4.5,x1=C[0]+4.5,z0=C[1]-2.6,z1=C[1]+2.6,cw=1.1;box(G,x1-x0+2*cw,.3,cw,M.coping,(x0+x1)/2,.05,z0-cw/2);box(G,x1-x0+2*cw,.3,cw,M.coping,(x0+x1)/2,.05,z1+cw/2);box(G,cw,.3,z1-z0,M.coping,x0-cw/2,.05,(z0+z1)/2);box(G,cw,.3,z1-z0,M.coping,x1+cw/2,.05,(z0+z1)/2);
@@ -974,12 +993,15 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
       rb(G,2.8,.55,1.8,.12,M.steel,-2,3.35,-8.15);const hd=rb(G,2.8,.5,.22,.1,M.steel,-2,3.95,-8.95);hd.rotation.x=-.35;rb(G,1.6,.06,1.1,.1,M.steel,-5.6,3.12,-8);rb(G,2.1,2.2,.12,.04,M.steel,-2,1.35,-6.78);
       [-6,-4,-2.2].forEach(x=>stool(x,-5.9));},
     seating(c){const [cx,cz]=C;
-      if(c==='fire'||c==='none'){[[-3.6,-1.4],[3.6,-1.4],[-3.7,2.6],[3.7,2.6]].forEach(([x,z])=>club(cx+x,cz+z,Math.atan2(-x,-z)));if(c==='none')ctable(cx,cz+.4);}
+      if(c==='fire'){[[-3.6,-1.4],[3.6,-1.4],[-3.7,2.6],[3.7,2.6]].forEach(([x,z])=>club(cx+x,cz+z,Math.atan2(-x,-z)));}
+      else if(c==='fireplace'){lounge(cx,cz-.4,0);}
+      else if(c==='none'){lounge(cx,cz+.6,0);}
       else if(c==='dining'){sofa(cx+7.6,cz+4.6,-Math.PI/2);ctable(cx+4.8,cz+4.6);}
       else{lounger(cx+7.2,cz-1.6,-.2);lounger(cx+6.6,cz+3.6,-.35);}},
-    pergola(s){if(s&&!s.add.kitchen&&s.center==='dining'){const [cx,cz]=C;[[-5.6,-3.6],[5.6,-3.6],[-5.6,3.6],[5.6,3.6]].forEach(([x,z])=>box(G,.45,7.6,.45,M.white,cx+x,3.8,cz+z));
-        box(G,12,.55,.38,M.white,cx,7.4,cz-3.6);box(G,12,.55,.38,M.white,cx,7.4,cz+3.6);for(let x=-5.4;x<=5.45;x+=.85)box(G,.18,.4,8,M.white,cx+x,7.8,cz);return;}
-      [[-10.6,-10],[0,-10],[-10.6,-4.4],[0,-4.4]].forEach(([x,z])=>box(G,.45,7.4,.45,M.white,x,3.7,z));box(G,11.4,.55,.38,M.white,-5.3,7.2,-10);box(G,11.4,.55,.38,M.white,-5.3,7.2,-4.4);for(let x=-10.4;x<=-.1;x+=.85)box(G,.18,.4,6.4,M.white,x,7.6,-7.2);},
+    pergola(s){const [cx,cz]=C;
+      if(s&&s.center==='fire'){[[-10.6,-10],[0,-10],[-10.6,-4.4],[0,-4.4]].forEach(([x,z])=>box(G,.45,7.4,.45,M.white,x,3.7,z));box(G,11.4,.55,.38,M.white,-5.3,7.2,-10);box(G,11.4,.55,.38,M.white,-5.3,7.2,-4.4);for(let x=-10.4;x<=-.1;x+=.85)box(G,.18,.4,6.4,M.white,x,7.6,-7.2);stringLights(-10.6,0,-10,-4.4,6.9);return;}
+      if(s&&s.center==='dining'){pergolaAt(cx,cz,11.2,7.2);return;}
+      pergolaAt(cx,cz+.4,11.6,9.4);},
     planting(){plants(-9.6,5.8,7,true);plants(9.8,-4.2,7,true);plants(10,5.6,5,false);rb(G,1.7,1.8,1.7,.3,M.block,7.6,.9,-8.2);plants(7.6,-8.2,3,false);}};
   /* island: soft organic outline; the top is the chosen Tremron paver */
   const outline=seed=>{const pts=[];for(let i=0;i<80;i++){const a=i/80*Math.PI*2,r=R*(1+.06*Math.sin(3*a+seed)+.045*Math.sin(5*a+seed*2)+.02*Math.sin(11*a+seed*3));pts.push([Math.cos(a)*r,Math.sin(a)*r]);}return pts;};
@@ -996,7 +1018,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     Promise.all([paveePalette(texSrc(c.id,col[0])),pavePatch(texSrc(c.id,col[0],'p'))]).then(([pal,patch])=>{if(tok!==paintTok)return;
       paveDraw(cv,{kind:c.pats.includes(s.pat)?s.pat:c.pats[0],units:c.units,pal,patch,pin:patchIn(c),surface:c.surface,span:R*2.3*12,border:null});
       tex.needsUpdate=true;$('#roomCap').textContent=`Tremron ${c.name} · ${col[1]}`;st.kick();});}
-  function clear(){G.traverse(o=>{if(o.geometry)o.geometry.dispose();});while(G.children.length)G.remove(G.children[0]);fire=null;}
+  function clear(){G.traverse(o=>{if(o.geometry)o.geometry.dispose();});while(G.children.length)G.remove(G.children[0]);fire=null;fires.length=0;}
   let last=null;
   function build(s){const key=JSON.stringify([s.center,s.add]);if(key===last)return;last=key;clear();
     if(F[s.center])F[s.center]();Object.keys(F).forEach(k=>{if(s.add[k]&&k!=='seating')F[k](s);});if(s.add.seating)F.seating(s.center);linScene(G);st.kick();}
@@ -1012,7 +1034,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
   roomsApi.set=(s,newRoom)=>{if(newRoom){seed++;if(st.ready)makeIsland(seed);}S0=s;if(!st.ready)return;build(s);paint(s);};
   st.onInit=()=>{makeIsland(seed);if(roomsApi.pending)S0=roomsApi.pending;if(S0){build(S0);paint(S0);}};
   st.onFrame=(dt,now)=>{let more=false;if(!reduce&&!orbit.drag){orbit.idle+=dt;if(orbit.idle>2.5){orbit.tAz+=dt*.05;more=true;}}
-    if(orbit.apply(cam,dt))more=true;if(fire){fire.update(now/1000);more=true;}
+    if(orbit.apply(cam,dt))more=true;if(fire){fire.update(now/1000);more=true;}if(fires.length){fires.forEach(f=>f.update(now/1000));more=true;}
     st.renderer.render(scene,cam);if(!stageEl.classList.contains('drawn'))stageEl.classList.add('drawn');return more;};
 })();
 

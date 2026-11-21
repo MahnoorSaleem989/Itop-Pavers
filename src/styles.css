@@ -1036,3 +1036,7 @@ footer .nap{font-size:14.5px}
 .rc-chips button:disabled:hover{border-color:var(--line-2)}
 .rc-note{margin:8px 0 0;font-size:12.5px;color:var(--muted);min-height:1em}
 .rc-note:empty{display:none}
+
+.rooms .rooms-opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.rooms .rooms-opts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.rooms .rooms-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -671,7 +671,7 @@ def p_home():
     brands = f"""<section class="brands light" aria-label="Premium materials from trusted brands"><div class="wrap"><p class="brands-h">Premium materials from trusted brands</p>
       <div class="brands-mq"><div class="brands-track">{''.join(f'<a href="{u}" class="brand-logo"{" aria-hidden=" + chr(34) + "true" + chr(34) + " tabindex=" + chr(34) + "-1" + chr(34) if k else ""}><img src="{im}" alt="{"" if k else e(n)}" loading="lazy"></a>' for k in range(4) for n, im, u in BRANDS)}</div></div></div></section>"""
     pres = ''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))
-    centers = [('fire', 'Fire pit'), ('dining', 'Dining table'), ('pool', 'Plunge pool'), ('none', 'Open patio')]
+    centers = [('fire', 'Fire pit'), ('fireplace', 'Fireplace'), ('dining', 'Dining table'), ('pool', 'Plunge pool'), ('none', 'Open patio')]
     addons = [('bench', 'Seat wall bench'), ('kitchen', 'Outdoor kitchen'), ('seating', 'Lounge seating'), ('pergola', 'Pergola'), ('planting', 'Planting')]
     copts = ''.join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in COLLS)
     roomsec = f"""<section class="rooms light sand" id="rooms" aria-labelledby="rooms-h"><div class="wrap">
@@ -692,11 +692,10 @@ def p_home():
         <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">Add this room to my estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Open the full 3D studio</a></div>
       </div></div></div></section>"""
     BA = [('pool', 'Pool deck', '1000 / 688', 'Cracked, patched concrete around the pool', 'The same pool with a new paver deck'),
-          ('driveway', 'Driveway', '971 / 705', 'A stained concrete driveway', 'The same driveway laid in pavers'),
           ('entrance', 'Entrance court', '600 / 800', 'A cracked concrete court by the house', 'The same court laid in pavers')]
     k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
-      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations from tired concrete to pavers. Drag the handle to compare.</p></div>
+      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations from cracked concrete to pavers. Drag the handle to compare.</p></div>
       <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
       <div class="ba" id="ba" style="aspect-ratio:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
         <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
