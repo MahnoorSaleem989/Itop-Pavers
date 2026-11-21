@@ -706,14 +706,14 @@ def p_home():
     BA = [('pool', 'Pool', '50% 50%', 'A torn-up pool surround with bare dirt and a covered pool', 'The same pool with a new paver deck and coping'),
           ('yard', 'Backyard', '50% 55%', 'A plain lawn behind the house', 'The same backyard with a new pool, paver patio and fire pit lounge'),
           ('porch', 'Entrance', '50% 60%', 'A worn front porch and old pavers', 'The same entrance with a raised paver porch and steps'),
-          ('driveway', 'Driveway', '50% 62%', 'A stained, cracked concrete driveway', 'The same driveway laid in pavers')]
+          ('driveway', 'Driveway', '50% 50%', 'Before: a worn gravel driveway between hedges. After: the same driveway laid in pavers', '')]
     k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
       <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations, from tired yards to finished paver spaces. Drag the handle to compare.</p></div>
-      <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}" data-a="/assets/ba-{sid}-after.webp" data-b="/assets/ba-{sid}-before.webp">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
+      <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}" data-a="/assets/ba-{sid}-{'pair' if sid == 'driveway' else 'after'}.webp" data-b="/assets/ba-{sid}-{'pair' if sid == 'driveway' else 'before'}.webp"{' data-mode="pair"' if sid == 'driveway' else ''}>{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
       <div class="ba" id="ba" style="--pos:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
         <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
-      <p class="ba-note">Real transformations · Photos: Unilock, Belgard (driveway). <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
+      <p class="ba-note">Real transformations · Pool, backyard and entrance photos: Unilock. <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
     work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
       {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
     import urllib.parse as _up

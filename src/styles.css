@@ -1074,3 +1074,8 @@ footer .nap{font-size:14.5px}
 .ba,.ba.tall{aspect-ratio:16/10!important;max-width:1040px!important}
 .ba img{object-position:var(--pos,50% 50%)}
 @media (max-width:640px){.ba,.ba.tall{aspect-ratio:4/3!important}}
+
+/* driveway: one side-by-side photo (no slider) */
+.ba.pair{aspect-ratio:1122/1083!important;max-width:min(560px,100%)!important}
+.ba.pair .ba-b,.ba.pair .ba-r,.ba.pair .ba-h{display:none}
+.ba.pair .ba-a{object-fit:contain;object-position:50% 50%}
