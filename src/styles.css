@@ -1075,5 +1075,3 @@ footer .nap{font-size:14.5px}
 .ba img{object-position:var(--pos,50% 50%)}
 @media (max-width:640px){.ba,.ba.tall{aspect-ratio:4/3!important}}
 
-/* driveway: portrait slider (the source photo is two tall halves) */
-.ba.port{aspect-ratio:2/3!important;max-width:min(440px,100%)!important}
