@@ -704,15 +704,22 @@ def p_home():
       <p class="ba-note">Photos: Belgard. <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
     work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
       {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
-    reviews = f"""<section class="reviews light sand" id="reviews" aria-labelledby="rev-h">
-    <div class="wrap duo">
-      <div class="card rev-card">{eyebrow('Reviews')}<h2 class="display h-md" id="rev-h">Hear it from our homeowners.</h2>
-        <p class="lede">Read what Jacksonville and St. Johns County homeowners say about working with our crew, in their own words on Google.</p>
-        <figure class="rev-photo"><img src="{img('patio-firepit-lake')}" alt="Lakeside paver patio with fire pit and seat wall by iTOP Pavers" loading="lazy" decoding="async"><figcaption>Lakeside fire pit and seat wall · iTOP Pavers</figcaption></figure>
-        <div class="ctas"><a class="btn btn-primary" href="{BIZ['google_reviews']}" target="_blank" rel="noopener">Read our Google reviews {ARROW}</a></div></div>
-      {area_card()}
-    </div>
-  </section>"""
+    import urllib.parse as _up
+    q = _up.quote_plus(f'{BIZ["name"]}, {ADDRESS_ONE_LINE}')
+    meet = f"""<section class="meet" id="meet" aria-labelledby="meet-h"><div class="wrap meet-in">
+      <figure class="meet-ph"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ['manager'])}, Manager of iTOP Pavers" loading="lazy" decoding="async" width="900" height="900"></figure>
+      <div>{eyebrow('Meet the manager')}<h2 class="display" id="meet-h">{e(BIZ['manager'])}</h2><p class="meet-role">Manager, iTOP Pavers</p>
+        <p class="lede">{e(ABOUT['intro'])}</p><p class="meet-story">{e(ABOUT['story'][1])}</p>
+        <ul class="ticks"><li>Licensed and insured Florida contractor {BIZ['licence']}</li><li>{BIZ['experience']} building outdoor spaces</li><li>Pavers, pools and remodeling from one team</li></ul>
+        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your project with Fabio {ARROW}</a><a class="btn btn-ghost" href="/about/">About iTOP Pavers</a></div></div></div></section>"""
+    location = f"""<section class="loc light" id="location" aria-labelledby="loc-h"><div class="wrap loc-in">
+      <div class="loc-copy"><span class="loc-ic">{ic('i-pin')}</span><h2 class="display" id="loc-h">Rooted in Jacksonville.</h2>
+        <p class="lede">Visit our Jacksonville office or invite us to your property. We proudly serve {e(', '.join(TOWN_NAMES[:-1]))} and {e(TOWN_NAMES[-1])}.</p>
+        <address class="loc-addr"><b>{e(BIZ['name'])}</b><span>{e(BIZ['street'])}</span><span>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span><span>{BIZ['days']}</span></address>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={q}" target="_blank" rel="noopener">Get directions {ARROW}</a><a class="btn btn-ghost" href="{BIZ['google_reviews']}" target="_blank" rel="noopener">Read our Google reviews</a></div></div>
+      <div class="loc-map"><iframe title="Map: {e(BIZ['name'])}, {e(ADDRESS_ONE_LINE)}" src="https://www.google.com/maps?q={q}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="loc-card" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{ic('i-pin')}<span><b>{e(BIZ['name'])}</b><small>{e(BIZ['street'])}, {BIZ['city']}</small></span></a></div>
+    </div></section>"""
     main = f"""{hero}
   {trust_bar()}
   {intro}
@@ -722,8 +729,9 @@ def p_home():
   {ba}
   {work}
   {build_section()}
-  {process_section()}
-  {reviews}
+  {meet}
+  {process_section(light=True)}
+  {location}
   <section id="faq" class="faq-sec" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side">{eyebrow('FAQ')}<h2 class="display h-md" id="faq-h">Questions homeowners ask us.</h2><p class="lede">Straight answers about pavers, permits, timing and the free estimate.</p><p class="more-link"><a href="/faq/">All questions {ARROW}</a></p></div>
     {faq_list(HOME_FAQ)}
