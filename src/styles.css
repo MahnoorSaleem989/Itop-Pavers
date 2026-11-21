@@ -1028,3 +1028,6 @@ footer .nap{font-size:14.5px}
 /* the portrait's black backdrop blends into the navy */
 .meet-ph,.phero-ph.portrait{background:var(--navy)!important}
 .meet-ph img,.phero-ph.portrait img{mix-blend-mode:lighten}
+
+.ba.tall{max-width:520px}
+@media (max-width:640px){.ba.tall{max-width:100%}}
