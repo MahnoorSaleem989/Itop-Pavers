@@ -62,7 +62,7 @@ def business_node():
         'address': {'@type': 'PostalAddress', 'streetAddress': BIZ['street'], 'addressLocality': BIZ['city'], 'addressRegion': BIZ['region'], 'postalCode': BIZ['zip'], 'addressCountry': BIZ['country']},
         'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': d, 'opens': o, 'closes': c} for d, o, c in BIZ['hours_spec']],
         'areaServed': [city(n) for n in TOWN_NAMES],
-        'description': f'{BIZ["name"]} designs and builds paver patios, driveways, pool decks, walkways and outdoor living spaces across Northeast Florida. Licensed Florida contractor {BIZ["licence"]}.',
+        'description': f'{BIZ["name"]} designs and builds paver patios, driveways, pool decks, walkways and outdoor living spaces across Northeast Florida. Licensed & insured Florida contractor {BIZ["licence"]}.',
         'slogan': BIZ['slogan'],
         'hasCredential': {'@type': 'EducationalOccupationalCredential', 'credentialCategory': 'license', 'name': f'Florida contractor licence {BIZ["licence"]}',
                           'recognizedBy': {'@type': 'GovernmentOrganization', 'name': 'Florida Department of Business and Professional Regulation'}},
@@ -151,7 +151,7 @@ def header(active=''):
       <div><p class="mega-h">Paver services</p><div class="mega-grid">{''.join(ml_photo(s) for s in PAVERS)}</div></div>
       <a class="mega-feature photo" href="/styles/"><img src="/img/pavers/installed-olde-towne.webp" alt="" loading="lazy" decoding="async"><span class="tag2">Paver styles</span><b>Choose your pavers</b><p>All 14 Tremron collections in every colour, plus Belgard on request. Then try your pick in 3D.</p><span class="fl">Browse paver styles {ARROW}</span></a>
     </div>
-    <div class="mega-foot"><div class="wrap"><span>Free on-site estimate</span><span>Permits handled</span><span>Licensed {BIZ['licence']}</span><a href="/services/">All services {ARROW}</a></div></div>
+    <div class="mega-foot"><div class="wrap"><span>Free on-site estimate</span><span>Permits handled</span><span>Licensed & insured {BIZ['licence']}</span><a href="/services/">All services {ARROW}</a></div></div>
   </div>
   <div class="mega" id="mm-living" role="region" aria-label="Outdoor living services">
     <div class="wrap mega-in">
@@ -173,7 +173,7 @@ def header(active=''):
       <a class="mphone" href="tel:{BIZ['phone_e164']}"><span class="ci">{ic('i-phone')}</span><span><small>Call or WhatsApp</small><b>{BIZ['phone']}</b></span></a>
       <a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a>
       <div class="social" style="justify-content:center;margin-top:6px">{social()}</div>
-      <p>Licensed {BIZ['licence']} · {BIZ['days']}</p>
+      <p>Licensed & insured · {BIZ['licence']} · {BIZ['days']}</p>
     </div>
   </div>
 </div>'''
@@ -185,7 +185,7 @@ def footer():
   <div class="wrap">
     <div class="f-brand">
       <a class="brand" href="/" aria-label="{BIZ['name']} home"><svg class="logo" role="img" aria-label="{BIZ['name']}"><use href="#logo"/></svg></a>
-      <p>Paver driveways, patios, pool decks and outdoor living across Northeast Florida. Licensed Florida contractor {BIZ['licence']}.</p>
+      <p>Paver driveways, patios, pool decks and outdoor living across Northeast Florida. Licensed & insured Florida contractor {BIZ['licence']}.</p>
       <div class="social">{social()}</div>
     </div>
     {col('Pavers', [li(svc_url(s), s['nav']) for s in PAVERS])}
@@ -196,7 +196,7 @@ def footer():
       <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
       {hours_html()}
     </div>
-    <div class="legal"><span>© {YEAR} {BIZ['legal_name']} · Licensed Florida contractor {BIZ['licence']}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-use/">Terms of Use</a> · <a href="/cookie-policy/">Cookie Policy</a></span></div>
+    <div class="legal"><span>© {YEAR} {BIZ['legal_name']} · Licensed & insured Florida contractor {BIZ['licence']}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-use/">Terms of Use</a> · <a href="/cookie-policy/">Cookie Policy</a></span></div>
   </div>
 </footer>
 <nav class="mbar" aria-label="Quick actions"><a href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call</a><button type="button" data-chat aria-label="Chat with iTOP Pavers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>Chat</button><a href="/get-a-quote/">Free estimate</a></nav>'''
@@ -433,7 +433,7 @@ def quote_form(h='h2'):
           <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
           <li>{ic('i-pin')}<span>{e(ADDRESS_ONE_LINE)}</span></li>
           <li>{ic('i-clock')}<span>{BIZ['days']}</span></li>
-          <li>{ic('i-shield')}<span>Licensed Florida contractor <b>{BIZ['licence']}</b></span></li>
+          <li>{ic('i-shield')}<span>Licensed & insured Florida contractor <b>{BIZ['licence']}</b></span></li>
         </ul>
       </div>
       <div class="qcard" id="qcard">
@@ -616,7 +616,7 @@ def compare_table():
     return f'<div class="tbl-wrap"><table class="cmp"><caption class="sr">Concrete pavers vs poured concrete vs travertine</caption><thead><tr><td></td>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
 
 def cta_band(text='Ready to plan your project?', sub=None):
-    sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed Florida contractor {BIZ["licence"]}.'
+    sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed & insured Florida contractor {BIZ["licence"]}.'
     return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" alt="" loading="lazy" decoding="async">
       <div><h2 class="display">{e(text)}</h2><p>{e(sub)}</p></div>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
@@ -629,7 +629,7 @@ def page_hero(crumbs, eb, h1, lede, aside='', cls='', bg=None):
     <div class="wrap phero-in">
       <div class="phero-copy">{crumbs_html(crumbs)}{eyebrow(eb)}<h1 class="display" id="h1">{h1}</h1><p class="lede answer">{lede}</p>
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
-        <p class="lic-note">{ic('i-shield')}Licensed Florida contractor {BIZ['licence']} · {BIZ['experience']} experience</p></div>
+        <p class="lic-note">{ic('i-shield')}Licensed & insured Florida contractor {BIZ['licence']} · {BIZ['experience']} experience</p></div>
       {aside}
     </div>
   </section>"""
@@ -664,7 +664,7 @@ def p_home():
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">{e(SVC_HEAD['h2'])}</h2>
-        <p class="lede">{e(SVC_HEAD['lede'])}</p><p class="lede-sm">iTOP Pavers is a licensed paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
+        <p class="lede">{e(SVC_HEAD['lede'])}</p><p class="lede-sm">iTOP Pavers is a licensed and insured paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
       <div class="svc4">{cards}</div>
       <div class="svc-more"><span>Also from our crew</span>{more}</div>
     </div>
@@ -737,7 +737,7 @@ def p_home():
   </div></section>
   {quote_form()}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
-         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed CBC 1264958.',
+         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed & insured, CBC 1264958.',
          main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ, '/')], data=js_data(True, True), prio='1.0', body='home')
 
 def p_services():
@@ -795,7 +795,7 @@ def p_service(s):
         <p>We visit, measure and give you a detailed written estimate, with no obligation.</p>
         <a class="btn btn-primary" href="/get-a-quote/" data-q="{e(s['type'])}">Get a free estimate {ARROW}</a>
         <a class="aside-call" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a>
-        <p class="lic-note">{ic('i-shield')}Licensed Florida contractor {BIZ['licence']}</p>
+        <p class="lic-note">{ic('i-shield')}Licensed & insured Florida contractor {BIZ['licence']}</p>
       </aside>
     </div></section>
     <section class="process sec-tight" aria-labelledby="sp-h"><div class="wrap">{sec_head('How we work', 'Our ' + e(s['nav'].lower()) + ' process.', 'Simple, seamless and stress-free, from the first visit to the final inspection.', 'sp-h')}<ol class="steps" id="steps">{steps}</ol></div></section>
@@ -850,27 +850,27 @@ def p_about():
     crumbs = [('Home', '/'), ('About', '/about/')]
     aside = (f'<figure class="phero-ph portrait"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>{e(BIZ["manager"])} · Manager</figcaption></figure>' if OWNER_PHOTO
              else f'<figure class="phero-ph"><img src="{img("driveway-gated", False)}" alt="Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>Gated entry driveway · iTOP Pavers</figcaption></figure>')
-    main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed paver contractor led by a builder',
-                     f'iTOP Pavers is a licensed Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
+    main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed and insured paver contractor led by a builder',
+                     f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
     story = ''.join(f'<p>{e(p)}</p>' for p in ABOUT['story'])
     diff = [('One team for the whole backyard', 'Pavers, fiberglass pools, outdoor kitchens, pergolas and screen enclosures, planned together.'),
             ('Approvals handled', 'We take care of HOA, engineering and permit approvals.'),
             ('Built from the base up', 'A six-layer installation that stays flat through Florida heat and storms.'),
-            ('Licensed and local', f'Florida contractor {BIZ["licence"]}, with an office in Jacksonville.')]
+            ('Licensed, insured and local', f'Florida contractor {BIZ["licence"]}, with an office in Jacksonville.')]
     main += f'''<section class="svc-body light" aria-labelledby="story-h"><div class="wrap svc-cols">
       <div class="prose-lite"><h2 class="display h-md" id="story-h">How it all began</h2><p class="lede">{e(ABOUT['intro'])}</p>{story}
         <h2 class="display h-md">What makes iTOP different</h2><ul class="why">{''.join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in diff)}</ul></div>
       <aside class="svc-aside" aria-label="Company details"><p class="eyebrow">Company details</p><p class="aside-h">{BIZ['legal_name']}</p>
         <address class="nap"><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></address>
         {hours_html()}
-        <p class="lic-note">{ic('i-shield')}Licensed Florida contractor {BIZ['licence']}</p>
+        <p class="lic-note">{ic('i-shield')}Licensed & insured Florida contractor {BIZ['licence']}</p>
         <a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a></aside>
     </div></section>
     {process_section()}{cta_band()}'''
     person = {'@type': 'Person', '@id': U('/about/#manager'), 'name': BIZ['manager'], 'jobTitle': 'Manager', 'worksFor': {'@id': BID}}
     if OWNER_PHOTO: person['image'] = U(f'/img/{OWNER_PHOTO}.webp')
-    page('/about/', 'About iTOP Pavers | Licensed Paver Contractor, Jacksonville',
-         f'Meet iTOP Pavers: a licensed Florida contractor ({BIZ["licence"]}) in Jacksonville, led by {BIZ["manager"]}, building patios, driveways and pool decks.',
+    page('/about/', 'About iTOP Pavers | Licensed & Insured Paver Contractor, Jacksonville',
+         f'Meet iTOP Pavers: a licensed and insured Florida contractor ({BIZ["licence"]}) in Jacksonville, led by {BIZ["manager"]}, building patios, driveways and pool decks.',
          main, [crumbs_node(crumbs), person], active='about', prio='0.7')
 
 def p_area():
@@ -979,7 +979,7 @@ def write_files():
     urls = ''.join(f'<url><loc>{U(p)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>' for p, pr in SITEMAP)
     (D / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding='utf-8')
     hrs = '; '.join(f'{d} {t}' for d, t in BIZ['hours'])
-    llms = [f'# {BIZ["name"]}', '', f'> {BIZ["name"]} ({BIZ["legal_name"]}) is a licensed Florida contractor ({BIZ["licence"]}) in Jacksonville, FL. It designs and builds paver patios, driveways, pool decks, walkways and outdoor living spaces across Northeast Florida, with {BIZ["experience"]} of experience and free on-site consultations and estimates.', '',
+    llms = [f'# {BIZ["name"]}', '', f'> {BIZ["name"]} ({BIZ["legal_name"]}) is a licensed and insured Florida contractor ({BIZ["licence"]}) in Jacksonville, FL. It designs and builds paver patios, driveways, pool decks, walkways and outdoor living spaces across Northeast Florida, with {BIZ["experience"]} of experience and free on-site consultations and estimates.', '',
             '## Services', *[f'- [{s["name"]}]({U(svc_url(s))}): {s["card"]}' for s in SERVICES], '',
             '## Area served', f'{towns_inline()}, Northeast Florida. Office: {ADDRESS_ONE_LINE}.', '',
             '## Contact', f'- Phone / WhatsApp: {BIZ["phone"]}', f'- Email: {BIZ["email"]}', f'- Address: {ADDRESS_ONE_LINE}', f'- Office hours: {hrs}', f'- Instagram: {BIZ["instagram"]}', f'- Facebook: {BIZ["facebook"]}', '',

@@ -68,7 +68,7 @@ SERVICES = [
     'slug': 'patios', 'name': 'Paver Patios', 'nav': 'Patios', 'group': 'Pavers', 'type': 'Patio', 'img': 'patio-firepit-lake', 'icon': 's-patio',
     'card': 'Gathering space with clean borders and lasting base work.',
     'title': 'Paver Patios in Jacksonville, FL | iTOP Pavers',
-    'desc': 'Custom paver patios across Jacksonville, St. Augustine and St. Johns County. Licensed contractor CBC 1264958. Free on-site estimate: (904) 525-9191.',
+    'desc': 'Custom paver patios across Jacksonville, St. Augustine and St. Johns County. Licensed & insured contractor CBC 1264958. Free on-site estimate: (904) 525-9191.',
     'h1': 'Paver patios in Jacksonville & St. Johns County',
     'answer': 'iTOP Pavers designs and builds custom paver patios across Jacksonville, St. Augustine and St. Johns County. Every patio starts with a compacted stone base and edge restraint, so it stays flat through Florida summers, and is finished in the pattern, colour and border you choose. Estimates are free.',
     'included': ['Design help with pattern, colour and border', 'Excavation and a compacted, layered stone base', 'Pavers laid to pattern with edge restraint', 'Polymeric joint sand, and sealing on request', 'Fire pits, seat walls and steps built in'],
@@ -246,7 +246,7 @@ FAQ = [
   ('What is the installation process for a new patio, driveway or pool deck?', 'Our process includes a consultation, site preparation, expert installation and finishing touches: edges secured, joints sealed and every detail inspected.'),
 ]
 FAQ += [
-  ('Who is the best paver contractor in Jacksonville, FL?', f'iTOP Pavers is a licensed Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} building outdoor spaces. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
+  ('Who is the best paver contractor in Jacksonville, FL?', f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} building outdoor spaces. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
   ('Which paver brands does iTOP Pavers install?', 'We install all 14 Tremron paver collections in every colour, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone. Mega Olde Towne is the collection we install most. Belgard pavers are available on request.'),
   ('Do you put fabric under pavers?', 'No. In Northeast Florida we build on compacted native soil and a compacted crushed-stone base, then a screeded sand bed, the pavers with edge restraint, and polymeric joint sand with an optional sealer. That base is what keeps pavers flat.'),
   ('Can I see my pavers before they are installed?', 'Yes. Our online 3D studio shows your chosen Tremron paver, colour and pattern laid in a patio, driveway, pool deck or walkway, and we bring real samples to your free on-site estimate so you can see the colour in your own light.'),
@@ -263,7 +263,7 @@ PROCESS = [
     ('Bring to life', 'We bring your vision to life with expert craftsmanship.', 'Built by our crew'),
 ]
 ADVANTAGE = ['Free on-site consultation & estimate', 'HOA, engineering & permit approvals handled', 'Pools, pavers & enclosures from one team',
-             f'Licensed Florida contractor {BIZ["licence"]}', f'{BIZ["experience"]} of experience', 'Low-maintenance, long-lasting construction']
+             f'Licensed & insured Florida contractor {BIZ["licence"]}', f'{BIZ["experience"]} of experience', 'Low-maintenance, long-lasting construction']
 
 # ---------------------------------------------------------------- build-up layers
 LAYERS = [  # client 2026-11-17: no geotextile fabric in Florida; stone base, sand, pavers and sealer only
