@@ -1075,3 +1075,8 @@ footer .nap{font-size:14.5px}
 .ba img{object-position:var(--pos,50% 50%)}
 @media (max-width:640px){.ba,.ba.tall{aspect-ratio:4/3!important}}
 
+
+/* driveway: the photo is already a side-by-side in the frame's shape, so no slider */
+.ba.pair .ba-b,.ba.pair .ba-r,.ba.pair .ba-h{display:none}
+.ba.pair{aspect-ratio:780/488!important}
+.ba.pair .ba-a{object-position:50% 50%}
