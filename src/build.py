@@ -848,7 +848,7 @@ def p_projects():
 
 def p_about():
     crumbs = [('Home', '/'), ('About', '/about/')]
-    aside = (f'<figure class="phero-ph portrait"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>{e(BIZ["manager"])} · Manager</figcaption></figure>' if OWNER_PHOTO
+    aside = (f'<figure class="phero-ph portrait"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"></figure>' if OWNER_PHOTO
              else f'<figure class="phero-ph"><img src="{img("driveway-gated", False)}" alt="Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>Gated entry driveway · iTOP Pavers</figcaption></figure>')
     main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed and insured paver contractor led by a builder',
                      f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
