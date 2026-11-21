@@ -225,9 +225,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('#sxReal .gt');if
 
 /* ---------------- before / after slider ---------------- */
 (function(){const ba=$('#ba');if(!ba)return;const r=ba.querySelector('.ba-r'),a=ba.querySelector('.ba-a'),b=ba.querySelector('.ba-b img');
-  const set=v=>ba.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));
+  const set=v=>{const lo=+(ba.dataset.lo||0),hi=+(ba.dataset.hi||100);v=Math.min(hi,Math.max(lo,+v));r.value=v;ba.style.setProperty('--p',v+'%');};r.addEventListener('input',()=>set(r.value));
   $$('.ba-tabs button').forEach(t=>t.addEventListener('click',()=>{$$('.ba-tabs button').forEach(x=>x.setAttribute('aria-selected',x===t));const k=t.dataset.ba;
-    ba.style.setProperty('--pos',t.dataset.ar);ba.classList.toggle('pair',t.dataset.mode==='pair');a.src=t.dataset.a;b.src=t.dataset.b;a.alt=t.dataset.altA;b.alt=t.dataset.altB;r.value=50;set(50);}));})();
+    ba.style.setProperty('--pos',t.dataset.ar);ba.classList.toggle('pair',t.dataset.mode==='pair');ba.dataset.lo=t.dataset.lo||0;ba.dataset.hi=t.dataset.hi||100;a.src=t.dataset.a;b.src=t.dataset.b;a.alt=t.dataset.altA;b.alt=t.dataset.altB;r.value=50;set(50);}));})();
 
 /* product pages: "Design it in 3D" opens the studio with that collection */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]');if(!a)return;try{const c=COLLS.find(x=>x.id===a.dataset.tryColl);
