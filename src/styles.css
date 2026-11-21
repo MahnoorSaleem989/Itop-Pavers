@@ -1068,3 +1068,4 @@ footer .nap{font-size:14.5px}
 }
 
 @media (min-width:1101px){.tcard span:not(.tic){white-space:nowrap}.tcard>div{min-width:0}}
+@media (max-width:640px){.tcard b{white-space:normal;font-size:13px;line-height:1.25}.tcard{min-width:0}}
