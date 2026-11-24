@@ -473,9 +473,8 @@ def quote_form(h='h2'):
             <div class="opts" role="radiogroup" aria-labelledby="size-l">{radios('size', ['Under 300 sq ft', '300 to 600 sq ft', '600+ sq ft', 'Not sure'])}</div>
           </fieldset>
           <fieldset data-step="4" hidden>
-            <legend>Your design, photos and timing</legend>
+            <legend>Your design and timing</legend>
             <div id="designBox"></div>
-            {photo_upload('f-photo')}
             <span class="qlbl" id="time-l">When would you like to start?</span>
             <div class="opts" role="radiogroup" aria-labelledby="time-l">{radios('time', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring'])}</div>
             <span class="err" id="e-time"></span>
@@ -661,8 +660,8 @@ def p_home():
     H = HERO
     hero = f"""<section class="hero" aria-labelledby="h1">
     <div class="hero-media" aria-hidden="true">
-      <img class="hero-poster" src="/assets/hero-poster.webp" alt="" fetchpriority="high" decoding="async">
-      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="/assets/hero-poster.webp" data-src="/assets/hero.mp4" data-src-sm="/assets/hero-sm.mp4"></video>
+      <picture><source media="(max-width:899px)" srcset="/assets/hero-poster-sm.webp"><img class="hero-poster" src="/assets/hero-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" data-src="/assets/hero.mp4" data-src-sm="/assets/hero-sm.mp4"></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
