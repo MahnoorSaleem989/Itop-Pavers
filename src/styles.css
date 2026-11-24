@@ -1076,3 +1076,18 @@ footer .nap{font-size:14.5px}
 @media (max-width:640px){.ba,.ba.tall{aspect-ratio:4/3!important}}
 
 
+
+/* hero 2026-11-24: the client's vertical paver reel. Phones: full bleed behind the text.
+   Desktop: navy hero, headline left, the reel sharp in a tall rounded frame on the right (no upscaling, no blur) */
+@media (min-width:900px){
+  .hero{--cb:clamp(40px,7vh,80px);--cr:max(var(--gutR),calc((100vw - var(--max))/2));
+    background:radial-gradient(120% 90% at 78% 40%,#123a63 0%,#092947 55%,#071f37 100%)}
+  .hero-media{inset:auto;top:calc(var(--hdr) + 26px);bottom:var(--cb);right:var(--cr);left:auto;aspect-ratio:9/16;
+    border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(3,14,28,.55),0 0 0 1px rgba(255,255,255,.08)}
+  .hero-shade{display:none}
+  .hero{align-items:center;padding-top:calc(var(--hdr) + 70px)!important}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(var(--shade),.25),transparent 30%);pointer-events:none}
+  .hero-in{padding-right:calc((100svh - var(--hdr) - 26px - var(--cb)) * 9 / 16 + 48px)}
+  .hero .hero-h{font-size:clamp(40px,5.4vw,88px)}
+  .hero-vctl{right:calc(var(--cr) + 14px);bottom:calc(var(--cb) + 14px)}
+}
