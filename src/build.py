@@ -257,9 +257,9 @@ def crumbs_html(crumbs):
 def eyebrow(t): return f'<p class="eyebrow">{e(t)}</p>'
 def photo_upload(fid):
     return f'''<div class="upl" data-upl>
-      <input type="file" id="{fid}" accept="image/*" class="upl-in" data-upl-in>
-      <label for="{fid}" class="upl-drop">{ic('i-camera')}<span><b>Upload a photo of your backyard</b><small>Optional. It goes with your estimate request so we can see the space.</small></span></label>
-      <div class="upl-prev" hidden><img alt="Your backyard photo" data-upl-img><span><b>Photo added</b><small data-upl-name></small></span><button type="button" class="upl-x" data-upl-x>Remove</button></div>
+      <input type="file" id="{fid}" accept="image/*" multiple class="upl-in" data-upl-in>
+      <label for="{fid}" class="upl-drop">{ic('i-camera')}<span><b data-upl-t>Upload photos of your space</b><small data-upl-s>Optional. Add up to 8 photos so we can see the space before we visit.</small></span></label>
+      <ul class="upl-grid" data-upl-grid hidden></ul>
     </div>'''
 
 def live_section():
@@ -438,7 +438,7 @@ def quote_form(h='h2'):
       <div class="quote-copy">
         {eyebrow('Free estimate')}
         <{h} class="display" id="quote-h">Let’s plan your outdoor space.</{h}>
-        <p class="lede">Three quick steps. We call you within one business day to book a free on-site visit and give you a detailed written estimate.</p>
+        <p class="lede">Four quick steps. We call you within one business day to book a free on-site visit and give you a detailed written estimate.</p>
         <ul class="contact-list">
           <li>{ic('i-phone')}<a class="sel" href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a></li>
           <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
@@ -448,35 +448,38 @@ def quote_form(h='h2'):
         </ul>
       </div>
       <div class="qcard" id="qcard">
-        <div class="qprog"><ol class="qsteps" id="qsteps"><li class="on"><i>1</i>Project</li><li><i>2</i>Details</li><li><i>3</i>Contact</li></ol></div>
+        <div class="qprog"><ol class="qsteps" id="qsteps"><li class="on"><i>1</i>Contact</li><li><i>2</i>Address</li><li><i>3</i>Project</li><li><i>4</i>Details</li></ol></div>
         <form id="qform" novalidate>
           <fieldset data-step="1">
+            <legend>Who should we call?</legend>
+            <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></div>
+            <div class="frow">
+              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100"><span class="err" id="e-phone"></span></div>
+              <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="2" hidden>
+            <legend>Where is the project?</legend>
+            <div class="field"><label for="f-addr">Project address <i>*</i></label><input id="f-addr" autocomplete="street-address" placeholder="Street address, city"><span class="err" id="e-addr"></span></div>
+            <div class="frow">
+              <div class="field"><label for="f-zip">ZIP code <i>*</i></label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10"><span class="err" id="e-zip"></span></div>
+            </div>
+          </fieldset>
+          <fieldset data-step="3" hidden>
             <legend>What are we building?</legend>
             <div class="opts" id="typeOpts" role="radiogroup" aria-label="Project type">{types}</div>
             <span class="err" id="e-type"></span>
             <span class="qlbl" id="size-l">Approximate size</span>
             <div class="opts" role="radiogroup" aria-labelledby="size-l">{radios('size', ['Under 300 sq ft', '300 to 600 sq ft', '600+ sq ft', 'Not sure'])}</div>
           </fieldset>
-          <fieldset data-step="2" hidden>
-            <legend>Your design and timing</legend>
+          <fieldset data-step="4" hidden>
+            <legend>Your design, photos and timing</legend>
             <div id="designBox"></div>
             {photo_upload('f-photo')}
             <span class="qlbl" id="time-l">When would you like to start?</span>
             <div class="opts" role="radiogroup" aria-labelledby="time-l">{radios('time', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring'])}</div>
             <span class="err" id="e-time"></span>
             <div class="field" style="margin-top:16px"><label for="f-msg">Anything else? <span class="opt-l">(optional)</span></label><textarea id="f-msg" placeholder="Access, HOA, anything we should know"></textarea></div>
-          </fieldset>
-          <fieldset data-step="3" hidden>
-            <legend>Where do we call you?</legend>
-            <div class="frow">
-              <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></div>
-              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100"><span class="err" id="e-phone"></span></div>
-            </div>
-            <div class="field"><label for="f-addr">Project address <i>*</i></label><input id="f-addr" autocomplete="street-address" placeholder="Street address, city"><span class="err" id="e-addr"></span></div>
-            <div class="frow">
-              <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
-              <div class="field"><label for="f-zip">ZIP code <i>*</i></label><input id="f-zip" autocomplete="postal-code" maxlength="10"><span class="err" id="e-zip"></span></div>
-            </div>
           </fieldset>
           <div class="qnav">
             <button type="button" class="back" id="qBack" hidden>Back</button>
@@ -933,7 +936,7 @@ def p_contact():
 def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]
     main = page_hero(crumbs, 'Free estimate', 'Get a free paver estimate',
-                     'Tell iTOP Pavers what you are planning in three quick steps. We call you within one business day to book a free on-site consultation, measure the space and give you a detailed written estimate, with no obligation.', cls='short edge-dark', bg=img('driveway-curved'))
+                     'Tell iTOP Pavers what you are planning in four quick steps. We call you within one business day to book a free on-site consultation, measure the space and give you a detailed written estimate, with no obligation.', cls='short edge-dark', bg=img('driveway-curved'))
     main += quote_form('h2')
     page('/get-a-quote/', 'Free Paver Estimate in Jacksonville, FL | iTOP Pavers',
          'Request a free on-site estimate for a paver patio, driveway, pool deck or outdoor living project in Northeast Florida. We call within one business day.',

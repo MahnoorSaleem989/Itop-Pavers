@@ -122,21 +122,23 @@ function goTo(el,focusSel){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href').length<2)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();goTo(t);history.replaceState(null,'',a.getAttribute('href'));});
 /* ---------------- backyard photo upload: resized in the browser, kept for this visit, shown as a thumbnail ---------------- */
-const upl={data:'',name:''};
-try{const j=JSON.parse(sessionStorage.getItem('itop-photo')||'null');if(j){upl.data=j.d;upl.name=j.n;}}catch(_){}
-const uplSync=()=>$$('[data-upl]').forEach(b=>{const on=!!upl.data;b.classList.toggle('has',on);const pv=b.querySelector('.upl-prev');pv.hidden=!on;
-  if(on){b.querySelector('[data-upl-img]').src=upl.data;b.querySelector('[data-upl-name]').textContent=upl.name;}});
-function uplSet(file){if(!file||!/^image\//.test(file.type))return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
-    const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-    c.getContext('2d').drawImage(im,0,0,c.width,c.height);upl.data=c.toDataURL('image/jpeg',.82);upl.name=file.name;
-    try{sessionStorage.setItem('itop-photo',JSON.stringify({d:upl.data,n:upl.name}));}catch(_){}uplSync();};im.src=fr.result;};fr.readAsDataURL(file);}
-$$('[data-upl]').forEach(b=>{b.querySelector('[data-upl-in]').addEventListener('change',e=>{uplSet(e.target.files[0]);e.target.value='';});
-  b.querySelector('[data-upl-x]').addEventListener('click',()=>{upl.data='';upl.name='';try{sessionStorage.removeItem('itop-photo');}catch(_){}uplSync();});
+const UPL_MAX=8,upl={list:[]};
+try{const j=JSON.parse(sessionStorage.getItem('itop-photos')||'null');if(Array.isArray(j))upl.list=j.slice(0,UPL_MAX);}catch(_){}
+const uplSave=()=>{try{sessionStorage.setItem('itop-photos',JSON.stringify(upl.list));}catch(_){}};
+const uplSync=()=>$$('[data-upl]').forEach(b=>{const n=upl.list.length,g=b.querySelector('[data-upl-grid]');b.classList.toggle('has',n>0);b.classList.toggle('full',n>=UPL_MAX);g.hidden=!n;
+  g.innerHTML=upl.list.map((p,i)=>`<li><img src="${p.d}" alt="Your photo ${i+1}"><button type="button" class="upl-x" data-upl-x="${i}" aria-label="Remove photo ${i+1}">×</button></li>`).join('');
+  b.querySelector('[data-upl-t]').textContent=n?'Add more photos':'Upload photos of your space';
+  b.querySelector('[data-upl-s]').textContent=n?`${n} of ${UPL_MAX} added. Tap to add more.`:`Optional. Add up to ${UPL_MAX} photos so we can see the space before we visit.`;});
+function uplAdd(files){[...(files||[])].filter(f=>/^image\//.test(f.type)).slice(0,UPL_MAX-upl.list.length).forEach(file=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
+    if(upl.list.length>=UPL_MAX)return;const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);upl.list.push({d:c.toDataURL('image/jpeg',.8),n:file.name});uplSave();uplSync();};im.src=fr.result;};fr.readAsDataURL(file);});}
+$$('[data-upl]').forEach(b=>{b.querySelector('[data-upl-in]').addEventListener('change',e=>{uplAdd(e.target.files);e.target.value='';});
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-upl-x]');if(!x)return;upl.list.splice(+x.dataset.uplX,1);uplSave();uplSync();});
   const d=b.querySelector('.upl-drop');d.addEventListener('dragover',e=>{e.preventDefault();d.style.borderColor='var(--orange)';});d.addEventListener('dragleave',()=>d.style.borderColor='');
-  d.addEventListener('drop',e=>{e.preventDefault();d.style.borderColor='';uplSet(e.dataTransfer.files[0]);});});
+  d.addEventListener('drop',e=>{e.preventDefault();d.style.borderColor='';uplAdd(e.dataTransfer.files);});});
 uplSync();
-const uplFile=()=>{if(!upl.data)return null;const b=atob(upl.data.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
-  return new File([a],(upl.name||'backyard').replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});};
+const uplFiles=()=>upl.list.map((p,i)=>{const b=atob(p.d.split(',')[1]),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);
+  return new File([a],(p.n||'photo-'+(i+1)).replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});});
 
 /* ---------------- quote form ---------------- */
 function selectType(t){const r=$$('input[name="type"]').find(i=>i.value===t);if(r)r.checked=true;try{sessionStorage.setItem('itop-type',t);}catch(_){}}
@@ -154,42 +156,43 @@ if(qform){
   renderDesignBox();
   let qStep=1; const qBack=$('#qBack'), qNext=$('#qNext');
   const showStep=(n,focus)=>{qStep=n;$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==n);$$('#qsteps li').forEach((li,i)=>{li.className=i+1<n?'past':i+1===n?'on':'';});
-    qBack.hidden=n===1;qNext.innerHTML=n===3?'Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
-    if(n===2)renderDesignBox();if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
+    qBack.hidden=n===1;qNext.innerHTML=n===4?'Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
+    if(n===4)renderDesignBox();if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
   const setErr=(id,msg)=>{const el=$('#e-'+id);if(el)el.textContent=msg;const f=$('#f-'+id);if(f){if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');}return !msg;};
   const validate=n=>{const v=id=>$('#'+id).value.trim();
-    if(n===1)return setErr('type',$('input[name="type"]:checked')?'':'Choose the project closest to yours.');
-    if(n===2)return setErr('time',$('input[name="time"]:checked')?'':'Pick a rough start time. “Just exploring” is fine.');
+    if(n===3)return setErr('type',$('input[name="type"]:checked')?'':'Choose the project closest to yours.');
+    if(n===4)return setErr('time',$('input[name="time"]:checked')?'':'Pick a rough start time. “Just exploring” is fine.');
     let ok=true,first=null;const chk=(id,cond,msg)=>{if(!setErr(id,cond?'':msg)){ok=false;first=first||$('#f-'+id);}};
-    chk('name',v('f-name'),'Enter your name so we know who to ask for.');
+    if(n===1){chk('name',v('f-name'),'Enter your name so we know who to ask for.');
     const ph=v('f-phone'),d=ph.replace(/\D/g,'');
     chk('phone',/^\+?[\d\s().-]+$/.test(ph)&&d.length>=7&&d.length<=15,'Enter a phone number we can reach you on.');
-    chk('addr',v('f-addr').length>=5,'Enter the street address where the work will be done.');
-    chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email')),'Enter an email like name@example.com.');
-    chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');
+    chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email')),'Enter an email like name@example.com.');}
+    if(n===2){chk('addr',v('f-addr').length>=5,'Enter the street address where the work will be done.');
+    chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');}
     if(first)first.focus();return ok;};
   qform.addEventListener('submit',e=>{
-    e.preventDefault(); if(!validate(qStep))return; if(qStep<3){showStep(qStep+1,true);return;}
+    e.preventDefault(); if(!validate(qStep))return; if(qStep<4){showStep(qStep+1,true);return;}
     const full=$('#f-name').value.trim(),name=full.split(' ')[0],type=$('input[name="type"]:checked').value;
     const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:'Not given';};
     const F={project:type,size:val('size'),start:val('time'),pavers:design&&design.used?designText():'',notes:$('#f-msg').value.trim(),name:full,phone:$('#f-phone').value.trim(),address:$('#f-addr').value.trim(),email:$('#f-email').value.trim(),zip:$('#f-zip').value.trim()};
-    const body=[`Project: ${F.project}`,`Size: ${F.size}`,`Start: ${F.start}`,F.pavers?`Design: ${F.pavers}`:'',(()=>{try{const r=sessionStorage.getItem('itop-room');return r?`Outdoor room: ${r}`:'';}catch(_){return '';}})(),`Backyard photo: ${upl.data?'attached':'none'}`,`Notes: ${F.notes||'None'}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Project address: ${F.address}`,`Email: ${F.email}`,`ZIP code: ${F.zip}`].filter(Boolean).join('\n');
+    const body=[`Project: ${F.project}`,`Size: ${F.size}`,`Start: ${F.start}`,F.pavers?`Design: ${F.pavers}`:'',(()=>{try{const r=sessionStorage.getItem('itop-room');return r?`Outdoor room: ${r}`:'';}catch(_){return '';}})(),`Photos: ${upl.list.length?upl.list.length+' attached':'none'}`,`Notes: ${F.notes||'None'}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Project address: ${F.address}`,`Email: ${F.email}`,`ZIP code: ${F.zip}`].filter(Boolean).join('\n');
     const subject='Free estimate request: '+type, mail=`mailto:info@itoppavers.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    const card=$('#qcard'), file=uplFile(), thumb=upl.data?`<img src="${upl.data}" alt="Your backyard photo">`:'';
+    const card=$('#qcard'), files=uplFiles();let thumb=upl.list.map((p,i)=>`<img src="${p.d}" alt="Your photo ${i+1}">`).join('');
+    if(thumb)thumb=`<span class="done-ph">${thumb}</span>`;
     const sum=`<div class="done-sum"><b>${esc(type)}</b>${F.pavers?`<span>${esc(F.pavers)}</span>`:''}${thumb}</div>`;
     const thanks=()=>{card.innerHTML=`<div class="done" aria-live="polite"><p class="eyebrow">Request received</p><h3>Thanks, ${esc(name)}.</h3><p>We’ll call you within one business day to book your free on-site visit.</p>${sum}</div>`;};
     /* 1. CRM webhook set: post everything, photo included (TODO(client): webhook URL in site_data QUOTE) */
     const hook=$('#quote')&&$('#quote').dataset.hook;
-    if(hook){const fd=new FormData();Object.entries(F).forEach(([k,v])=>fd.append(k,v));fd.append('source',location.href);if(file)fd.append('photo',file);
+    if(hook){const fd=new FormData();Object.entries(F).forEach(([k,v])=>fd.append(k,v));fd.append('source',location.href);files.forEach(f=>fd.append('photos',f));
       card.setAttribute('aria-busy','true');fetch(hook,{method:'POST',body:fd}).then(r=>{if(!r.ok)throw 0;thanks();}).catch(()=>fallback());return;}
     fallback();
     function fallback(){
       /* 2. no webhook yet: the visitor sends it from their own phone (share sheet carries the photo) or email app, so no lead is lost */
-      const canShare=file&&navigator.canShare&&navigator.canShare({files:[file]});
+      const canShare=files.length&&navigator.canShare&&navigator.canShare({files});
       card.innerHTML=`<div class="done" aria-live="polite"><p class="eyebrow">Almost done</p><h3>Thanks, ${esc(name)}. One last step.</h3><p>Send your request to our office and we’ll call you within one business day to book your free on-site visit.</p>${sum}
-        <div class="ctas">${canShare?'<button type="button" class="btn btn-primary" id="qShare">Send with my photo <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>':`<a class="btn btn-primary" href="${mail}">Send my request <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`}<a class="btn btn-ghost" href="tel:+19045259191"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (904) 525-9191</a></div>
-        ${file&&!canShare?'<p class="done-note">Your email app opens with the details filled in. Please attach your backyard photo to the email before sending.</p>':''}</div>`;
-      const sh=$('#qShare');if(sh)sh.addEventListener('click',()=>{navigator.share({title:subject,text:body+'\n\nSend to: info@itoppavers.com or text (904) 525-9191',files:[file]}).catch(()=>{location.href=mail;});});}
+        <div class="ctas">${canShare?'<button type="button" class="btn btn-primary" id="qShare">Send with my photos <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>':`<a class="btn btn-primary" href="${mail}">Send my request <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`}<a class="btn btn-ghost" href="tel:+19045259191"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (904) 525-9191</a></div>
+        ${files.length&&!canShare?'<p class="done-note">Your email app opens with the details filled in. Please attach your photos to the email before sending.</p>':''}</div>`;
+      const sh=$('#qShare');if(sh)sh.addEventListener('click',()=>{navigator.share({title:subject,text:body+'\n\nSend to: info@itoppavers.com or text (904) 525-9191',files}).catch(()=>{location.href=mail;});});}
   });
   qBack.addEventListener('click',()=>showStep(qStep-1,true));
   qform.addEventListener('input',e=>{const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const m=$('#e-'+t.id.slice(2));if(m)m.textContent='';}});
