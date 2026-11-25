@@ -497,3 +497,15 @@ ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, s
 FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/flipbook/south_hardscape_book/'),
                  ('Belgard Catalog', 'https://www.belgard.com/resources/?_resource_type=brochures&_user_type=homeowner')]
 BRANDS = [('Tremron', '/img/brands/tremron.png', '/styles/'), ('Belgard', '/img/brands/belgard.svg', '/styles/#belgard')]
+
+# Estimate simulator (2026-11-25, user: "include this quote simulator on the site"): one question per screen in a pop-up,
+# opened from the home band (#simulator) or any [data-sim] button; posts to QUOTE['webhook'] with form="Estimate simulator".
+SIM = [
+    ('project', 'What are you planning?', 'choice', QUOTE_TYPES),
+    ('size', 'About how big is the area?', 'choice', ['Under 300 sq ft', '300 to 600 sq ft', '600 to 1,000 sq ft', 'Over 1,000 sq ft', 'Not sure']),
+    ('distance', 'How far from Jacksonville is your project?', 'choice', ['I’m in Jacksonville', 'Less than 30 minutes away', '30 to 60 minutes away', '1 to 1.5 hours away', 'More than 1.5 hours away']),
+    ('city', 'Which city is the project in?', 'text', 'e.g. St. Johns'),
+    ('start', 'When would you like to start?', 'choice', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring']),
+    ('contact', 'Where should we reach you?', 'contact', 'We call or text you within one business day to talk through your project and book your free on-site estimate.'),
+]
+SIM_BAND = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Outdoor kitchen', 'Paving maintenance']

@@ -201,6 +201,46 @@ if(qform){
   qform.addEventListener('change',e=>{if(e.target.name==='type')setErr('type','');if(e.target.name==='time')setErr('time','');});
 }
 
+/* ---------------- estimate simulator: one question per screen in a <dialog>, posts to the CRM webhook ---------------- */
+(function sim(){
+  const dlg=$('#sim');if(!dlg)return;
+  const form=$('#simForm'),steps=$$('.sim-step',dlg),prev=$('#simPrev'),next=$('#simNext'),nEl=$('#simN'),bar=$('.sim-bar i',dlg);let i=0,from=null;
+  const NEXT='Next <svg aria-hidden="true"><use href="#i-right"/></svg>',SUB='Submit <svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+  const show=k=>{i=Math.max(0,Math.min(steps.length-1,k));steps.forEach((s,j)=>s.hidden=j!==i);prev.hidden=i===0;
+    const last=i===steps.length-1;next.innerHTML=last?SUB:NEXT;nEl.textContent=`${i+1} of ${steps.length}`;bar.style.width=((i+1)/steps.length*100)+'%';
+    const f=steps[i].querySelector('input:checked')||steps[i].querySelector('input');if(f&&dlg.open)f.focus({preventScroll:true});};
+  const err=(m)=>{steps[i].querySelector('.sim-err').textContent=m||'';};
+  const val=k=>{const s=steps.find(x=>x.dataset.k===k);if(!s)return '';const c=s.querySelector('input:checked');return c?c.value:(s.dataset.kind==='text'?s.querySelector('input').value.trim():'');};
+  const v=id=>$('#'+id).value.trim();
+  const ok=()=>{const s=steps[i],kind=s.dataset.kind;
+    if(kind==='choice'&&!s.querySelector('input:checked'))return err('Choose one option to continue.'),false;
+    if(kind==='text'&&s.querySelector('input').value.trim().length<2)return err('Enter the city so we know where the project is.'),false;
+    if(kind==='contact'){const d=v('sim-phone').replace(/\D/g,'');
+      if(!v('sim-name'))return err('Enter your name.'),$('#sim-name').focus(),false;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('sim-email')))return err('Enter an email like name@example.com.'),$('#sim-email').focus(),false;
+      if(d.length<7||d.length>15)return err('Enter a phone number we can reach you on.'),$('#sim-phone').focus(),false;}
+    err('');return true;};
+  const open=pre=>{from=document.activeElement;if(pre){const r=$$('input[name="sim-project"]',dlg).find(x=>x.value===pre);if(r){r.checked=true;}}
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('lock-sim');show(pre&&i===0?1:i);};
+  const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open');};
+  dlg.addEventListener('close',()=>{document.documentElement.classList.remove('lock-sim');from&&from.focus&&from.focus({preventScroll:true});});
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-sim-x]'))close();});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;e.preventDefault();open(b.dataset.sim);});
+  prev.addEventListener('click',()=>{err('');show(i-1);});
+  form.addEventListener('change',e=>{if(e.target.type==='radio'){err('');setTimeout(()=>{if(i<steps.length-1)show(i+1);},180);}});
+  form.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;if(i<steps.length-1)return show(i+1);
+    const full=v('sim-name'),parts=full.split(/\s+/),F={form:'Estimate simulator',project:val('project'),size:val('size'),distance:val('distance'),city:val('city'),start:val('start'),name:full,phone:v('sim-phone'),email:v('sim-email')};
+    const msg=[`Estimate simulator`,`Project: ${F.project}`,`Size: ${F.size}`,`Distance from Jacksonville: ${F.distance}`,`City: ${F.city}`,`Start: ${F.start}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Email: ${F.email}`].join('\n');
+    const body=$('.sim-body',dlg),nav=$('.sim-nav',dlg);
+    const done=()=>{nav.hidden=true;bar.style.width='100%';body.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(parts[0])}!</h3><p>Your request has been submitted. Our team will get in touch with you soon.</p></div>`;};
+    const fail=()=>{nav.hidden=true;const mail=`mailto:info@itoppavers.com?subject=${encodeURIComponent('Free estimate request: '+F.project)}&body=${encodeURIComponent(msg)}`;
+      body.innerHTML=`<div class="done"><h3>We couldn’t send that just now.</h3><p>Please send it to our office instead and we’ll call you within one business day.</p><div class="ctas"><a class="btn btn-primary" href="${mail}">Email my request</a><a class="btn btn-ghost" href="tel:+19045259191">Call (904) 525-9191</a></div></div>`;};
+    const hook=dlg.dataset.hook;if(!hook)return fail();
+    next.disabled=true;next.textContent='Sending…';
+    fetch(hook,{method:'POST',mode:'no-cors',body:new URLSearchParams({...F,full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),message:msg,source:location.href})}).then(done).catch(fail);});
+  show(0);
+})();
+
 /* ---------------- photo galleries: filters + one shared lightbox (projects, sliding rows, product photos, studio) ---------------- */
 let lbOpen=()=>{};
 (function(){

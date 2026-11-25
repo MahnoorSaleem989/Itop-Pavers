@@ -241,6 +241,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {LIGHTBOX if 'data-gallery' in main else ''}
 {js_data}
 {chat_widget()}
+{sim_dialog()}
 <script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>
@@ -273,6 +274,29 @@ def live_section():
       <div class="lv-foot"><p>{e(L['note'])}</p><a class="btn btn-primary" href="#quote">Plan my space {ARROW}</a></div>
     </div>
   </section>'''
+
+def sim_dialog():
+    steps = []
+    for k, (key, q, kind, data) in enumerate(SIM):
+        if kind == 'choice':
+            body = ''.join(f'<label class="sim-o"><input type="radio" name="sim-{key}" value="{e(v)}"><span>{e(v)}</span></label>' for v in data)
+            body = f'<div class="sim-opts" role="radiogroup" aria-label="{e(q)}">{body}</div>'
+        elif kind == 'text':
+            body = f'<div class="field"><label class="vh" for="sim-{key}">{e(q)}</label><input id="sim-{key}" name="sim-{key}" autocomplete="address-level2" placeholder="{e(data)}"></div>'
+        else:
+            body = f'''<p class="sim-sub">{e(data)}</p>
+          <div class="field"><label for="sim-name">Full name <i>*</i></label><input id="sim-name" autocomplete="name"></div>
+          <div class="field"><label for="sim-email">Email <i>*</i></label><input id="sim-email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="sim-phone">Phone <i>*</i></label><input id="sim-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(904) 555-0100"></div>'''
+        steps.append(f'<fieldset class="sim-step" data-k="{key}" data-kind="{kind}"{"" if k == 0 else " hidden"}><legend>{e(q)}</legend>{body}<p class="sim-err" aria-live="polite"></p></fieldset>')
+    return f'''<dialog class="sim" id="sim" aria-labelledby="sim-h" data-hook="{e(QUOTE['webhook'])}">
+  <div class="sim-top"><p class="sim-k">Estimate simulator</p><h2 id="sim-h">Answer a few questions to get your free quote</h2>
+    <button type="button" class="sim-x" data-sim-x aria-label="Close">&times;</button>
+    <div class="sim-bar" aria-hidden="true"><i></i></div></div>
+  <form class="sim-body" id="simForm" novalidate>{''.join(steps)}</form>
+  <div class="sim-nav"><button type="button" class="sim-prev" id="simPrev">Back</button><span class="sim-n" id="simN"></span><button type="submit" form="simForm" class="btn btn-primary" id="simNext">Next {ic('i-right')}</button></div>
+  <p class="sim-foot">{ic('i-shield')}<span class="lic">Licensed &amp; insured Florida contractor </span>{BIZ['licence']} · <a href="{e(BIZ['google_reviews'])}" target="_blank" rel="noopener">Read our Google reviews</a></p>
+</dialog>'''
 
 def chat_widget():
     return f'''<div class="chat" id="chat" data-hook="{e(CHAT['webhook'])}" data-crm="{e(CHAT['crm_widget_id'])}">
@@ -438,7 +462,7 @@ def quote_form(h='h2'):
       <div class="quote-copy">
         {eyebrow('Free estimate')}
         <{h} class="display" id="quote-h">Let’s plan your outdoor space.</{h}>
-        <p class="lede">Four quick steps. We call you within one business day to book a free on-site visit and give you a detailed written estimate.</p>
+        <p class="lede">Prefer one question at a time? <button type="button" class="linkish" data-sim="">Try the estimate simulator</button>. Or use the four quick steps here. We call you within one business day to book a free on-site visit and give you a detailed written estimate.</p>
         <ul class="contact-list">
           <li>{ic('i-phone')}<a class="sel" href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a></li>
           <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
@@ -734,10 +758,18 @@ def p_home():
       <div class="loc-map"><iframe title="Map: {e(BIZ['name'])}, {e(ADDRESS_ONE_LINE)}" src="https://www.google.com/maps?q={q}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <a class="loc-card" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{ic('i-pin')}<span><b>{e(BIZ['name'])}</b><small>{e(BIZ['street'])}, {BIZ['city']}</small></span></a></div>
     </div></section>"""
+    simband = f"""<section class="simband" id="simulator" aria-labelledby="simb-h"><div class="wrap simband-in">
+      <div class="simband-copy">{eyebrow('Estimate simulator')}<h2 class="display h-md" id="simb-h">Get your free quote in about a minute.</h2>
+        <p class="lede">Six quick questions about your project. We call you back within one business day to book your free on-site estimate.</p></div>
+      <div class="simband-go"><p class="simband-q">What are you planning?</p>
+        <div class="simband-chips">{''.join(f'<button type="button" data-sim="{e(t)}">{e(t)}</button>' for t in SIM_BAND)}<button type="button" data-sim="">Something else</button></div>
+        <button type="button" class="btn btn-primary" data-sim="">Start the estimate simulator {ARROW}</button></div>
+    </div></section>"""
     main = f"""{hero}
   {trust_bar()}
   {intro}
   {brands}
+  {simband}
   {roomsec}
   {styles_explorer()}
   {ba}
