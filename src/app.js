@@ -156,7 +156,7 @@ if(qform){
   renderDesignBox();
   let qStep=1; const qBack=$('#qBack'), qNext=$('#qNext');
   const showStep=(n,focus)=>{qStep=n;$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==n);$$('#qsteps li').forEach((li,i)=>{li.className=i+1<n?'past':i+1===n?'on':'';});
-    qBack.hidden=n===1;qNext.innerHTML=n===4?'Request my estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
+    qBack.hidden=n===1;qNext.innerHTML=n===4?'Submit <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
     if(n===4)renderDesignBox();if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
   const setErr=(id,msg)=>{const el=$('#e-'+id);if(el)el.textContent=msg;const f=$('#f-'+id);if(f){if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');}return !msg;};
   const validate=n=>{const v=id=>$('#'+id).value.trim();
@@ -180,11 +180,13 @@ if(qform){
     const card=$('#qcard'), files=uplFiles();let thumb=upl.list.map((p,i)=>`<img src="${p.d}" alt="Your photo ${i+1}">`).join('');
     if(thumb)thumb=`<span class="done-ph">${thumb}</span>`;
     const sum=`<div class="done-sum"><b>${esc(type)}</b>${F.pavers?`<span>${esc(F.pavers)}</span>`:''}${thumb}</div>`;
-    const thanks=()=>{card.innerHTML=`<div class="done" aria-live="polite"><p class="eyebrow">Request received</p><h3>Thanks, ${esc(name)}.</h3><p>We’ll call you within one business day to book your free on-site visit.</p>${sum}</div>`;};
+    const thanks=()=>{card.removeAttribute('aria-busy');card.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(name)}!</h3><p>Your request has been submitted. Our team will get in touch with you soon.</p></div>`;card.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});};
     /* 1. CRM webhook set: post everything, photo included (TODO(client): webhook URL in site_data QUOTE) */
     const hook=$('#quote')&&$('#quote').dataset.hook;
-    if(hook){const fd=new FormData();Object.entries(F).forEach(([k,v])=>fd.append(k,v));fd.append('source',location.href);files.forEach(f=>fd.append('photos',f));
-      card.setAttribute('aria-busy','true');fetch(hook,{method:'POST',body:fd}).then(r=>{if(!r.ok)throw 0;thanks();}).catch(()=>fallback());return;}
+    if(hook){/* GoHighLevel inbound webhook: a simple form-encoded POST (no CORS preflight); the opaque reply is fine, a network failure falls back */
+      const parts=full.split(/\s+/),sp=new URLSearchParams({...F,full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),address1:F.address,postal_code:F.zip,message:body,source:location.href});
+      qNext.disabled=true;qNext.textContent='Sending…';card.setAttribute('aria-busy','true');
+      fetch(hook,{method:'POST',mode:'no-cors',body:sp}).then(thanks).catch(()=>fallback());return;}
     fallback();
     function fallback(){
       /* 2. no webhook yet: the visitor sends it from their own phone (share sheet carries the photo) or email app, so no lead is lost */

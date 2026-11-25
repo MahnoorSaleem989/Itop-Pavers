@@ -25,6 +25,7 @@ Context for Claude Code. Read README.md for structure and the build command.
 - **Estimate form 2026-11-24 (user):** 4 steps: 1 Contact (name, phone, email), 2 Address (address, ZIP), 3 Project (type, size), 4 Details (design, photos, timing, notes). Photo upload takes up to 8 photos (`UPL_MAX`, sessionStorage `itop-photos`, shared with the studio upload); webhook gets each as `photos`. Phones show only the active step label.
 - **Hero 2026-11-25 (user):** desktop = client's horizontal film (`assets/video_src/hero-client-2026-11-25.mp4`, 1676x942, 90 s; only the first 23 s used: from ~0:55 it shows interiors), `hero.mp4` 1600x900 30fps crf 24, full bleed behind the headline (framed-reel CSS removed). Phones keep the vertical reel `hero-sm.mp4` with `hero-poster-sm.webp` via `<picture>`.
 - Estimate form photo upload removed 2026-11-25 (user); the studio upload stays and its photos still go with the request.
+- **Estimate submit 2026-11-25 (user):** last step button = "Submit"; with `QUOTE["webhook"]` (GoHighLevel inbound webhook, user will supply) it POSTs form-encoded (no-cors; GHL keys first_name, last_name, full_name, phone, email, address1, postal_code, message + our fields) and shows a green tick "Our team will get in touch with you soon". Empty webhook = the old email/text send screen, so no lead is lost.
 - Tagline from the vehicle wrap: **"Build to last, design to impress."** (`TAGLINE`, also the schema slogan).
 
 ## Decisions already made with the client (don't revert without asking)
