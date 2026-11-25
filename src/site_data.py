@@ -477,7 +477,7 @@ CATALOGS = [('Tremron South catalogue', 'https://www.tremron.com/pdf/brochures/t
             ('All Tremron products and data sheets', 'https://www.tremron.com/products', 'tremron.com'),
             ('Belgard pavers', 'https://www.belgard.com/', 'belgard.com')]
 # Estimate form: set webhook to the CRM form endpoint to receive the request and the backyard photo directly.
-QUOTE = dict(webhook='')   # TODO(client): GoHighLevel inbound webhook URL. When set, the last step is Submit + green tick; empty = visitor sends by email/text
+QUOTE = dict(webhook='https://services.leadconnectorhq.com/hooks/KRbOWHMF1Gbh8h7CXBfg/webhook-trigger/14495594-ae07-4d94-891b-9d27d8c60f8d')   # TODO(client): GoHighLevel inbound webhook URL. When set, the last step is Submit + green tick; empty = visitor sends by email/text
 OWNER_PHOTO = 'fabio'  # user 2026-11-21: show Fabio again (Manager)
 OWNER_PHOTO_OLD = ''           # TODO(client): new photo of Fabio (no sunglasses): put it in assets/photos and set the name, e.g. 'fabio-new'
 
