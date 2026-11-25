@@ -289,7 +289,7 @@ def sim_dialog():
           <div class="field"><label for="sim-email">Email <i>*</i></label><input id="sim-email" type="email" autocomplete="email"></div>
           <div class="field"><label for="sim-phone">Phone <i>*</i></label><input id="sim-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(904) 555-0100"></div>'''
         steps.append(f'<fieldset class="sim-step" data-k="{key}" data-kind="{kind}"{"" if k == 0 else " hidden"}><legend>{e(q)}</legend>{body}<p class="sim-err" aria-live="polite"></p></fieldset>')
-    return f'''<dialog class="sim" id="sim" aria-labelledby="sim-h" data-hook="{e(QUOTE['webhook'])}">
+    return f'''<dialog class="sim" id="sim" aria-labelledby="sim-h" data-hook="{e(SIM_WEBHOOK)}">
   <div class="sim-top"><p class="sim-k">Estimate simulator</p><h2 id="sim-h">Answer a few questions to get your free quote</h2>
     <button type="button" class="sim-x" data-sim-x aria-label="Close">&times;</button>
     <div class="sim-bar" aria-hidden="true"><i></i></div></div>

@@ -499,7 +499,8 @@ FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/flipbook/south_har
 BRANDS = [('Tremron', '/img/brands/tremron.png', '/styles/'), ('Belgard', '/img/brands/belgard.svg', '/styles/#belgard')]
 
 # Estimate simulator (2026-11-25, user: "include this quote simulator on the site"): one question per screen in a pop-up,
-# opened from the home band (#simulator) or any [data-sim] button; posts to QUOTE['webhook'] with form="Estimate simulator".
+# opened from the home band (#simulator) or any [data-sim] button; posts to SIM_WEBHOOK (its own workflow) with form="Estimate simulator".
+SIM_WEBHOOK = ''   # TODO(user): GoHighLevel inbound webhook for the simulator (separate from QUOTE['webhook']); empty = email/call fallback
 SIM = [
     ('project', 'What are you planning?', 'choice', QUOTE_TYPES),
     ('size', 'About how big is the area?', 'choice', ['Under 300 sq ft', '300 to 600 sq ft', '600 to 1,000 sq ft', 'Over 1,000 sq ft', 'Not sure']),
