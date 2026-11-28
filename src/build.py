@@ -538,16 +538,25 @@ def styles_explorer(h='h2', hid='sx-h'):
     return f"""<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('Play with your project')}<{h} class="display" id="{hid}">Design your space in 3D.</{h}>
-        <p class="lede">Choose a space, a paver, a colour and a pattern. See it laid full size in a finished backyard, then add the design to your free estimate.</p></div>
-      <div class="sx">
+        <p class="lede">Choose a space, a paver, a colour and a pattern. See it laid full size in a finished backyard, or on a photo of your own home, then add the design to your free estimate.</p></div>
+      <div class="sx mhome">
         <div class="sx-main">
-          <div class="sx-stage m3d" id="labStage">
+          <div class="sx-stage mhome" id="labStage">
             <img class="lab-poster" src="/assets/lab-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
             <canvas id="labCanvas" data-3d aria-label="3D view of the chosen space laid with the selected pavers. Drag to look around."></canvas>
             <canvas id="sxPat" class="sx-patc" aria-hidden="true"></canvas>
             <figure class="sx-tex"><img id="sxTex" src="{tex(c0['id'], col0[0])}" alt="{e(c0['name'])} pavers in {e(col0[1])}, close-up" decoding="async" loading="lazy"></figure>
+            <div class="sx-home" id="sxHome" data-samples="{e(json.dumps([dict(id=i, label=l, src=f'/assets/{f}.webp', q=q, w=w, d=d, credit=cr) for i, l, f, q, w, d, cr in HOME_SAMPLES]))}">
+              <canvas id="homeCv" aria-label="Your photo with the chosen pavers laid in the marked area"></canvas>
+              <svg class="hm-ol" id="homeOl" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><polygon points="" /></svg>
+              {''.join(f'<button type="button" class="hm-h" data-i="{k}" aria-label="Move corner {k + 1}"></button>' for k in range(4))}
+              <div class="hm-split" id="homeSplit" hidden><span>Before</span><i></i><span>After</span></div>
+              <p class="hm-tip" id="homeTip" hidden>Drag the corners to the edges of the area</p>
+              <p class="hm-credit" id="homeCredit"></p>
+              <div class="hm-load" id="homeLoad" hidden>Laying your pavers…</div>
+            </div>
             <div class="lab-dims" id="labDims" aria-hidden="true"><span data-d="w"></span><span data-d="d"></span></div>
-            <div class="sx-view" role="group" aria-label="Preview"><button type="button" data-sxv="3d" aria-pressed="true">3D yard</button><button type="button" data-sxv="pat" aria-pressed="false">Pattern</button><button type="button" data-sxv="photo" aria-pressed="false">Close-up</button></div>
+            <div class="sx-view" role="group" aria-label="Preview"><button type="button" data-sxv="home" aria-pressed="true">On my home</button><button type="button" data-sxv="3d" aria-pressed="false">3D yard</button><button type="button" data-sxv="pat" aria-pressed="false">Pattern</button><button type="button" data-sxv="photo" aria-pressed="false">Close-up</button></div>
             <div class="lab-hud" aria-live="polite"><b id="labName">{e(c0['name'])} · {e(col0[1])}</b><span id="labSpec">{e(PAT_NAMES[c0['pats'][0]])}</span></div>
             <div class="lab-cams" role="group" aria-label="Camera">{seg([('angle', 'Overview'), ('eye', 'Eye level'), ('close', 'Close-up')], 'angle')}</div>
             <div class="lab-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button></div>
@@ -558,6 +567,17 @@ def styles_explorer(h='h2', hid='sx-h'):
             <div class="lc"><span class="lc-l">Finish</span><div class="seg2" data-k="finish">{seg([('natural', 'Natural'), ('sealed', 'Sealed')], 'natural')}</div></div>
             <div class="lc"><span class="lc-l">Joint sand</span><div class="seg2" data-k="sand">{seg([('tan', 'Tan'), ('grey', 'Grey'), ('charcoal', 'Charcoal')], 'tan')}</div></div>
             <button type="button" class="lc-relay" id="labRelay">{ic('i-right')}Lay it again</button>
+          </div>
+          <div class="home-ctrl" id="homeCtrl">
+            <div class="hc-row">
+              <label class="btn btn-primary hc-up" for="homeFile">{ic('i-camera')}Use a photo of my home</label><input type="file" id="homeFile" accept="image/*" class="upl-in">
+              <div class="hc-samples" role="group" aria-label="Sample photos"><span>or try</span>{''.join(f'<button type="button" data-hs="{i}" aria-pressed="false">{e(l)}</button>' for i, l, *_ in HOME_SAMPLES)}</div>
+            </div>
+            <div class="hc-row hc-tools">
+              <div class="hc-size"><span class="lc-l">Area size</span><label><input type="number" id="homeW" min="4" max="200" step="1" inputmode="numeric" aria-label="Width in feet"> ft</label><b>&times;</b><label><input type="number" id="homeD" min="4" max="200" step="1" inputmode="numeric" aria-label="Depth in feet"> ft</label></div>
+              <div class="hc-btns"><button type="button" id="homeEdit" aria-pressed="true">{ic('i-drag')}Edit area</button><button type="button" id="homeCmp" aria-pressed="false">Before / after</button><button type="button" id="homeSave">{ic('i-arrow')}Save<span class="hc-x"> image</span></button></div>
+            </div>
+            <p class="hc-note">Pavers are drawn to scale from the real Tremron product photo, with your photo’s own light and shade. Your photo stays on your device unless you add it to your estimate.</p>
           </div>
           <div class="sx-real" id="sxReal"></div>
         </div>

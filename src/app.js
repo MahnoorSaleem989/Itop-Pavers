@@ -201,6 +201,110 @@ if(qform){
   qform.addEventListener('change',e=>{if(e.target.name==='type')setErr('type','');if(e.target.name==='time')setErr('time','');});
 }
 
+/* ---------------- "On my home": lay the chosen pavers into a photo of the visitor's own space ----------------
+   The area is a 4-corner quad on the photo; a homography maps every pixel inside it to the paver field, which is
+   drawn to real scale (feet) by paveDraw from the Tremron photo patches. WebGL does the warp with mipmaps, carries the
+   photo's own light and shade onto the pavers, and shows a before/after split. */
+(function home(){
+  const box=$('#sxHome'),stage=$('.sx-stage');if(!box||!stage)return;
+  const cv=$('#homeCv'),ol=$('#homeOl polygon'),hs=$$('.hm-h'),split=$('#homeSplit'),tip=$('#homeTip'),credit=$('#homeCredit'),load=$('#homeLoad');
+  const W_=$('#homeW'),D_=$('#homeD'),bEdit=$('#homeEdit'),bCmp=$('#homeCmp'),bSave=$('#homeSave'),file=$('#homeFile'),sBtns=$$('[data-hs]');
+  const SAMPLES=JSON.parse(box.dataset.samples||'[]');
+  const S={img:null,q:null,w:20,d:20,sample:null,edit:true,cmp:false,sp:.5,look:null,gl:null,dirtyTex:true,started:false};
+  let gl=null,prog=null,tex={},U={},raf=0;
+  const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+  const FS=`precision highp float;varying vec2 v;uniform sampler2D tP,tB,tV;uniform mat3 Hi;uniform float sp,lm,lg,cmp;
+    void main(){vec4 ph=texture2D(tP,v);vec3 q=Hi*vec3(v,1.);vec2 s=q.xy/q.z;
+      if(cmp>.5&&v.x>sp){gl_FragColor=ph;return;}
+      if(q.z<=0.||s.x<0.||s.y<0.||s.x>1.||s.y>1.){float o=max(max(-s.x,s.x-1.),max(-s.y,s.y-1.));gl_FragColor=vec4(ph.rgb*(q.z>0.?1.-.2*(1.-smoothstep(0.,.022,o)):1.),1.);return;}
+      vec3 pv=texture2D(tV,s).rgb;vec3 bl=texture2D(tB,v).rgb;float L=dot(bl,vec3(.299,.587,.114));
+      float f=clamp(pow(L/max(lm,.02),.8),.38,1.3);f=mix(1.,f,.55);float ex=clamp(lg/.5,.82,1.1);
+      vec3 col=pv*f*ex;float e=min(min(s.x,1.-s.x),min(s.y,1.-s.y));float a=smoothstep(0.,.0025,e);
+      col*=mix(.78,1.,smoothstep(0.,.012,e));
+      gl_FragColor=vec4(mix(ph.rgb,col,a),1.);}`;
+  function initGL(){if(gl)return true;gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false,premultipliedAlpha:false});if(!gl)return false;
+    const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;};
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    ['tP','tB','tV','Hi','sp','lm','lg','cmp'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));gl.uniform1i(U.tP,0);gl.uniform1i(U.tB,1);gl.uniform1i(U.tV,2);
+    U.aniso=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');return true;}
+  function upTex(unit,src,mip){gl.activeTexture(gl.TEXTURE0+unit);const t=tex[unit]||(tex[unit]=gl.createTexture());gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    if(mip){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      if(U.aniso)gl.texParameterf(gl.TEXTURE_2D,U.aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(U.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));}
+    else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
+  /* square -> quad homography (Heckbert), returned inverted as a column-major mat3 */
+  function hInv(q){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1||1e-9;
+    const g=(dx3*dy2-dx2*dy3)/den,h=(dx1*dy3-dx3*dy1)/den,a=x1-x0+g*x1,b=x3-x0+h*x3,c=x0,d=y1-y0+g*y1,e=y3-y0+h*y3,f=y0;
+    const A=e-f*h,B=c*h-b,C=b*f-c*e,D=f*g-d,E=a-c*g,F=c*d-a*f,G=d*h-e*g,Hh=b*g-a*h,I=a*e-b*d;
+    return new Float32Array([A,D,G,B,E,Hh,C,F,I]);}
+  /* photo + a soft-blurred copy (light and shade without detail) + mean brightness */
+  function setPhoto(im){const IW=im.naturalWidth||im.width,IH=im.naturalHeight||im.height,maxA=innerWidth<700?1.34:2.2;let sx=0,sw=IW;
+    /* very wide photos are cropped around the paved area (phones get 4:3 so the picture is not a thin strip) */
+    if(IW/IH>maxA&&S.q){sw=IH*maxA;const cx=clamp(S.q.reduce((t,p)=>t+clamp(p[0],0,1),0)/4,0,1)*IW;sx=clamp(cx-sw/2,0,IW-sw);S.q=S.q.map(([x,y])=>[(x*IW-sx)/sw,y]);}
+    const k=Math.min(1,1600/Math.max(sw,IH)),w=Math.round(sw*k),h=Math.round(IH*k);
+    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,sx,0,sw,IH,0,0,w,h);
+    const b=document.createElement('canvas');b.width=Math.max(8,Math.round(w/30));b.height=Math.max(8,Math.round(h/30));const bg=b.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(c,0,0,b.width,b.height);
+    const d=bg.getImageData(0,0,b.width,b.height).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];
+    S.img={c,b,w,h,lg:t/(d.length/4)/255};stage.style.aspectRatio=`${w}/${h}`;S.look=null;upPhoto();}
+  function upPhoto(){if(!S.img||!initGL())return;upTex(0,S.img.c,false);upTex(1,S.img.b,false);S.lmDirty=true;draw();}
+  /* mean brightness inside the quad, from the blurred copy */
+  function regionLum(){const {b}=S.img,g=b.getContext('2d'),d=g.getImageData(0,0,b.width,b.height).data,H=hInv(S.q);let t=0,n=0;
+    for(let y=0;y<b.height;y++)for(let x=0;x<b.width;x++){const u=(x+.5)/b.width,v=(y+.5)/b.height,z=H[2]*u+H[5]*v+H[8],s=(H[0]*u+H[3]*v+H[6])/z,r=(H[1]*u+H[4]*v+H[7])/z;
+      if(z>0&&s>=0&&s<=1&&r>=0&&r<=1){const i=(y*b.width+x)*4;t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++;}}
+    return n?t/n/255:.5;}
+  /* the paver field at real scale, stretched into a power-of-two texture so it can be mipmapped */
+  function paverTex(){const L=S.look;if(!L||!initGL())return;const maxT=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),innerWidth<700?2048:4096);
+    const wi=S.w*12,di=S.d*12,sc=Math.min(maxT/wi,maxT/di,10),pw=Math.max(64,Math.round(wi*sc)),ph=Math.max(64,Math.round(di*sc));
+    const c=document.createElement('canvas');paveDraw(c,{w:pw,h:ph,kind:L.kind,units:L.c.units,pal:L.pal,patch:L.patch,pin:L.pin,surface:L.c.surface,span:wi,border:{pal:L.bpal,patch:L.bpatch,pin:L.bpin,depth:Math.min(8,wi/6,di/6)}});
+    const P=document.createElement('canvas');P.width=P.height=maxT;const pg=P.getContext('2d');pg.imageSmoothingQuality='high';pg.drawImage(c,0,0,maxT,maxT);
+    upTex(2,P,true);S.dirtyTex=false;}
+  function place(){const r=cv.getBoundingClientRect();if(!S.q)return;ol.setAttribute('points',S.q.map(p=>p.join(',')).join(' '));
+    hs.forEach((h,i)=>{h.style.left=(S.q[i][0]*100)+'%';h.style.top=(S.q[i][1]*100)+'%';});
+    split.style.left=(S.sp*100)+'%';box.classList.toggle('editing',S.edit);split.hidden=!S.cmp;}
+  function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!gl||!S.img||!S.q)return;place();
+    const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,w,h);
+    if(S.dirtyTex)paverTex();if(S.lmDirty){S.lm=regionLum();S.lmDirty=false;}
+    const rdy=!!tex[2]&&!S.dirtyTex;gl.uniformMatrix3fv(U.Hi,false,hInv(S.q));gl.uniform1f(U.sp,rdy?S.sp:-1);gl.uniform1f(U.cmp,S.cmp||!rdy?1:0);gl.uniform1f(U.lm,S.lm||.5);gl.uniform1f(U.lg,S.img.lg);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);load.hidden=rdy;});}
+  const setSize=(w,d)=>{S.w=clamp(+w||20,4,200);S.d=clamp(+d||20,4,200);W_.value=S.w;D_.value=S.d;S.dirtyTex=true;draw();};
+  function useSample(id){const s=SAMPLES.find(x=>x.id===id)||SAMPLES[0];if(!s)return;S.sample=s.id;sBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.hs===s.id));
+    load.hidden=false;const im=new Image();im.decoding='async';im.onload=()=>{S.q=s.q.map(p=>p.slice());setSize(s.w,s.d);S.edit=false;bEdit.setAttribute('aria-pressed','false');credit.textContent=s.credit;setPhoto(im);};im.src=s.src;}
+  function useFile(f){if(!f||!/^image\//.test(f.type))return;load.hidden=false;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{
+      S.sample=null;sBtns.forEach(b=>b.setAttribute('aria-pressed','false'));S.q=[[.22,.55],[.78,.55],[.97,.96],[.03,.96]];S.edit=true;bEdit.setAttribute('aria-pressed','true');
+      credit.textContent='';showTip();setPhoto(im);};im.src=fr.result;};fr.readAsDataURL(f);
+    try{uplAdd([f]);}catch(_){}}
+  const start=()=>{if(S.started)return;S.started=true;const sp=(design&&design.space&&design.space.id)||'patio';useSample({driveway:'driveway',pool:'pool'}[sp]||'yard');};
+  /* the studio hands over every change of paver, colour, pattern and border */
+  window.itopHome={set(L){S.look=L;S.dirtyTex=true;if(stage.classList.contains('mhome'))draw();},show(){start();if(!S.look&&window.itopSx)window.itopSx.render();draw();},space(id){if(S.sample&&!S.img?.user){const m={driveway:'driveway',pool:'pool'}[id]||'yard';if(m!==S.sample)useSample(m);}}};
+  if(window.itopHomePending){S.look=window.itopHomePending;}
+  /* default view: start when the studio comes near the screen */
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&stage.classList.contains('mhome')){io.disconnect();window.itopHome.show();}},{rootMargin:'300px 0px'});io.observe(stage);}else if(stage.classList.contains('mhome'))window.itopHome.show();
+  /* corner handles: pointer drag (handles opt out of scrolling; the photo itself still scrolls the page) */
+  hs.forEach(h=>h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);const i=+h.dataset.i;tip.hidden=true;
+    const mv=ev=>{const r=cv.getBoundingClientRect();S.q[i]=[clamp((ev.clientX-r.left)/r.width,0,1),clamp((ev.clientY-r.top)/r.height,0,1)];S.lmDirty=true;draw();};
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);}));
+  hs.forEach(h=>h.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const i=+h.dataset.i;
+    S.q[i]=[clamp(S.q[i][0]+d[0]*.01,0,1),clamp(S.q[i][1]+d[1]*.01,0,1)];S.lmDirty=true;draw();}));
+  split.addEventListener('pointerdown',e=>{e.preventDefault();split.setPointerCapture(e.pointerId);const mv=ev=>{const r=cv.getBoundingClientRect();S.sp=clamp((ev.clientX-r.left)/r.width,0,1);draw();};
+    const up=()=>{split.removeEventListener('pointermove',mv);split.removeEventListener('pointerup',up);};split.addEventListener('pointermove',mv);split.addEventListener('pointerup',up);});
+  let tipT;const showTip=()=>{tip.hidden=false;clearTimeout(tipT);tipT=setTimeout(()=>tip.hidden=true,5000);};
+  bEdit.addEventListener('click',()=>{S.edit=!S.edit;bEdit.setAttribute('aria-pressed',S.edit);if(S.edit)showTip();draw();});
+  bCmp.addEventListener('click',()=>{S.cmp=!S.cmp;bCmp.setAttribute('aria-pressed',S.cmp);if(S.cmp){S.sp=.5;S.edit=false;bEdit.setAttribute('aria-pressed','false');}draw();});
+  bSave.addEventListener('click',()=>{if(!gl)return;const e0=S.edit,c0=S.cmp;S.edit=false;S.cmp=false;place();
+    gl.uniform1f(U.cmp,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-itop-paver-design.jpg';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);S.edit=e0;S.cmp=c0;draw();},'image/jpeg',.9);});
+  sBtns.forEach(b=>b.addEventListener('click',()=>useSample(b.dataset.hs)));
+  file.addEventListener('change',e=>{useFile(e.target.files[0]);e.target.value='';});
+  [W_,D_].forEach(i=>i.addEventListener('change',()=>setSize(W_.value,D_.value)));
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(stage.classList.contains('mhome'))draw();},150);});
+})();
+
 /* ---------------- estimate simulator: one question per screen in a <dialog>, posts to the CRM webhook ---------------- */
 (function sim(){
   const dlg=$('#sim');if(!dlg)return;
@@ -370,7 +474,7 @@ let _noise=null;function noiseTile(){if(_noise)return _noise;const c=document.cr
   for(let i=0;i<d.data.length;i+=4){const v=128+(Math.random()-.5)*90;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}g.putImageData(d,0,0);return _noise=c;}
 /* draw a pattern: o={kind,units,pal,patch,pin,surface,span (inches across),border:{pal,patch,pin,depth}|null}; each paver is cut from the real photo patches */
 function paveDraw(cv,o){
-  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,2);
+  const w=o.w||cv.clientWidth,h=o.h||cv.clientHeight;if(!w||!h)return;const dpr=o.w?1:Math.min(devicePixelRatio||1,2);
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
   const k=w/o.span,W=w/k,H=h/k,joint=Math.max(.9,k*.22),pillow=isPillow(o.surface),rad=pillow?Math.min(k*.7,5):Math.min(k*.18,1.6);
   g.fillStyle='#6f675d';g.fillRect(0,0,w,h);
@@ -426,8 +530,9 @@ if(sxColls&&design){
       if(stage.classList.contains('mpat'))paveDraw(sxPat,{kind:design.pat,units:c.units,pal,patch,pin,surface:c.surface,span:paveSpan(c),border:{pal:bpal,patch:bpatch,pin:bpin,depth:8}});
       sxPats.querySelectorAll('.sx-p canvas').forEach(cv=>paveDraw(cv,{kind:cv.parentNode.dataset.k,units:c.units,pal,patch,pin,surface:c.surface,span:paveSpan(c,true),border:null}));
       const lo={coll:c,colName:design.color[1],pal,bpal,kind:design.pat,bMatch:!bt,bSurf:bc?bc.surface:c.surface,patch:patch?fP:null,bpatch:bpatch?bP:null,pin,bpin,space:design.space.id};
-      if(labApi.set)labApi.set(lo);else labApi.pending=lo;});};
-  let patsFor=null;
+      const hl={c,kind:design.pat,pal,bpal,patch,bpatch:bpatch||patch,pin,bpin};if(window.itopHome)window.itopHome.set(hl);else window.itopHomePending=hl;
+      try{if(labApi.set)labApi.set(lo);else labApi.pending=lo;}catch(err){labApi.pending=lo;console.warn('3D studio',err);}});};
+  let patsFor=null,rendered=false;
   const moreColls=$('#sxMoreColls');
   function openColls(v){if(!moreColls)return;sxColls.classList.toggle('open',v);moreColls.setAttribute('aria-expanded',v);moreColls.textContent=v?'Show fewer collections':`Show all ${COLLS.length} collections`;}
   if(moreColls){moreColls.addEventListener('click',()=>openColls(!sxColls.classList.contains('open')));}
@@ -448,7 +553,7 @@ if(sxColls&&design){
     const bt=b=>b.tex?texSrc(b.tex[0],b.tex[1],1):texSrc(c.id,col[0],1);
     sxBordEl.innerHTML=BORD.map(b=>`<button type="button" class="sx-c" role="radio" aria-checked="${b===design.border}" tabindex="${b===design.border?0:-1}" aria-label="${b.name} border" title="${b.name}"><img src="${bt(b)}" alt=""><i>${b.name}</i></button>`).join('');
     $('#sxBordName').textContent=design.border.name;$('#sumText').textContent=designText();
-    drawPatterns();saveDesign();renderDesignBox();
+    drawPatterns();saveDesign();renderDesignBox();rendered=true;
   };
   const setColl=i=>{const c=COLLS[i];if(c===design.coll)return;design.coll=c;design.color=c.c.find(x=>x[1]===design.color[1])||c.c[0];if(!c.pats.includes(design.pat))design.pat=c.pats[0];render();};
   const setCol=i=>{design.color=design.coll.c[i];render();}, setBord=i=>{design.border=BORD[i];render();}, setPat=i=>{design.pat=design.coll.pats[i];render();};
@@ -460,8 +565,10 @@ if(sxColls&&design){
   sxBordEl.addEventListener('click',e=>{const b=e.target.closest('.sx-c');if(b)setBord([...sxBordEl.children].indexOf(b));});
   radioKeys(sxColls,'.sx-coll',(i,b)=>setColl(+b.dataset.i));radioKeys(sxSw,'.sx-c',setCol);radioKeys(sxPats,'.sx-p',setPat);radioKeys(sxBordEl,'.sx-c',setBord);
   $$('[data-sxv]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.sxv;$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    stage.classList.toggle('m3d',v==='3d');stage.classList.toggle('mpat',v==='pat');if(v==='pat')drawPatterns();labApi.kick&&labApi.kick();}));
+    stage.classList.toggle('m3d',v==='3d');stage.classList.toggle('mpat',v==='pat');stage.classList.toggle('mhome',v==='home');if(v!=='home')stage.style.aspectRatio='';
+    $('.sx').classList.toggle('mhome',v==='home');if(v==='pat')drawPatterns();if(v==='home'&&window.itopHome)window.itopHome.show();labApi.kick&&labApi.kick();}));
   $('#useDesign').addEventListener('click',e=>{design.used=true;selectType(design.space.type);saveDesign();renderDesignBox();if(qform){e.preventDefault();e.stopPropagation();goTo($('#qcard'),'input,textarea');}});
+  window.itopSx={render:()=>{if(!rendered)render();}};
   /* draw when the section comes near, and again on resize */
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();render();}},{rootMargin:'500px 0px'});io.observe(stage);}else render();
   let sxT;addEventListener('resize',()=>{clearTimeout(sxT);sxT=setTimeout(drawPatterns,180);});
