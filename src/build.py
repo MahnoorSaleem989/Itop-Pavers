@@ -537,8 +537,8 @@ def styles_explorer(h='h2', hid='sx-h'):
     cats = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{ic("i-doc" if k == "PDF" else "i-ext")}<span><b>{e(t)}</b><small>{e(k)}</small></span></a>' for t, u, k in CATALOGS)
     return f"""<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
-      <div class="sec-intro center">{eyebrow('Play with your project')}<{h} class="display" id="{hid}">Design your space in 3D.</{h}>
-        <p class="lede">Choose a space, a paver, a colour and a pattern. See it laid full size in a finished backyard, or on a photo of your own home, then add the design to your free estimate.</p></div>
+      <div class="sec-intro center">{eyebrow('Play with your project')}<{h} class="display" id="{hid}">See it on your own home.</{h}>
+        <p class="lede">Upload a photo of your driveway, patio or yard and watch real Tremron pavers laid into it, to scale, in your own light. Or walk a finished backyard in 3D. Then add the design to your free estimate.</p></div>
       <div class="sx mhome">
         <div class="sx-main">
           <div class="sx-stage mhome" id="labStage">
@@ -712,7 +712,7 @@ def p_home():
       <h1 class="hero-tag" id="h1">{ic('i-pin')}<span>{e(H['kw'])}</span></h1>
       <p class="display hero-h">{e(H['h1'])}</p>
       <p class="hero-sub">{e(H['lede'])}</p>
-      <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#studio">{ic('i-cube')}Play with your project</a></div>
+      <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#studio">{ic('i-camera')}See it on your home</a></div>
     </div>
     <button type="button" class="hero-vctl" id="heroVctl" aria-label="Pause background video" hidden>{ic('i-pause', 'vp-pause')}{ic('i-play', 'vp-play')}</button>
   </section>"""
