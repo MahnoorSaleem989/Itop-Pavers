@@ -213,13 +213,15 @@ if(qform){
   const S={img:null,q:null,w:20,d:20,sample:null,edit:true,cmp:false,sp:.5,look:null,gl:null,dirtyTex:true,started:false};
   let gl=null,prog=null,tex={},U={},raf=0;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-  const FS=`precision highp float;varying vec2 v;uniform sampler2D tP,tB,tV;uniform mat3 Hi;uniform float sp,lm,lg,cmp;
+  const FS=`precision highp float;varying vec2 v;uniform sampler2D tP,tB,tV;uniform mat3 Hi;uniform float sp,lm,lg,cmp,th;uniform vec3 sky;
     void main(){vec4 ph=texture2D(tP,v);vec3 q=Hi*vec3(v,1.);vec2 s=q.xy/q.z;
       if(cmp>.5&&v.x>sp){gl_FragColor=ph;return;}
-      if(q.z<=0.||s.x<0.||s.y<0.||s.x>1.||s.y>1.){float o=max(max(-s.x,s.x-1.),max(-s.y,s.y-1.));gl_FragColor=vec4(ph.rgb*(q.z>0.?1.-.2*(1.-smoothstep(0.,.022,o)):1.),1.);return;}
+      if(q.z<=0.||s.x<0.||s.y<0.||s.x>1.||s.y>1.){
+        if(q.z>0.&&s.y>1.&&s.y<1.+th&&s.x>0.&&s.x<1.){vec3 e=texture2D(tV,vec2(s.x,.995)).rgb;float k=(s.y-1.)/th;gl_FragColor=vec4(e*mix(.62,.42,k)*clamp(lg/.5,.82,1.1),1.);return;}
+        float o=max(max(-s.x,s.x-1.),max(-s.y,s.y-1.-th));gl_FragColor=vec4(ph.rgb*(q.z>0.?1.-.24*(1.-smoothstep(0.,.024,o)):1.),1.);return;}
       vec3 pv=texture2D(tV,s).rgb;vec3 bl=texture2D(tB,v).rgb;float L=dot(bl,vec3(.299,.587,.114));
       float f=clamp(pow(L/max(lm,.02),.8),.38,1.3);f=mix(1.,f,.55);float ex=clamp(lg/.5,.82,1.1);
-      vec3 col=pv*f*ex;float e=min(min(s.x,1.-s.x),min(s.y,1.-s.y));float a=smoothstep(0.,.0025,e);
+      vec3 col=pv*f*ex;col=mix(col,sky,.16*pow(1.-s.y,2.2));float e=min(min(s.x,1.-s.x),min(s.y,1.-s.y));float a=smoothstep(0.,.0025,e);
       col*=mix(.78,1.,smoothstep(0.,.012,e));
       gl_FragColor=vec4(mix(ph.rgb,col,a),1.);}`;
   function initGL(){if(gl)return true;gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false,premultipliedAlpha:false});if(!gl)return false;
@@ -227,7 +229,7 @@ if(qform){
     prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
     const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     const a=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    ['tP','tB','tV','Hi','sp','lm','lg','cmp'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));gl.uniform1i(U.tP,0);gl.uniform1i(U.tB,1);gl.uniform1i(U.tV,2);
+    ['tP','tB','tV','Hi','sp','lm','lg','cmp','th','sky'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));gl.uniform1i(U.tP,0);gl.uniform1i(U.tB,1);gl.uniform1i(U.tV,2);
     U.aniso=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');return true;}
   function upTex(unit,src,mip){gl.activeTexture(gl.TEXTURE0+unit);const t=tex[unit]||(tex[unit]=gl.createTexture());gl.bindTexture(gl.TEXTURE_2D,t);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
@@ -249,7 +251,8 @@ if(qform){
     const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,sx,0,sw,IH,0,0,w,h);
     const b=document.createElement('canvas');b.width=Math.max(8,Math.round(w/30));b.height=Math.max(8,Math.round(h/30));const bg=b.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(c,0,0,b.width,b.height);
     const d=bg.getImageData(0,0,b.width,b.height).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];
-    S.img={c,b,w,h,lg:t/(d.length/4)/255};stage.style.aspectRatio=`${w}/${h}`;S.look=null;upPhoto();}
+    let sr=0,sg=0,sb=0,sn=0;for(let y=0;y<Math.max(1,b.height/5|0);y++)for(let x=0;x<b.width;x++){const i=(y*b.width+x)*4;sr+=d[i];sg+=d[i+1];sb+=d[i+2];sn++;}
+    S.img={c,b,w,h,lg:t/(d.length/4)/255,sky:new Float32Array([sr/sn/255,sg/sn/255,sb/sn/255])};stage.style.aspectRatio=`${w}/${h}`;S.look=null;upPhoto();}
   function upPhoto(){if(!S.img||!initGL())return;upTex(0,S.img.c,false);upTex(1,S.img.b,false);S.lmDirty=true;draw();}
   /* mean brightness inside the quad, from the blurred copy */
   function regionLum(){const {b}=S.img,g=b.getContext('2d'),d=g.getImageData(0,0,b.width,b.height).data,H=hInv(S.q);let t=0,n=0;
@@ -259,7 +262,7 @@ if(qform){
   /* the paver field at real scale, stretched into a power-of-two texture so it can be mipmapped */
   function paverTex(){const L=S.look;if(!L||!initGL())return;const maxT=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),innerWidth<700?2048:4096);
     const wi=S.w*12,di=S.d*12,sc=Math.min(maxT/wi,maxT/di,10),pw=Math.max(64,Math.round(wi*sc)),ph=Math.max(64,Math.round(di*sc));
-    const c=document.createElement('canvas');paveDraw(c,{w:pw,h:ph,kind:L.kind,units:L.c.units,pal:L.pal,patch:L.patch,pin:L.pin,surface:L.c.surface,span:wi,border:{pal:L.bpal,patch:L.bpatch,pin:L.bpin,depth:Math.min(8,wi/6,di/6)}});
+    const c=document.createElement('canvas');paveDraw(c,{w:pw,h:ph,kind:L.kind,units:L.c.units,pal:L.pal,patch:L.patch,pin:L.pin,surface:L.c.surface,span:wi,hq:true,border:{pal:L.bpal,patch:L.bpatch,pin:L.bpin,depth:Math.min(8,wi/6,di/6)}});
     const P=document.createElement('canvas');P.width=P.height=maxT;const pg=P.getContext('2d');pg.imageSmoothingQuality='high';pg.drawImage(c,0,0,maxT,maxT);
     upTex(2,P,true);S.dirtyTex=false;}
   function place(){const r=cv.getBoundingClientRect();if(!S.q)return;ol.setAttribute('points',S.q.map(p=>p.join(',')).join(' '));
@@ -269,7 +272,7 @@ if(qform){
     const dpr=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect(),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(!w||!h)return;
     if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,w,h);
     if(S.dirtyTex)paverTex();if(S.lmDirty){S.lm=regionLum();S.lmDirty=false;}
-    const rdy=!!tex[2]&&!S.dirtyTex;gl.uniformMatrix3fv(U.Hi,false,hInv(S.q));gl.uniform1f(U.sp,rdy?S.sp:-1);gl.uniform1f(U.cmp,S.cmp||!rdy?1:0);gl.uniform1f(U.lm,S.lm||.5);gl.uniform1f(U.lg,S.img.lg);
+    const rdy=!!tex[2]&&!S.dirtyTex;gl.uniformMatrix3fv(U.Hi,false,hInv(S.q));gl.uniform1f(U.sp,rdy?S.sp:-1);gl.uniform1f(U.cmp,S.cmp||!rdy?1:0);gl.uniform1f(U.lm,S.lm||.5);gl.uniform1f(U.lg,S.img.lg);gl.uniform1f(U.th,2.6/(S.d*12));gl.uniform3fv(U.sky,S.img.sky);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);load.hidden=rdy;});}
   const setSize=(w,d)=>{S.w=clamp(+w||20,4,200);S.d=clamp(+d||20,4,200);W_.value=S.w;D_.value=S.d;S.dirtyTex=true;draw();};
   function useSample(id){const s=SAMPLES.find(x=>x.id===id)||SAMPLES[0];if(!s)return;S.sample=s.id;sBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.hs===s.id));
@@ -477,20 +480,22 @@ function paveDraw(cv,o){
   const w=o.w||cv.clientWidth,h=o.h||cv.clientHeight;if(!w||!h)return;const dpr=o.w?1:Math.min(devicePixelRatio||1,2);
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
   const k=w/o.span,W=w/k,H=h/k,joint=Math.max(.9,k*.22),pillow=isPillow(o.surface),rad=pillow?Math.min(k*.7,5):Math.min(k*.18,1.6);
-  g.fillStyle='#6f675d';g.fillRect(0,0,w,h);
+  g.fillStyle=o.hq?'#4d4740':'#6f675d';g.fillRect(0,0,w,h);
   const r=mkRnd(13),bd=o.border?o.border.depth:0;
   const paver=(x,y,pw,ph,pal,im,pin)=>{
     const X=x*k+joint/2,Y=y*k+joint/2,PW=pw*k-joint,PH=ph*k-joint;if(PW<=0||PH<=0)return;
-    if(im){const q=1/Math.max(pin,pw,ph),cw=pw*q,ch=ph*q,P=im.height,n=Math.max(1,Math.round(im.width/P)),idx=Math.floor(r()*n),u=r()*(1-cw),v=r()*(1-ch),f=.95+r()*.1;
+    if(im){const q=1/Math.max(pin,pw,ph),cw=pw*q,ch=ph*q,P=im.height,n=Math.max(1,Math.round(im.width/P)),idx=Math.floor(r()*n),u=r()*(1-cw),v=r()*(1-ch),f=o.hq?.88+r()*.22:.95+r()*.1;
       if(pillow){g.save();g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.clip();}
-      g.drawImage(im,(idx+u)*P,v*P,cw*P,ch*P,X,Y,PW,PH);
+      if(o.hq){const mx=r()<.5?-1:1,my=r()<.5?-1:1;g.save();g.translate(X+PW/2,Y+PH/2);g.scale(mx,my);g.drawImage(im,(idx+u)*P,v*P,cw*P,ch*P,-PW/2,-PH/2,PW,PH);g.restore();
+        if(pal&&pal.length){const c=pal[Math.floor(r()*pal.length)];g.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},.32)`;g.fillRect(X,Y,PW,PH);}}
+      else g.drawImage(im,(idx+u)*P,v*P,cw*P,ch*P,X,Y,PW,PH);
       g.fillStyle=f<1?`rgba(0,0,0,${(1-f).toFixed(3)})`:`rgba(255,255,255,${((f-1)*.6).toFixed(3)})`;g.fillRect(X,Y,PW,PH);
       if(pillow)g.restore();}
     else{const c=pal[Math.floor(r()*pal.length)],f=.92+r()*.16;
       g.fillStyle=`rgb(${Math.min(255,c[0]*f)|0},${Math.min(255,c[1]*f)|0},${Math.min(255,c[2]*f)|0})`;
       g.beginPath();g.roundRect?g.roundRect(X,Y,PW,PH,rad):g.rect(X,Y,PW,PH);g.fill();}
-    const lw=Math.max(1,k*(pillow?.32:.16));g.fillStyle='rgba(255,255,255,.16)';g.fillRect(X+rad*.5,Y,PW-rad,lw);g.fillRect(X,Y+rad*.5,lw,PH-rad);
-    g.fillStyle='rgba(0,0,0,.2)';g.fillRect(X+rad*.5,Y+PH-lw,PW-rad,lw);g.fillRect(X+PW-lw,Y+rad*.5,lw,PH-rad);};
+    const lw=Math.max(1,k*(pillow?.32:.16)*(o.hq?1.5:1));g.fillStyle=o.hq?'rgba(255,255,255,.2)':'rgba(255,255,255,.16)';g.fillRect(X+rad*.5,Y,PW-rad,lw);g.fillRect(X,Y+rad*.5,lw,PH-rad);
+    g.fillStyle=o.hq?'rgba(20,14,8,.34)':'rgba(0,0,0,.2)';g.fillRect(X+rad*.5,Y+PH-lw,PW-rad,lw);g.fillRect(X+PW-lw,Y+rad*.5,lw,PH-rad);};
   /* field */
   g.save();g.beginPath();g.rect(bd*k,bd*k,(W-2*bd)*k,(H-2*bd)*k);g.clip();
   const rot=o.kind==='h45'||o.kind==='diag';
@@ -503,7 +508,7 @@ function paveDraw(cv,o){
     for(let x=0;x<W;x+=s){paver(x,0,s,bd,bp,bi,bn);paver(x,H-bd,s,bd,bp,bi,bn);}
     for(let y=bd;y<H-bd;y+=s){paver(0,y,bd,s,bp,bi,bn);paver(W-bd,y,bd,s,bp,bi,bn);}}
   /* fine surface grain */
-  g.globalAlpha=o.patch?.05:pillow?.16:.11;g.globalCompositeOperation='multiply';g.fillStyle=g.createPattern(noiseTile(),'repeat');g.fillRect(0,0,w,h);
+  g.globalAlpha=o.hq?.13:o.patch?.05:pillow?.16:.11;g.globalCompositeOperation=o.hq?'overlay':'multiply';g.fillStyle=g.createPattern(noiseTile(),'repeat');g.fillRect(0,0,w,h);
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
 }
 const paveSpan=(c,thumb)=>{const L=Math.max(...c.units.flat());return thumb?L*6:clamp(L*13,100,230);};
