@@ -510,11 +510,3 @@ SIM = [
     ('contact', 'Where should we reach you?', 'contact', 'We call or text you within one business day to talk through your project and book your free on-site estimate.'),
 ]
 SIM_BAND = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Outdoor kitchen', 'Paving maintenance']
-
-# "On my home" photo visualiser in the studio (2026-11-28): sample "before" photos with the paved area marked
-# (corners TL, TR, BR, BL as fractions of the photo) and its real size in feet (width along the top edge, depth).
-HOME_SAMPLES = [
-    ('driveway', 'Driveway', 'ba-driveway-before', [[0.11, 0.405], [0.585, 0.405], [1.12, 1.12], [-0.08, 1.12]], 20, 34, 'Photo: Carvalho Pro Services'),
-    ('yard', 'Backyard', 'ba-yard-before', [[0.17, 0.585], [0.56, 0.585], [0.84, 0.9], [0.0, 0.9]], 24, 16, 'Photo: Unilock'),
-    ('pool', 'Pool deck', 'ba-pool-before', [[0.0, 0.6], [1.0, 0.635], [1.75, 1.45], [-0.75, 1.45]], 30, 18, 'Photo: Unilock'),
-]
