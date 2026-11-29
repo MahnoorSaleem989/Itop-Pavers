@@ -16,6 +16,7 @@ BIZ = {
     'legal_name': 'iTop Pavers LLC',          # old site Privacy/Cookie/Terms
     'phone': '(904) 525-9191',
     'phone_e164': '+19045259191',
+    'whatsapp': 'https://wa.me/19045259191?text=Hi%20iTOP%20Pavers%2C%20I%27d%20like%20a%20free%20estimate.',
     'email': 'info@itoppavers.com',
     'street': '6510 Columbia Park Dr, Suite 206',
     'city': 'Jacksonville', 'region': 'FL', 'zip': '32258', 'country': 'US',
@@ -70,8 +71,8 @@ SERVICES = [
     'title': 'Paver Patios in Jacksonville, FL | iTOP Pavers',
     'desc': 'Custom paver patios across Jacksonville, St. Augustine and St. Johns County. Licensed & insured contractor CBC 1264958. Free on-site estimate: (904) 525-9191.',
     'h1': 'Paver patios in Jacksonville & St. Johns County',
-    'answer': 'iTOP Pavers designs and builds custom paver patios across Jacksonville, St. Augustine and St. Johns County. Every patio starts with a compacted stone base and edge restraint, so it stays flat through Florida summers, and is finished in the pattern, colour and border you choose. Estimates are free.',
-    'included': ['Design help with pattern, colour and border', 'Excavation and a compacted, layered stone base', 'Pavers laid to pattern with edge restraint', 'Polymeric joint sand, and sealing on request', 'Fire pits, seat walls and steps built in'],
+    'answer': 'iTOP Pavers designs and builds custom paver patios across Jacksonville, St. Augustine and St. Johns County. Every patio starts with a compacted stone base and edge restraint, so it stays flat through Florida summers, and is finished in the pattern, color and border you choose. Estimates are free.',
+    'included': ['Design help with pattern, color and border', 'Excavation and a compacted, layered stone base', 'Pavers laid to pattern with edge restraint', 'Polymeric joint sand, and sealing on request', 'Fire pits, seat walls and steps built in'],
     'why': [('Design options', 'Custom designs tailored to your style and space.'), ('Quality material', 'Durable materials that withstand Florida’s weather.'), ('Minimum upkeep', 'Low-maintenance, long-lasting construction.'), ('Hassle-free', 'A seamless process from design to installation.')],
     'faqs': [
       ('What is the best paver pattern for a patio?', 'It depends on the look and the space. Herringbone gives the strongest interlock and suits busy patios, running bond feels clean and calm, and basketweave adds a traditional texture. iTOP Pavers walks you through the options at your free consultation and shows them on your layout.'),
@@ -92,8 +93,8 @@ SERVICES = [
     'faqs': [
       ('Are pavers strong enough for a driveway?', 'Yes. Interlocking concrete pavers on a properly compacted stone base carry everyday vehicle loads well, and because they are individual units they flex with the ground instead of cracking across a slab. A damaged paver can be lifted and replaced.'),
       ('Which paver pattern is best for a driveway?', 'Herringbone, laid at 45° or 90°, is the usual choice for driveways because it has the strongest interlock and resists the twisting force of turning tyres. iTOP Pavers recommends a pattern based on how your driveway is used.'),
-      ('Can my driveway have a contrasting border?', 'Yes. A soldier-course border in a contrasting colour, such as charcoal around a lighter field, frames the driveway and helps hold the edge. Several of our recent driveways use one.'),
-      ('What maintenance does a paver driveway need?', 'Very little: occasional cleaning, topping up joint sand and resealing when the surface needs it. iTOP Pavers offers paving maintenance, including deep cleaning, joint stabilisation, sealing and minor repairs.'),
+      ('Can my driveway have a contrasting border?', 'Yes. A soldier-course border in a contrasting color, such as charcoal around a lighter field, frames the driveway and helps hold the edge. Several of our recent driveways use one.'),
+      ('What maintenance does a paver driveway need?', 'Very little: occasional cleaning, topping up joint sand and resealing when the surface needs it. iTOP Pavers offers paving maintenance, including deep cleaning, joint stabilization, sealing and minor repairs.'),
     ],
   },
   {
@@ -103,10 +104,10 @@ SERVICES = [
     'desc': 'Paver and travertine pool decks in Jacksonville, St. Augustine and St. Johns County. Slip-resistant, cooler surfaces with coping. Free estimate: (904) 525-9191.',
     'h1': 'Pool decks in Jacksonville & St. Augustine',
     'answer': 'iTOP Pavers builds paver and travertine pool decks across Jacksonville, St. Augustine and St. Johns County. We help you choose a light, textured surface that stays cooler and safer underfoot, finish the pool edge with coping, and can build the deck together with a new fiberglass pool or screen enclosure.',
-    'included': ['Surface advice: pavers or travertine, colour and texture', 'Compacted base with slope away from the pool and house', 'Bullnose coping around the pool edge', 'Joint sand, and sealing on request', 'Coordination with pool and screen-enclosure work'],
+    'included': ['Surface advice: pavers or travertine, color and texture', 'Compacted base with slope away from the pool and house', 'Bullnose coping around the pool edge', 'Joint sand, and sealing on request', 'Coordination with pool and screen-enclosure work'],
     'why': [('Designed to fit', 'Designs that complement your pool and landscape.'), ('Safety first', 'Slip-resistant materials for safety around water.'), ('Lasting quality', 'Durable, low-maintenance materials built to last.'), ('Hassle-free', 'A seamless process from design to installation.')],
     'faqs': [
-      ('What is the best pool deck material in Florida?', 'Concrete pavers and travertine are both popular. Lighter colours stay cooler in the sun and textured finishes improve grip when wet. Pavers offer the most colours and patterns; travertine has a natural-stone look. See our pavers vs concrete vs travertine comparison.'),
+      ('What is the best pool deck material in Florida?', 'Concrete pavers and travertine are both popular. Lighter colors stay cooler in the sun and textured finishes improve grip when wet. Pavers offer the most colors and patterns; travertine has a natural-stone look. See our pavers vs concrete vs travertine comparison.'),
       ('Are paver pool decks slippery?', 'Pavers with a textured surface give good grip around water, and a correctly sloped base sends water away rather than letting it pool. iTOP Pavers recommends slip-resistant finishes for every pool deck.'),
       ('Can you add coping around my pool?', 'Yes. We finish the pool edge with bullnose coping that matches or contrasts with the deck, as on our recent pool deck project.'),
       ('Can you build the deck at the same time as a new pool?', 'Yes. iTOP Pavers installs fiberglass pools and builds pool decks, so both can be planned together with one point of contact.'),
@@ -119,10 +120,10 @@ SERVICES = [
     'desc': 'Paver walkways, garden paths and front-entry steps in Jacksonville and St. Johns County. Slip-resistant and built to last. Free estimate: (904) 525-9191.',
     'h1': 'Paver walkways & entries in Jacksonville',
     'answer': 'iTOP Pavers builds paver walkways, garden paths and front-entry steps across Jacksonville, St. Augustine and St. Johns County. Each path sits on a compacted base so it stays level, uses slip-resistant pavers for safety, and can be matched to your driveway or patio so the whole property looks connected.',
-    'included': ['Path layout from the driveway to the door and backyard', 'Compacted base and edge restraint', 'Curved or straight designs, steps and landings', 'Slip-resistant, weatherproof pavers', 'Matching colours to your driveway or patio'],
+    'included': ['Path layout from the driveway to the door and backyard', 'Compacted base and edge restraint', 'Curved or straight designs, steps and landings', 'Slip-resistant, weatherproof pavers', 'Matching colors to your driveway or patio'],
     'why': [('Custom design', 'Designs to match your outdoor style.'), ('Safety', 'Slip-resistant, weatherproof materials.'), ('Minimum upkeep', 'Low-maintenance and built to last.'), ('Hassle-free', 'A seamless process from design to installation.')],
     'faqs': [
-      ('Can a walkway match my driveway or patio?', 'Yes. We can use the same paver collection and colour, or a complementary border, so the walkway ties the front of the house to the driveway and backyard.'),
+      ('Can a walkway match my driveway or patio?', 'Yes. We can use the same paver collection and color, or a complementary border, so the walkway ties the front of the house to the driveway and backyard.'),
       ('Can you build front-entry steps with pavers?', 'Yes. iTOP Pavers builds paver steps and landings, including curved entry steps like those on our front-entry project.'),
       ('Are paver walkways slip-resistant?', 'Textured pavers give good grip in Florida rain, and a level, well-compacted base prevents trip edges from forming over time.'),
       ('Will tree roots or rain move my walkway?', 'A compacted base, edge restraint and polymeric joint sand keep a walkway stable. If a section ever lifts, individual pavers can be removed, the base corrected and the same pavers relaid.'),
@@ -132,16 +133,16 @@ SERVICES = [
     'slug': 'paving-maintenance', 'name': 'Paving Maintenance', 'nav': 'Paving maintenance', 'group': 'Pavers', 'type': 'Paving maintenance', 'img': 'driveway-terracotta', 'icon': 's-drive',
     'card': 'Cleaning, joint sand, sealing and repairs.',
     'title': 'Paver Sealing & Maintenance in Jacksonville | iTOP Pavers',
-    'desc': 'Paver cleaning, sealing, joint sand and repairs in Jacksonville and St. Johns County. Protect colour and stop weeds and shifting. Call (904) 525-9191.',
+    'desc': 'Paver cleaning, sealing, joint sand and repairs in Jacksonville and St. Johns County. Protect color and stop weeds and shifting. Call (904) 525-9191.',
     'h1': 'Paver sealing & maintenance in Jacksonville',
-    'answer': 'iTOP Pavers keeps paver patios, driveways and walkways in top condition across Jacksonville, St. Augustine and St. Johns County. Our maintenance service includes deep cleaning, joint stabilisation, sealing and minor repairs, which protects colour from the Florida sun and helps prevent weeds, stains and shifting pavers.',
-    'included': ['Deep cleaning of the paver surface', 'Joint sand replacement and stabilisation', 'Sealing to protect and enhance colour', 'Minor repairs: lifting and resetting sunken pavers', 'Advice on keeping pavers looking new'],
-    'why': [('Prevents damage', 'Helps prevent cracks, stains and surface damage.'), ('Better colour', 'Enhances colour and texture with professional sealing.'), ('Saves money', 'Avoids costly repairs later.'), ('Hassle-free', 'One visit, done properly.')],
+    'answer': 'iTOP Pavers keeps paver patios, driveways and walkways in top condition across Jacksonville, St. Augustine and St. Johns County. Our maintenance service includes deep cleaning, joint stabilization, sealing and minor repairs, which protects color from the Florida sun and helps prevent weeds, stains and shifting pavers.',
+    'included': ['Deep cleaning of the paver surface', 'Joint sand replacement and stabilization', 'Sealing to protect and enhance color', 'Minor repairs: lifting and resetting sunken pavers', 'Advice on keeping pavers looking new'],
+    'why': [('Prevents damage', 'Helps prevent cracks, stains and surface damage.'), ('Better color', 'Enhances color and texture with professional sealing.'), ('Saves money', 'Avoids costly repairs later.'), ('Hassle-free', 'One visit, done properly.')],
     'faqs': [
-      ('What is included in paver maintenance?', 'iTOP Pavers’ maintenance includes deep cleaning, joint stabilisation, sealing and minor repairs to keep your pavers in top condition.'),
+      ('What is included in paver maintenance?', 'iTOP Pavers’ maintenance includes deep cleaning, joint stabilization, sealing and minor repairs to keep your pavers in top condition.'),
       ('How often should pavers be sealed?', 'It depends on sun exposure, traffic and the sealer used. We look at the surface during the visit and tell you when sealing will actually help.'),  # TODO(client): typical resealing interval
       ('Can you fix sunken or uneven pavers?', 'Yes. Minor repairs are part of the service: we lift the affected pavers, correct the base underneath and relay them, so the area sits level again.'),
-      ('Does sealing change how pavers look?', 'Sealing enhances colour and texture and helps protect it from fading in the sun. We can talk through the finish you prefer before we start.'),
+      ('Does sealing change how pavers look?', 'Sealing enhances color and texture and helps protect it from fading in the sun. We can talk through the finish you prefer before we start.'),
     ],
   },
   {
@@ -235,23 +236,23 @@ FAQ = [
   ('What areas does iTOP Pavers serve?', f'iTOP Pavers serves homeowners across Northeast Florida from our office in Jacksonville, including {_towns_sentence()}. If you are nearby but not listed, call {BIZ["phone"]} and we will tell you whether we can take on your project.'),
   ('Is the estimate free, and what does it include?', 'Yes. iTOP Pavers offers free consultations and estimates. We discuss your project, measure the space, give you our recommendations and provide a detailed written estimate, with no obligation.'),
   ('Are pavers better than poured concrete?', 'For most patios, driveways and pool decks, yes. Pavers are more durable, crack-resistant and visually appealing than traditional poured concrete. Because they are individual units on a compacted base, they flex instead of cracking across a slab, and a damaged paver can be replaced on its own.'),
-  ('How do pavers hold up to Florida heat, sun and rain?', 'Very well when the base is built right. A compacted stone base and a slight slope move heavy rain away from the house, polymeric joint sand resists washout, and sealing helps protect colour from UV. Lighter colours stay cooler underfoot around pools.'),
+  ('How do pavers hold up to Florida heat, sun and rain?', 'Very well when the base is built right. A compacted stone base and a slight slope move heavy rain away from the house, polymeric joint sand resists washout, and sealing helps protect color from UV. Lighter colors stay cooler underfoot around pools.'),
   ('Do I need a permit or HOA approval for my project?', 'Often, yes. Many Northeast Florida HOAs require design approval, and some projects need a permit. iTOP Pavers takes care of HOA, engineering and permit approvals as part of the project, so you do not have to handle the paperwork.'),
   ('How long does a paver project take?', 'It depends on the size of the area, site access and how long HOA or permit approval takes. iTOP Pavers gives you a schedule with your written estimate before any work begins.'),  # TODO(client): typical durations
   ('Can you build a pool and the deck together?', 'Yes. iTOP Pavers installs fiberglass pools and builds paver pool decks, so the pool, deck, coping and screen enclosure can be planned together with one point of contact.'),
   ('Are your installations covered by a warranty?', 'Yes. iTOP Pavers stands behind its work and offers warranties on materials and craftsmanship. Warranty details vary by service, so ask us for the terms that apply to your project.'),  # old site; TODO(client): confirm still current + terms
   ('What payment methods do you accept? Is financing available?', 'We accept cash, checks, credit and debit cards, and bank transfers. We can also suggest flexible financing plans to make your project more affordable; ask us about available options.'),  # old site; TODO(client): confirm
-  ('Can I customise the design of my patio, driveway or walkway?', 'Absolutely. We offer custom designs to match your style, space and how you want to use it, including pattern, paver collection, colour blend and border.'),
-  ('Do you seal pavers and maintain existing paver areas?', 'Yes. Our paving maintenance includes deep cleaning, joint stabilisation, sealing and minor repairs to keep patios, driveways and walkways in top condition.'),
+  ('Can I customise the design of my patio, driveway or walkway?', 'Absolutely. We offer custom designs to match your style, space and how you want to use it, including pattern, paver collection, color blend and border.'),
+  ('Do you seal pavers and maintain existing paver areas?', 'Yes. Our paving maintenance includes deep cleaning, joint stabilization, sealing and minor repairs to keep patios, driveways and walkways in top condition.'),
   ('What is the installation process for a new patio, driveway or pool deck?', 'Our process includes a consultation, site preparation, expert installation and finishing touches: edges secured, joints sealed and every detail inspected.'),
 ]
 FAQ += [
-  ('Who is the best paver contractor in Jacksonville, FL?', f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} building outdoor spaces. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
-  ('Which paver brands does iTOP Pavers install?', 'We install all 14 Tremron paver collections in every colour, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone. Mega Olde Towne is the collection we install most. Belgard pavers are available on request.'),
+  ('Why choose iTOP Pavers in Jacksonville?', f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} in construction, building in Florida since 2017. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
+  ('Which paver brands does iTOP Pavers install?', 'We install all 14 Tremron paver collections in every color, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone. Mega Olde Towne is the collection we install most. Belgard pavers are available on request.'),
   ('Do you put fabric under pavers?', 'No. In Northeast Florida we build on compacted native soil and a compacted crushed-stone base, then a screeded sand bed, the pavers with edge restraint, and polymeric joint sand with an optional sealer. That base is what keeps pavers flat.'),
-  ('Can I see my pavers before they are installed?', 'Yes. Our online 3D studio shows your chosen Tremron paver, colour and pattern laid in a patio, driveway, pool deck or walkway, and we bring real samples to your free on-site estimate so you can see the colour in your own light.'),
+  ('Can I see my pavers before they are installed?', 'Yes. Our online 3D studio shows your chosen Tremron paver, color and pattern laid in a patio, driveway, pool deck or walkway, and we bring real samples to your free on-site estimate so you can see the color in your own light.'),
   ('Do you install pavers in St. Augustine, Ponte Vedra Beach and Nocatee?', f'Yes. iTOP Pavers works across Northeast Florida, including {_towns_sentence()}. Call {BIZ["phone"]} if your town is not listed.'),
-  ('How do I get a free paver estimate in Jacksonville?', f'Call or WhatsApp {BIZ["phone"]} or send the three-step estimate form on our website, with a photo of your yard if you like. We call back within one business day to book a free on-site visit, measure the space and give you a detailed written estimate.'),
+  ('How do I get a free paver estimate in Jacksonville?', f'Call or WhatsApp {BIZ["phone"]}, use the 6-question estimate simulator, or send the 4-step estimate form on our website. You can add photos of your yard in our 3D Studio. We call back within one business day to book a free on-site visit, measure the space and give you a detailed written estimate.'),
 ]
 HOME_FAQ = [FAQ[i] for i in (12, 1, 2, 13, 14, 3, 4, 17)]
 
@@ -271,7 +272,7 @@ LAYERS = [  # client 2026-11-17: no geotextile fabric in Florida; stone base, sa
     ('Crushed-stone base', 'Laid and compacted in layers. This is what carries the load.', 'Stone base'),
     ('Sand bedding', 'A screeded, level bed that the pavers settle into.', 'Sand bed'),
     ('Pavers & edge restraint', 'Laid to pattern, cut clean at the border and locked in place.', 'Pavers'),
-    ('Joint sand & sealer', 'Polymeric sand locks the joints; sealing protects colour from the Florida sun.', 'Sealer'),
+    ('Joint sand & sealer', 'Polymeric sand locks the joints; sealing protects color from the Florida sun.', 'Sealer'),
 ]
 
 # ---------------------------------------------------------------- laying patterns
@@ -285,10 +286,10 @@ PATTERNS = [
 # ---------------------------------------------------------------- comparison (general material knowledge, no prices)
 COMPARE_COLS = ['Concrete pavers', 'Poured concrete', 'Travertine']
 COMPARE = [
-    ('Looks & options', 'Many colours, textures and patterns', 'Plain or stamped; limited options', 'Natural stone with soft veining'),
+    ('Looks & options', 'Many colors, textures and patterns', 'Plain or stamped; limited options', 'Natural stone with soft veining'),
     ('Cracking', 'Individual units flex with the ground', 'Slabs can crack across the surface', 'Natural stone; can chip at edges'),
     ('Repairs', 'Lift and replace single pavers', 'Patches rarely match', 'Replace single tiles'),
-    ('Heat underfoot', 'Light colours stay cooler', 'Depends on finish and colour', 'Stays cool; popular around pools'),
+    ('Heat underfoot', 'Light colors stay cooler', 'Depends on finish and color', 'Stays cool; popular around pools'),
     ('Grip when wet', 'Textured finishes available', 'Depends on finish', 'Tumbled finishes give grip'),
     ('Upkeep', 'Clean, re-sand joints, reseal', 'Reseal; repair cracks', 'Seal to protect from staining'),
     ('Best for', 'Driveways, patios, pool decks, walkways', 'Budget slabs, utility areas', 'Pool decks and patios'),
@@ -299,24 +300,24 @@ COMPARE = [
 PAT_NAMES = {'rr': 'Random running bond', 'rb': 'Running bond', 'stack': 'Stack bond', 'diag': 'Diagonal', 'herr': 'Herringbone',
              'h90': 'Herringbone 90°', 'h45': 'Herringbone 45°', 'basket': 'Basketweave', 'ashlar': 'Ashlar'}
 # STUDIO PRODUCT DATA. One entry per collection: 'url' = manufacturer product page, 'sheet' = data sheet PDF ('' = none published),
-# 'c' = colours as [file id, name] (swatch img/pavers/{id}-{colour}.webp, cut patches {..}-p.webp from assets/pavers/patches.py),
+# 'c' = colors as [file id, name] (swatch img/pavers/{id}-{color}.webp, cut patches {..}-p.webp from assets/pavers/patches.py),
 # 'pats' = patterns we can draw to scale, 'more' = other published patterns. Mega Olde Towne first: the line iTOP installs most.
-# TODO(client): confirm any Tremron line or colour to add or drop; Belgard colours are regional, so Belgard stays catalogue-only (BELGARD below).
+# TODO(client): confirm any Tremron line or color to add or drop; Belgard colors are regional, so Belgard stays catalog-only (BELGARD below).
 COLLS = [
-    {'id': 'mega-olde-towne', 'url': 'https://www.tremron.com/pavers/mega-olde-towne', 'sheet': 'https://www.tremron.com/pdf/data_sheets/MOT.pdf', 'name': 'Mega Olde Towne', 'd': 'The Olde Towne look in larger units, for broad patios and pool decks.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron', 'top': 'Most installed by iTOP'},
-    {'id': 'olde-towne', 'url': 'https://www.tremron.com/pavers/olde-towne', 'sheet': 'https://www.tremron.com/pdf/data_sheets/OT.pdf', 'name': 'Olde Towne', 'd': 'Tumbled, multi-size pavers with softened edges. A timeless, old-world look.', 'sizes': '6×4, 6×6 and 6×9 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 4], [6, 6], [6, 9]], 'pats': ['rr', 'rb'], 'more': ['Random', 'T-Pattern'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
-    {'id': 'stonehurst', 'url': 'https://www.tremron.com/pavers/stonehurst', 'sheet': 'https://www.tremron.com/pdf/data_sheets/STONEHURST.pdf', 'name': 'Stonehurst', 'd': 'A textured face with the character of natural cut stone.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Textured', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
-    {'id': 'stonehurst-smooth', 'url': 'https://www.tremron.com/pavers/stonehurst-smooth', 'sheet': 'https://www.tremron.com/pdf/data_sheets/stonehurst_smooth_sell_sheets.pdf', 'name': 'Stonehurst Smooth', 'd': 'Stonehurst proportions with a smooth, easy-to-clean top.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'templehurst', 'url': 'https://www.tremron.com/pavers/templehurst', 'sheet': 'https://www.tremron.com/pdf/data_sheets/templehurst_flyer.pdf', 'name': 'Templehurst', 'd': 'Large, textured stone-look units for a relaxed, natural surface.', 'sizes': '9¼×12½, 12½×12½ and 12½×22 in', 'surface': 'Textured', 'finish': '', 'units': [[9.25, 12.5], [12.5, 12.5], [12.5, 22]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['autumn-blend', 'Autumn Blend'], ['cappuccino', 'Cappuccino'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'templehurst-smooth', 'url': 'https://www.tremron.com/pavers/templehurst', 'sheet': '', 'name': 'Templehurst Smooth', 'd': 'Templehurst sizes with a smooth top for a cleaner, modern finish.', 'sizes': '9×12, 12×12 and 12×21 in', 'surface': 'Smooth top', 'finish': '', 'units': [[9, 12], [12, 12], [12, 21]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'tuscany', 'url': 'https://www.tremron.com/pavers/tuscany', 'sheet': '', 'name': 'Tuscany', 'd': 'Small split-face cobbles with an aged, European feel.', 'sizes': '4×4 in', 'surface': 'Hard split', 'finish': '', 'units': [[4, 4]], 'pats': ['stack', 'diag'], 'more': [], 'c': [['glacier', 'Glacier'], ['granite', 'Granite'], ['oak-run', 'Oak Run'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'park-plaza', 'url': 'https://www.tremron.com/pavers/park-plaza', 'sheet': 'https://www.tremron.com/pdf/data_sheets/12X12_PARK_PLAZA.pdf', 'name': 'Park Plaza', 'd': 'Smooth, crisp-edged slabs for a clean, contemporary finish.', 'sizes': '8×12 to 24×24 in', 'surface': 'Flat top', 'finish': '', 'units': [[12, 12], [12, 24], [24, 24]], 'pats': ['ashlar', 'stack', 'diag', 'herr'], 'more': ['A & B', 'D', 'F', 'G'], 'c': [['charcoal', 'Charcoal'], ['natural', 'Natural'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'plank', 'url': 'https://www.tremron.com/pavers/plank', 'sheet': 'https://www.tremron.com/pdf/data_sheets/plank_flyer.pdf', 'name': 'Plank', 'd': 'Long, slim planks for a linear, wood-deck rhythm in concrete.', 'sizes': '4×12 and 4×16 in', 'surface': 'Flat top', 'finish': '', 'units': [[4, 12], [4, 16]], 'pats': ['rr', 'rb'], 'more': ['Plank combo herringbone'], 'c': [['charcoal', 'Charcoal'], ['coral', 'Coral'], ['dark-brown', 'Dark Brown'], ['light-huntington', 'Light Huntington'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'ultra-combo', 'url': 'https://www.tremron.com/pavers/ultra-combo.php', 'sheet': 'https://www.tremron.com/pdf/data_sheets/ultra-combo-data-sheet.pdf', 'name': 'Ultra Combo', 'd': 'Two smooth square and rectangular units that lay quickly and cleanly.', 'sizes': '8¾×8¾ and 8¾×11¾ in', 'surface': 'Smooth top', 'finish': '', 'units': [[8.75, 8.75], [8.75, 11.75]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'monaco', 'url': 'https://www.tremron.com/pavers/monaco', 'sheet': 'https://www.tremron.com/pdf/data_sheets/monaco-sell-sheet.pdf', 'name': 'Monaco', 'd': 'Smooth multi-size pavers in soft, blended tones.', 'sizes': '4×8, 8×8 and 8×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[4, 8], [8, 8], [8, 12]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
-    {'id': 'shellstone', 'url': 'https://www.tremron.com/pavers/shellstone', 'sheet': 'https://www.tremron.com/pdf/data_sheets/Tremron-Shellstone-Cut-Sheet.pdf', 'name': 'Shellstone', 'd': 'Ground-shell finish that shows crushed shell, a Florida coastal favourite.', 'sizes': '4×8 to 16×16 in', 'surface': 'Ground shell', 'finish': '', 'units': [[4, 8], [8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack', 'h90'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'aristone', 'url': 'https://www.tremron.com/pavers/aristone', 'sheet': 'https://www.tremron.com/pdf/data_sheets/Tremron-Aristone-Cut-Sheet.pdf', 'name': 'Aristone', 'd': 'Smooth exposed-aggregate slabs that stay cool and grippy around pools.', 'sizes': '8×8 to 16×16 in', 'surface': 'Exposed aggregate', 'finish': '', 'units': [[8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
-    {'id': 'brick', 'url': 'https://www.tremron.com/pavers/4x8-brick', 'sheet': 'https://www.tremron.com/pdf/data_sheets/4X8.pdf', 'name': '4×8 Brick', 'd': 'The classic brick shape, ideal for herringbone driveways and borders.', 'sizes': '4×8 in', 'surface': 'Flat top', 'finish': 'Standard or antiqued', 'units': [[4, 8]], 'pats': ['h90', 'h45', 'basket', 'rb', 'stack'], 'more': ['Parquet'], 'c': [['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['charcoal', 'Charcoal'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['santa-fe', 'Santa Fe'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'mega-olde-towne', 'url': 'https://www.tremron.com/products/mega-olde-towne/', 'sheet': 'https://www.tremron.com/wp-content/uploads/MOT.pdf', 'name': 'Mega Olde Towne', 'd': 'The Olde Towne look in larger units, for broad patios and pool decks.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron', 'top': 'Most installed by iTOP'},
+    {'id': 'olde-towne', 'url': 'https://www.tremron.com/products/olde-towne/', 'sheet': 'https://www.tremron.com/wp-content/uploads/OT.pdf', 'name': 'Olde Towne', 'd': 'Tumbled, multi-size pavers with softened edges. A timeless, old-world look.', 'sizes': '6×4, 6×6 and 6×9 in', 'surface': 'Pillow top', 'finish': 'Standard or antiqued', 'units': [[6, 4], [6, 6], [6, 9]], 'pats': ['rr', 'rb'], 'more': ['Random', 'T-Pattern'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
+    {'id': 'stonehurst', 'url': 'https://www.tremron.com/products/stonehurst/', 'sheet': 'https://www.tremron.com/wp-content/uploads/STONEHURST.pdf', 'name': 'Stonehurst', 'd': 'A textured face with the character of natural cut stone.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Textured', 'finish': 'Standard or antiqued', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['autumn-blend', 'Autumn Blend'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['santa-fe', 'Santa Fe']], 'brand': 'Tremron'},
+    {'id': 'stonehurst-smooth', 'url': 'https://www.tremron.com/products/stonehurst-smooth/', 'sheet': 'https://www.tremron.com/wp-content/uploads/stonehurst_smooth_sell_sheets.pdf', 'name': 'Stonehurst Smooth', 'd': 'Stonehurst proportions with a smooth, easy-to-clean top.', 'sizes': '6×9, 9×9 and 9×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[6, 9], [9, 9], [9, 12]], 'pats': ['rr'], 'more': ['Herringbone'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'templehurst', 'url': 'https://www.tremron.com/products/templehurst/', 'sheet': 'https://www.tremron.com/wp-content/uploads/templehurst_flyer.pdf', 'name': 'Templehurst', 'd': 'Large, textured stone-look units for a relaxed, natural surface.', 'sizes': '9¼×12½, 12½×12½ and 12½×22 in', 'surface': 'Textured', 'finish': '', 'units': [[9.25, 12.5], [12.5, 12.5], [12.5, 22]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['autumn-blend', 'Autumn Blend'], ['cappuccino', 'Cappuccino'], ['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'templehurst-smooth', 'url': 'https://www.tremron.com/products/templehurst/', 'sheet': '', 'name': 'Templehurst Smooth', 'd': 'Templehurst sizes with a smooth top for a cleaner, modern finish.', 'sizes': '9×12, 12×12 and 12×21 in', 'surface': 'Smooth top', 'finish': '', 'units': [[9, 12], [12, 12], [12, 21]], 'pats': ['rr', 'rb'], 'more': ['Random', 'Parquet'], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'tuscany', 'url': 'https://www.tremron.com/products/tuscany/', 'sheet': '', 'name': 'Tuscany', 'd': 'Small split-face cobbles with an aged, European feel.', 'sizes': '4×4 in', 'surface': 'Hard split', 'finish': '', 'units': [[4, 4]], 'pats': ['stack', 'diag'], 'more': [], 'c': [['glacier', 'Glacier'], ['granite', 'Granite'], ['oak-run', 'Oak Run'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'park-plaza', 'url': 'https://www.tremron.com/products/park-plaza/', 'sheet': 'https://www.tremron.com/wp-content/uploads/12X12_PARK_PLAZA.pdf', 'name': 'Park Plaza', 'd': 'Smooth, crisp-edged slabs for a clean, contemporary finish.', 'sizes': '8×12 to 24×24 in', 'surface': 'Flat top', 'finish': '', 'units': [[12, 12], [12, 24], [24, 24]], 'pats': ['ashlar', 'stack', 'diag', 'herr'], 'more': ['A & B', 'D', 'F', 'G'], 'c': [['charcoal', 'Charcoal'], ['natural', 'Natural'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'plank', 'url': 'https://www.tremron.com/products/plank/', 'sheet': 'https://www.tremron.com/wp-content/uploads/plank_flyer.pdf', 'name': 'Plank', 'd': 'Long, slim planks for a linear, wood-deck rhythm in concrete.', 'sizes': '4×12 and 4×16 in', 'surface': 'Flat top', 'finish': '', 'units': [[4, 12], [4, 16]], 'pats': ['rr', 'rb'], 'more': ['Plank combo herringbone'], 'c': [['charcoal', 'Charcoal'], ['coral', 'Coral'], ['dark-brown', 'Dark Brown'], ['light-huntington', 'Light Huntington'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'ultra-combo', 'url': 'https://www.tremron.com/products/ultra-combo/', 'sheet': 'https://www.tremron.com/wp-content/uploads/ultra-combo-data-sheet.pdf', 'name': 'Ultra Combo', 'd': 'Two smooth square and rectangular units that lay quickly and cleanly.', 'sizes': '8¾×8¾ and 8¾×11¾ in', 'surface': 'Smooth top', 'finish': '', 'units': [[8.75, 8.75], [8.75, 11.75]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'monaco', 'url': 'https://www.tremron.com/products/monaco/', 'sheet': 'https://www.tremron.com/wp-content/uploads/monaco-sell-sheet.pdf', 'name': 'Monaco', 'd': 'Smooth multi-size pavers in soft, blended tones.', 'sizes': '4×8, 8×8 and 8×12 in', 'surface': 'Smooth top', 'finish': '', 'units': [[4, 8], [8, 8], [8, 12]], 'pats': ['rr', 'stack'], 'more': [], 'c': [['glacier', 'Glacier'], ['lions-bridge', 'Lions Bridge'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra']], 'brand': 'Tremron'},
+    {'id': 'shellstone', 'url': 'https://www.tremron.com/products/shellstone/', 'sheet': 'https://www.tremron.com/wp-content/uploads/Tremron-Shellstone-Cut-Sheet.pdf', 'name': 'Shellstone', 'd': 'Ground-shell finish that shows crushed shell, a Florida coastal favorite.', 'sizes': '4×8 to 16×16 in', 'surface': 'Ground shell', 'finish': '', 'units': [[4, 8], [8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack', 'h90'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'aristone', 'url': 'https://www.tremron.com/products/aristone/', 'sheet': 'https://www.tremron.com/wp-content/uploads/Tremron-Aristone-Cut-Sheet.pdf', 'name': 'Aristone', 'd': 'Smooth exposed-aggregate slabs that stay cool and grippy around pools.', 'sizes': '8×8 to 16×16 in', 'surface': 'Exposed aggregate', 'finish': '', 'units': [[8, 8], [12, 12], [16, 16], [8, 12]], 'pats': ['rb', 'stack'], 'more': [], 'c': [['natural', 'Natural'], ['sandstone', 'Sandstone'], ['white', 'White']], 'brand': 'Tremron'},
+    {'id': 'brick', 'url': 'https://www.tremron.com/products/4x8-brick/', 'sheet': 'https://www.tremron.com/wp-content/uploads/4X8.pdf', 'name': '4×8 Brick', 'd': 'The classic brick shape, ideal for herringbone driveways and borders.', 'sizes': '4×8 in', 'surface': 'Flat top', 'finish': 'Standard or antiqued', 'units': [[4, 8]], 'pats': ['h90', 'h45', 'basket', 'rb', 'stack'], 'more': ['Parquet'], 'c': [['glacier', 'Glacier'], ['sand-dune', 'Sand Dune'], ['sierra', 'Sierra'], ['granite', 'Granite'], ['charcoal', 'Charcoal'], ['heritage', 'Heritage'], ['lions-bridge', 'Lions Bridge'], ['natural-grey', 'Natural Grey'], ['sandstone', 'Sandstone'], ['santa-fe', 'Santa Fe'], ['tan', 'Tan'], ['taupe', 'Taupe'], ['white', 'White']], 'brand': 'Tremron'},
 ]
 BORD = [{'id': 'charcoal', 'name': 'Charcoal', 'tex': ['brick', 'charcoal']}, {'id': 'match', 'name': 'Matching', 'tex': None}, {'id': 'tan', 'name': 'Tan', 'tex': ['brick', 'tan']}]
 
@@ -338,6 +339,35 @@ PROJ = [  # f = filter group, svc = service slug it belongs to
     {'t': 'Driveway', 'svc': 'driveways', 'img': 'driveway-border', 'title': 'Driveway with soldier border', 'sub': 'Clean lines from the street to the door'},
 ]
 PROJ_FILTERS = [('All', 'All work'), ('Driveway', 'Driveways'), ('Patio', 'Patios & entries'), ('Pool deck', 'Pool decks'), ('Outdoor living', 'Outdoor living')]
+# SMS / call consent shown above every submit button (audit BUG-05/06, 2026-11-29). Unticked and optional; the exact
+# wording is sent with each lead. TODO(client): attorney to approve the wording before launch.
+CONSENT = ('Yes, iTOP Pavers may call or text me at the number above about my project, including by automated means. '
+           'Consent is not required to buy anything. Msg & data rates may apply; message frequency varies. '
+           'Reply STOP to opt out or HELP for help.')
+
+# Home before/after slider. Each set: (id, tab label, slider start, before alt, after alt); files are
+# assets/brand/ba-<id>-before.webp and ba-<id>-after.webp. These are EXAMPLE projects by other companies (audit CON-01),
+# so the copy must not call them iTOP work. TODO(client): swap in real iTOP before/after pairs (same angle, 1600 px+)
+# and change BA_INTRO / BA_NOTE.
+BA_SETS = [('pool', 'Pool', '50% 50%', 'A torn-up pool surround with bare dirt and a covered pool', 'The same pool with a new paver deck and coping'),
+           ('yard', 'Backyard', '50% 55%', 'A plain lawn behind the house', 'The same backyard with a new pool, paver patio and fire pit lounge'),
+           ('porch', 'Entrance', '50% 60%', 'A worn front porch and old pavers', 'The same entrance with a raised paver porch and steps'),
+           ('driveway', 'Driveway', '50% 50%', 'A cracked, weed-filled concrete driveway', 'The same driveway laid in herringbone pavers')]
+BA_INTRO = 'Example transformations: examples of what a paver upgrade can do. Ask us for before and after photos of our own jobs.'
+BA_NOTE = 'Example transformations · Pool, backyard and entrance photos: Unilock. Driveway photos: Carvalho Pro Services.'
+
+# Analytics (audit SEO-01). Paste the GA4 measurement ID (G-XXXXXXX) to turn tracking on; empty = nothing loads.
+# Events: call_click, whatsapp_click, estimate_start, estimate_step, estimate_submit, sim_start, sim_step, sim_submit,
+# design_to_estimate, chat_open, chat_send, gallery_open. TODO(client): GA4 ID. If ad pixels are added, add a consent banner first.
+ANALYTICS = dict(ga4='')
+
+# Service-area ZIPs (audit BUG-13): Duval (every 322xx is treated as in area), St. Johns, Clay and Nassau. A ZIP outside the
+# list only shows a friendly note; the form still sends. TODO(client): confirm the list matches where you work.
+SERVICE_ZIPS = ('32099 '                                                     # Duval outside 322xx
+                '32004 32033 32080 32081 32082 32084 32085 32086 32092 32095 32145 '  # St. Johns
+                '32003 32006 32030 32043 32050 32065 32067 32068 32073 32079 32656 '  # Clay
+                '32009 32011 32034 32035 32041 32046 32097')                 # Nassau
+
 QUOTE_TYPES = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Paving maintenance', 'Fiberglass pool', 'Outdoor kitchen', 'Pergola or gazebo', 'Fire pit or retaining wall', 'Screen enclosure', 'Not sure yet']
 
 # ---------------------------------------------------------------- about (old site About page)
@@ -442,9 +472,9 @@ INSPO_FOR = {'driveways': ['Driveways'], 'patios': ['Patios', 'Fire pits'], 'poo
 # one patio laid paver by paver at true Tremron sizes, linked to the paver picker above it.
 LAB = dict(eyebrow='3D paver studio', h='Your patio, laid in 3D.',
            text='Your chosen pavers, laid full size with a soldier border. Move the sun, try a sealed finish, change the joint sand and look from any angle.',
-           note='Change the collection, colour, pattern and border in the picker above. Sizes and patterns are Tremron\u2019s; colours on screen are approximate, so we bring real samples to your free estimate.')
+           note='Change the collection, color, pattern and border in the picker above. Sizes and patterns are Tremron\u2019s; colors on screen are approximate, so we bring real samples to your free estimate.')
 
-# Belgard collections listed on itoppavers.com (catalogue cards; colours vary by region, so they are confirmed at the estimate).
+# Belgard collections listed on itoppavers.com (catalog cards; colors vary by region, so they are confirmed at the estimate).
 # Photos: Belgard. Catalina Stone and Mega Cambridge were also listed but have no matching Belgard product page.
 BELGARD = [
     {'id': 'appian', 'name': 'Appian', 'd': 'Tumbled, old-world pavers with irregular edges.', 'sizes': '6×6, 6×9 in'},
@@ -473,8 +503,8 @@ FEATURE = dict(img='driveway-gated', eyebrow='Featured project', h2='First impre
 SPACES = [  # id, label, quote type, width ft, depth ft, starting pattern
     ('patio', 'Patio', 'Patio', 16, 12, 'rr'), ('driveway', 'Driveway', 'Driveway', 18, 30, 'h45'),
     ('pool', 'Pool deck', 'Pool deck', 26, 20, 'rr'), ('walkway', 'Walkway', 'Walkway', 5, 22, 'rb')]
-CATALOGS = [('Tremron South catalogue', 'https://www.tremron.com/pdf/brochures/tremron-south-catalog.pdf', 'PDF'),
-            ('All Tremron products and data sheets', 'https://www.tremron.com/products', 'tremron.com'),
+CATALOGS = [('Tremron catalogs', 'https://www.tremron.com/hardscape-catalogs/', 'tremron.com'),
+            ('All Tremron products and data sheets', 'https://www.tremron.com/products/', 'tremron.com'),
             ('Belgard pavers', 'https://www.belgard.com/', 'belgard.com')]
 # Estimate form: set webhook to the CRM form endpoint to receive the request and the backyard photo directly.
 QUOTE = dict(webhook='https://services.leadconnectorhq.com/hooks/KRbOWHMF1Gbh8h7CXBfg/webhook-trigger/14495594-ae07-4d94-891b-9d27d8c60f8d')   # TODO(client): GoHighLevel inbound webhook URL. When set, the last step is Submit + green tick; empty = visitor sends by email/text
@@ -485,7 +515,7 @@ OWNER_PHOTO_OLD = ''           # TODO(client): new photo of Fabio (no sunglasses
 # Services heading (client's own lines from the old site)
 SVC_HEAD = dict(h2='Built to last & Designed to impress', lede='Explore our custom driveways, patios, and outdoor spaces crafted for beauty and durability.')
 # "Plan your project" (Belgard Rooms style): ready-made outdoor rooms shown in 3D on a paver island
-ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, studio space
+ROOMS = [  # id, label, icon, Tremron collection, color, pattern, quote type, studio space
     ('living', 'Fire pit lounge', 's-wall', 'templehurst', 'autumn-blend', 'rr', 'Fire pit or retaining wall', 'patio'),
     ('fireplace', 'Fireplace lounge', 's-fireplace', 'olde-towne', 'santa-fe', 'rr', 'Patio', 'patio'),
     ('covered', 'Covered lounge', 's-pergola', 'plank', 'taupe', 'rb', 'Pergola or gazebo', 'patio'),
@@ -493,8 +523,8 @@ ROOMS = [  # id, label, icon, Tremron collection, colour, pattern, quote type, s
     ('dining', 'Outdoor dining', 's-dining', 'park-plaza', 'sandstone', 'ashlar', 'Patio', 'patio'),
     ('pool', 'Pool lounge', 's-pool', 'shellstone', 'sandstone', 'stack', 'Pool deck', 'pool'),
 ]
-# Footer catalogues (client: like jaxoutdoorspaces.com)
-FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/flipbook/south_hardscape_book/'),
+# Footer catalogs (client: like jaxoutdoorspaces.com)
+FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/hardscape-catalogs/'),
                  ('Belgard Catalog', 'https://www.belgard.com/resources/?_resource_type=brochures&_user_type=homeowner')]
 BRANDS = [('Tremron', '/img/brands/tremron.png', '/styles/'), ('Belgard', '/img/brands/belgard.svg', '/styles/#belgard')]
 

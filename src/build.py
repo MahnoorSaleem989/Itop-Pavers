@@ -23,13 +23,14 @@ Q = '"'
 # ------------------------------------------------------------------ assets & helpers
 vb, o_p, d_p = (read(f'assets/logo/{n}.txt').strip() for n in ('vb', 'o', 'd'))
 m_p, mvb = (read(f'assets/logo/{n}.txt').strip() for n in ('m', 'mvb'))
-LOGO_ORANGE = '#FB5D00'   # exact colour of the official logo artwork (old site ITOPPAVERS-LOGO files)
+LOGO_ORANGE = '#FB5D00'   # exact color of the official logo artwork (old site ITOPPAVERS-LOGO files)
 LOGO_SYMBOL = (f'<symbol id="logo" viewBox="{vb}"><path fill="{LOGO_ORANGE}" fill-rule="evenodd" d="{o_p}"/><path fill="currentColor" fill-rule="evenodd" d="{d_p}"/></symbol>'
                f'<symbol id="mark" viewBox="{mvb}"><path fill="currentColor" fill-rule="evenodd" d="{m_p}"/></symbol>')
 SPRITE = read('src/sprite.svg').replace('{{LOGO_SYMBOL}}', LOGO_SYMBOL)
 CSS = read('src/styles.css')
 APP = read('src/app.js')
-VER = hashlib.md5((CSS + APP).encode()).hexdigest()[:8]
+ANA = read('src/analytics.js')
+VER = hashlib.md5((CSS + APP + ANA).encode()).hexdigest()[:8]
 def ic(n, cls=''): return f'<svg{" class=" + Q + cls + Q if cls else ""} aria-hidden="true"><use href="#{n}"/></svg>'
 ARROW = ic('i-arrow')
 # photo URLs carry a hash of the photo folder, so browsers refetch as soon as photos change (e.g. new watermarks)
@@ -91,7 +92,7 @@ def head(path, title, desc, nodes, noindex=False, og_img='/assets/og-image.jpg')
     canon = U(path if path != '/404.html' else '/')
     robots = 'noindex,follow' if noindex else 'index,follow,max-image-preview:large'
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en"{f' data-ga="{e(ANALYTICS["ga4"])}"' if ANALYTICS['ga4'] else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -139,7 +140,8 @@ def header(active=''):
         </ul>
       </nav>
       <div class="bar-r">
-        <a class="callbox" href="tel:{BIZ['phone_e164']}"><span class="ci">{ic('i-phone')}</span><span><small>Call or WhatsApp</small><b>{BIZ['phone']}</b></span></a>
+        <a class="callbox" href="tel:{BIZ['phone_e164']}"><span class="ci">{ic('i-phone')}</span><span><small>Call us</small><b>{BIZ['phone']}</b></span></a>
+        <a class="wabtn" href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp" title="WhatsApp">{ic('i-wa')}</a>
         <a class="btn btn-primary" href="/get-a-quote/">Free estimate {ARROW}</a>
       </div>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -149,7 +151,7 @@ def header(active=''):
   <div class="mega" id="mm-pavers" role="region" aria-label="Paver services">
     <div class="wrap mega-in">
       <div><p class="mega-h">Paver services</p><div class="mega-grid">{''.join(ml_photo(s) for s in PAVERS)}</div></div>
-      <a class="mega-feature photo" href="/styles/"><img src="/img/pavers/installed-olde-towne.webp" alt="" loading="lazy" decoding="async"><span class="tag2">Paver styles</span><b>Choose your pavers</b><p>All 14 Tremron collections in every colour, plus Belgard on request. Then try your pick in 3D.</p><span class="fl">Browse paver styles {ARROW}</span></a>
+      <a class="mega-feature photo" href="/styles/"><img src="/img/pavers/installed-olde-towne.webp" alt="" loading="lazy" decoding="async"><span class="tag2">Paver styles</span><b>Choose your pavers</b><p>All 14 Tremron collections in every color, plus Belgard on request. Then try your pick in 3D.</p><span class="fl">Browse paver styles {ARROW}</span></a>
     </div>
     <div class="mega-foot"><div class="wrap"><span>Free on-site estimate</span><span>Permits handled</span><span>Licensed & insured {BIZ['licence']}</span><a href="/services/">All services {ARROW}</a></div></div>
   </div>
@@ -170,7 +172,8 @@ def header(active=''):
     <a class="mlink" href="/service-area/">Service Area{ic('i-arrow')}</a>
     <a class="mlink" href="/contact/">Contact{ic('i-arrow')}</a>
     <div class="mnav-foot">
-      <a class="mphone" href="tel:{BIZ['phone_e164']}"><span class="ci">{ic('i-phone')}</span><span><small>Call or WhatsApp</small><b>{BIZ['phone']}</b></span></a>
+      <div class="mcall"><a class="mphone" href="tel:{BIZ['phone_e164']}"><span class="ci">{ic('i-phone')}</span><span><small>Call</small><b>{BIZ['phone']}</b></span></a>
+        <a class="mphone mwa" href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp"><span class="ci">{ic('i-wa')}</span><span><small>Message us</small><b>WhatsApp</b></span></a></div>
       <a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a>
       <div class="social" style="justify-content:center;margin-top:6px">{social()}</div>
       <p>Licensed & insured · {BIZ['licence']} · {BIZ['days']}</p>
@@ -193,13 +196,13 @@ def footer():
     <div><h2 class="fh">Catalogs</h2><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in FOOT_CATALOGS)}<li><a href="/styles/">Tremron paver styles</a></li></ul></div>
     {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate')])}
     <div class="f-contact"><h2 class="fh">Contact</h2>
-      <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
+      <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">WhatsApp us</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
       {hours_html()}
     </div>
     <div class="legal"><span>© {YEAR} {BIZ['legal_name']} · Licensed & insured Florida contractor {BIZ['licence']}</span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-use/">Terms of Use</a> · <a href="/cookie-policy/">Cookie Policy</a></span></div>
   </div>
 </footer>
-<nav class="mbar" aria-label="Quick actions"><a href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call</a><button type="button" data-chat aria-label="Chat with iTOP Pavers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg>Chat</button><a href="/get-a-quote/">Free estimate</a></nav>'''
+<nav class="mbar" aria-label="Quick actions"><a href="tel:{BIZ['phone_e164']}">{ic('i-phone')}Call</a><a href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">{ic('i-wa')}WhatsApp</a><a href="/get-a-quote/">Free estimate</a></nav>'''
 
 LIGHTBOX = '''<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo" hidden>
   <figure><img id="lbImg" alt=""></figure>
@@ -242,6 +245,7 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {js_data}
 {chat_widget()}
 {sim_dialog()}
+<script src="/assets/analytics.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 </body>
 </html>
@@ -262,6 +266,10 @@ def photo_upload(fid):
       <label for="{fid}" class="upl-drop">{ic('i-camera')}<span><b data-upl-t>Upload photos of your space</b><small data-upl-s>Optional. Add up to 8 photos so we can see the space before we visit.</small></span></label>
       <ul class="upl-grid" data-upl-grid hidden></ul>
     </div>'''
+
+def consent(fid):
+    return (f'<label class="consent" for="{fid}"><input type="checkbox" id="{fid}" name="sms_consent" value="yes" data-consent>'
+            f'<span><span data-consent-text>{e(CONSENT)}</span> See our <a href="/privacy-policy/#sms">Privacy Policy</a> and <a href="/terms-of-use/#sms">Terms</a>.</span></label>')
 
 def live_section():
     L = LIVE; n = len(L['slides'])
@@ -287,7 +295,8 @@ def sim_dialog():
             body = f'''<p class="sim-sub">{e(data)}</p>
           <div class="field"><label for="sim-name">Full name <i>*</i></label><input id="sim-name" autocomplete="name"></div>
           <div class="field"><label for="sim-email">Email <i>*</i></label><input id="sim-email" type="email" autocomplete="email"></div>
-          <div class="field"><label for="sim-phone">Phone <i>*</i></label><input id="sim-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(904) 555-0100"></div>'''
+          <div class="field"><label for="sim-phone">Phone <i>*</i></label><input id="sim-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. (904) 555-0100"></div>
+          {consent('sim-consent')}'''
         steps.append(f'<fieldset class="sim-step" data-k="{key}" data-kind="{kind}"{"" if k == 0 else " hidden"}><legend>{e(q)}</legend>{body}<p class="sim-err" aria-live="polite"></p></fieldset>')
     return f'''<dialog class="sim" id="sim" aria-labelledby="sim-h" data-hook="{e(SIM_WEBHOOK)}">
   <div class="sim-top"><p class="sim-k">Estimate simulator</p><h2 id="sim-h">Answer a few questions to get your free quote</h2>
@@ -310,9 +319,9 @@ def chat_widget():
         <label for="chatName">Your name</label><input id="chatName" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next">
         <label for="chatPhone">Mobile number</label><input id="chatPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
         <label for="chatMsg">How can we help?</label><textarea id="chatMsg" name="message" rows="3"></textarea>
+        {consent('chatConsent')}
         <p class="chat-err" id="chatErr" role="alert"></p>
         <button type="submit" class="btn btn-primary" id="chatSend">Send message</button>
-        <p class="chat-fine">We’ll reply by text or call. Msg &amp; data rates may apply.</p>
       </form>
       <div class="chat-done" id="chatDone" hidden></div>
     </div>
@@ -400,8 +409,11 @@ def process_section(light=False):
   </div>
 </section>'''
 
+def wa_links(h):
+    return h.replace(f'Call or WhatsApp {BIZ["phone"]}', f'<a href="tel:{BIZ["phone_e164"]}">Call</a> or <a href="{e(BIZ["whatsapp"])}" target="_blank" rel="noopener">WhatsApp</a> {BIZ["phone"]}')
+
 def faq_list(qas):
-    return '<div class="faq">' + ''.join(f'<details class="qa"{" open" if i == 0 else ""}><summary><h3>{e(q)}</h3>{ic("i-chev")}</summary><div class="qa-a"><p>{e(a)}</p></div></details>' for i, (q, a) in enumerate(qas)) + '</div>'
+    return '<div class="faq">' + ''.join(f'<details class="qa"{" open" if i == 0 else ""}><summary><h3>{e(q)}</h3>{ic("i-chev")}</summary><div class="qa-a"><p>{wa_links(e(a))}</p></div></details>' for i, (q, a) in enumerate(qas)) + '</div>'
 
 def map_svg():
     W, H, L0, L1, A0, A1, T = 640, 400, -81.88, -81.16, 29.82, 30.74, 14
@@ -457,7 +469,7 @@ def area_card(h='h2', more=True):
 def quote_form(h='h2'):
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
     radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
-    return f"""<section class="quote light" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}">
+    return f"""<section class="quote light" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}" data-zips="{SERVICE_ZIPS}">
     <div class="wrap quote-in">
       <div class="quote-copy">
         {eyebrow('Free estimate')}
@@ -476,22 +488,23 @@ def quote_form(h='h2'):
         <form id="qform" novalidate>
           <fieldset data-step="1">
             <legend>Who should we call?</legend>
-            <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" autocomplete="name"><span class="err" id="e-name"></span></div>
+            <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" aria-describedby="e-name" autocomplete="name"><span class="err" id="e-name"></span></div>
             <div class="frow">
-              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-0100"><span class="err" id="e-phone"></span></div>
-              <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
+              <div class="field"><label for="f-phone">Phone <i>*</i></label><input id="f-phone" aria-describedby="e-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. (904) 555-0100"><span class="err" id="e-phone"></span></div>
+              <div class="field"><label for="f-email">Email <i>*</i></label><input id="f-email" aria-describedby="e-email" type="email" autocomplete="email"><span class="err" id="e-email"></span></div>
             </div>
           </fieldset>
           <fieldset data-step="2" hidden>
             <legend>Where is the project?</legend>
-            <div class="field"><label for="f-addr">Project address <i>*</i></label><input id="f-addr" autocomplete="street-address" placeholder="Street address, city"><span class="err" id="e-addr"></span></div>
+            <div class="field"><label for="f-addr">Project address <i>*</i></label><input id="f-addr" aria-describedby="e-addr" autocomplete="street-address" placeholder="Street address, city"><span class="err" id="e-addr"></span></div>
             <div class="frow">
-              <div class="field"><label for="f-zip">ZIP code <i>*</i></label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10"><span class="err" id="e-zip"></span></div>
+              <div class="field"><label for="f-zip">ZIP code <i>*</i></label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" aria-describedby="e-zip zipNote"><span class="err" id="e-zip"></span></div>
             </div>
+            <p class="qnote" id="zipNote" hidden>That ZIP looks outside our usual area (Duval, St. Johns, Clay and Nassau). Send it anyway and we’ll let you know if we can help.</p>
           </fieldset>
           <fieldset data-step="3" hidden>
             <legend>What are we building?</legend>
-            <div class="opts" id="typeOpts" role="radiogroup" aria-label="Project type">{types}</div>
+            <div class="opts" id="typeOpts" role="radiogroup" aria-label="Project type" aria-describedby="e-type">{types}</div>
             <span class="err" id="e-type"></span>
             <span class="qlbl" id="size-l">Approximate size</span>
             <div class="opts" role="radiogroup" aria-labelledby="size-l">{radios('size', ['Under 300 sq ft', '300 to 600 sq ft', '600+ sq ft', 'Not sure'])}</div>
@@ -500,9 +513,10 @@ def quote_form(h='h2'):
             <legend>Your design and timing</legend>
             <div id="designBox"></div>
             <span class="qlbl" id="time-l">When would you like to start?</span>
-            <div class="opts" role="radiogroup" aria-labelledby="time-l">{radios('time', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring'])}</div>
+            <div class="opts" role="radiogroup" aria-labelledby="time-l" aria-describedby="e-time">{radios('time', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring'])}</div>
             <span class="err" id="e-time"></span>
             <div class="field" style="margin-top:16px"><label for="f-msg">Anything else? <span class="opt-l">(optional)</span></label><textarea id="f-msg" placeholder="Access, HOA, anything we should know"></textarea></div>
+            {consent('f-consent')}
           </fieldset>
           <div class="qnav">
             <button type="button" class="back" id="qBack" hidden>Back</button>
@@ -524,7 +538,7 @@ def styles_explorer(h='h2', hid='sx-h'):
     idx = {c['id']: i for i, c in enumerate(COLLS)}
     def btn(c):
         top = f'<em>{e(c["top"])}</em>' if c.get('top') else ''
-        return f'<button type="button" class="sx-coll" role="radio" {chk(idx[c["id"]] == 0)} data-i="{idx[c["id"]]}"><img src="{tex(c["id"], c["c"][0][0], True)}" alt="" loading="lazy"><span><b>{e(c["name"])}</b><span>{e(c["brand"])} · {len(c["c"])} colours</span>{top}</span></button>'
+        return f'<button type="button" class="sx-coll" role="radio" {chk(idx[c["id"]] == 0)} data-i="{idx[c["id"]]}"><img src="{tex(c["id"], c["c"][0][0], True)}" alt="" loading="lazy"><span><b>{e(c["name"])}</b><span>{e(c["brand"])} · {len(c["c"])} colors</span>{top}</span></button>'
     colls = ''.join(f'<p class="sx-grp">{e(g)}</p>' + ''.join(btn(COLLS[idx[cid]]) for cid in ids if cid in idx) for g, ids in GROUPS)
     sw = ''.join(f'<button type="button" class="sx-c" role="radio" {chk(j == 0)} aria-label="{e(x[1])}" title="{e(x[1])}"><img src="{tex(c0["id"], x[0], True)}" alt=""><i>{e(x[1])}</i></button>' for j, x in enumerate(c0['c']))
     pats = ''.join(f'<button type="button" class="sx-p" role="radio" {chk(k == 0)} data-k="{p}"><canvas aria-hidden="true"></canvas><i>{e(PAT_NAMES[p])}</i></button>' for k, p in enumerate(c0['pats']))
@@ -538,7 +552,7 @@ def styles_explorer(h='h2', hid='sx-h'):
     return f"""<section class="studio" id="studio" aria-labelledby="{hid}">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('Play with your project')}<{h} class="display" id="{hid}">Design your space in 3D.</{h}>
-        <p class="lede">Choose a space, a paver, a colour and a pattern. See it laid full size in a finished backyard, then add the design to your free estimate.</p></div>
+        <p class="lede">Choose a space, a paver, a color and a pattern. See it laid full size in a finished backyard, then add the design to your free estimate.</p></div>
       <div class="sx">
         <div class="sx-main">
           <div class="sx-stage m3d" id="labStage">
@@ -556,7 +570,7 @@ def styles_explorer(h='h2', hid='sx-h'):
           <div class="lab-ctrl" aria-label="Lighting and finish">
             <div class="lc lc-sun"><label class="lc-l" for="labSun">Time of day <output id="labSunOut">10:00 am</output></label><input type="range" id="labSun" min="6.5" max="19.75" step="0.25" value="10"></div>
             <div class="lc"><span class="lc-l">Finish</span><div class="seg2" data-k="finish">{seg([('natural', 'Natural'), ('sealed', 'Sealed')], 'natural')}</div></div>
-            <div class="lc"><span class="lc-l">Joint sand</span><div class="seg2" data-k="sand">{seg([('tan', 'Tan'), ('grey', 'Grey'), ('charcoal', 'Charcoal')], 'tan')}</div></div>
+            <div class="lc"><span class="lc-l">Joint sand</span><div class="seg2" data-k="sand">{seg([('tan', 'Tan'), ('grey', 'Gray'), ('charcoal', 'Charcoal')], 'tan')}</div></div>
             <button type="button" class="lc-relay" id="labRelay">{ic('i-right')}Lay it again</button>
           </div>
           <div class="sx-real" id="sxReal"></div>
@@ -569,8 +583,8 @@ def styles_explorer(h='h2', hid='sx-h'):
           <div class="sx-colls-foot"><button type="button" class="sx-more-colls" id="sxMoreColls" aria-expanded="false" aria-controls="sxColls">Show all {len(COLLS)} collections</button></div>
           <dl class="sx-spec" id="sxSpec"><div><dt>Sizes</dt><dd id="spSizes">{e(c0['sizes'])}</dd></div><div><dt>Surface</dt><dd id="spSurf">{e(c0['surface'])}</dd></div><div><dt>Patterns</dt><dd id="spPats">{len(c0['pats']) + len(c0.get('more', []))}</dd></div></dl>
           <div class="sx-links" id="sxLinks">{links}</div>
-          <div class="sp-lbl"><span>3</span>Colour <output id="sxColorName">{e(col0[1])}</output></div>
-          <div class="sx-sw sx-swl" id="sxSw" role="radiogroup" aria-label="Colour">{sw}</div>
+          <div class="sp-lbl"><span>3</span>Color <output id="sxColorName">{e(col0[1])}</output></div>
+          <div class="sx-sw sx-swl" id="sxSw" role="radiogroup" aria-label="Color">{sw}</div>
           <div class="sp-lbl"><span>4</span>Pattern <output id="sxPatName">{e(PAT_NAMES[c0['pats'][0]])}</output></div>
           <div class="sx-pats" id="sxPats" role="radiogroup" aria-label="Laying pattern">{pats}</div>
           <p class="sx-more" id="sxMore"></p>
@@ -580,10 +594,10 @@ def styles_explorer(h='h2', hid='sx-h'):
           <div class="summary"><small>Your design</small><b id="sumText">{e(c0['name'])} · {e(col0[1])}</b></div>
           {photo_upload('sx-photo')}
           <a class="btn btn-primary" href="/get-a-quote/" id="useDesign">Add this design to my estimate {ARROW}</a>
-          <p class="studio-note">Product photos, sizes and patterns from the manufacturer. Colours on screen are approximate; we bring real samples to your free estimate.</p>
+          <p class="studio-note">Product photos, sizes and patterns from the manufacturer. Colors on screen are approximate; we bring real samples to your free estimate.</p>
         </div>
       </div>
-      <div class="cats"><p>Catalogues and data sheets</p>{cats}</div>
+      <div class="cats"><p>Catalogs and data sheets</p>{cats}</div>
     </div>
   </section>"""
 
@@ -637,14 +651,14 @@ def p_product(c):
     photos = ''.join(gtile(x['th'], x['src'], f'Tremron {c["name"]}', f'{x["color"]} · Photo: Tremron', c['name']) for x in c['ph'])
     try_btn = f'<a class="btn btn-primary" href="/styles/#studio" data-try-coll="{c["id"]}">Design it in 3D {ARROW}</a>'
     main += f"""<section class="sec-tight light" aria-labelledby="spec-h"><div class="wrap">{sec_head('Product specs', 'Sizes, thickness and finish.', f'Tremron publishes these specifications for every {e(c["name"])} unit. We confirm quantities and the right thickness for your driveway, patio or pool deck at your free estimate.', 'spec-h')}<div class="units">{units}</div></div></section>
-    <section class="sec-tight" aria-labelledby="col-h"><div class="wrap">{sec_head('Colours', f'{e(c["name"])} colours.', 'Photos of each colour blend from Tremron. Colours vary by batch and screen, so we bring real samples to your free estimate.', 'col-h')}{cols}<div class="ctas">{try_btn}</div></div></section>
+    <section class="sec-tight" aria-labelledby="col-h"><div class="wrap">{sec_head('Colors', f'{e(c["name"])} colors.', 'Photos of each color blend from Tremron. Colors vary by batch and screen, so we bring real samples to your free estimate.', 'col-h')}{cols}<div class="ctas">{try_btn}</div></div></section>
     <section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap duo docs-duo"><div>{eyebrow('Patterns')}<h2 class="display h-md" id="pat-h">Installation patterns</h2><div class="docs">{pats or '<p class="lede">Laid to the layout we plan with you on site.</p>'}</div></div>
       <div>{eyebrow('Data sheets')}<h2 class="display h-md">Technical data sheets</h2><div class="docs">{sheets or '<p class="lede">Ask us for the technical sheet at your free estimate.</p>'}</div></div></div></section>"""
     if photos:
         main += f"""<section class="sec-tight" aria-labelledby="ph-h"><div class="wrap">{sec_head('Photos', f'{e(c["name"])} paver photos.', 'Real installations in Tremron photos. Tap any photo to see it larger.', 'ph-h')}<div class="gallery pgrid" data-gallery>{photos}</div></div></section>"""
     main += cta_band(f'Like {c["name"]}? Let’s plan your project.')
     prod = {'@type': 'Product', 'name': f'Tremron {c["name"]} pavers', 'brand': {'@type': 'Brand', 'name': 'Tremron'}, 'description': lede, 'image': [U(hero_img)], 'url': U(coll_url(c))}
-    page(coll_url(c), f'Tremron {c["name"]} Pavers in Jacksonville | iTOP Pavers', f'Tremron {c["name"]} pavers installed by iTOP Pavers in Jacksonville and Northeast Florida: sizes, colours, patterns, data sheets and real photos. Free estimate.',
+    page(coll_url(c), f'Tremron {c["name"]} Pavers in Jacksonville | iTOP Pavers', f'Tremron {c["name"]} pavers installed by iTOP Pavers in Jacksonville and Northeast Florida: sizes, colors, patterns, data sheets and real photos. Free estimate.',
          main, [crumbs_node(crumbs), prod], active='styles', data=js_data(False, True), prio='0.7')
 
 def compare_table():
@@ -654,7 +668,7 @@ def compare_table():
 
 def cta_band(text='Ready to plan your project?', sub=None):
     sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed & insured Florida contractor {BIZ["licence"]}.'
-    return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" alt="" loading="lazy" decoding="async">
+    return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" srcset="{img('driveway-gated')} 720w, {img('driveway-gated', False)} 1600w" sizes="(max-width:1240px) 100vw, 1240px" alt="" loading="lazy" decoding="async">
       <div><h2 class="display">{e(text)}</h2><p>{e(sub)}</p></div>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
     </div></div></section>'''
@@ -685,7 +699,7 @@ def p_home():
     hero = f"""<section class="hero" aria-labelledby="h1">
     <div class="hero-media" aria-hidden="true">
       <picture><source media="(max-width:899px)" srcset="/assets/hero-poster-sm.webp"><img class="hero-poster" src="/assets/hero-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
-      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" data-src="/assets/hero.mp4" data-src-sm="/assets/hero-sm.mp4"></video>
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="/assets/hero-poster.webp" data-src="/assets/hero.mp4" data-src-sm="/assets/hero-sm.mp4"></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-in">
@@ -707,7 +721,7 @@ def p_home():
     </div>
   </section>"""
     brands = f"""<section class="brands light" aria-label="Premium materials from trusted brands"><div class="wrap"><p class="brands-h">Premium materials from trusted brands</p>
-      <div class="brands-mq"><div class="brands-track">{''.join(f'<a href="{u}" class="brand-logo"{" aria-hidden=" + chr(34) + "true" + chr(34) + " tabindex=" + chr(34) + "-1" + chr(34) if k else ""}><img src="{im}" alt="{"" if k else e(n)}" loading="lazy"></a>' for k in range(4) for n, im, u in BRANDS)}</div></div></div></section>"""
+      <div class="brands-mq"><div class="brands-track">{''.join(f'<a href="{u}" class="brand-logo"{" aria-hidden=" + chr(34) + "true" + chr(34) + " tabindex=" + chr(34) + "-1" + chr(34) if k else " aria-label=" + chr(34) + n + " pavers" + chr(34)}><img src="{im}" alt="{"" if k else e(n)}" loading="lazy"></a>' for k in range(4) for n, im, u in BRANDS)}</div></div></div></section>"""
     pres = ''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-room="{rid}" data-coll="{cid}" data-col="{col}" data-pat="{pk}" data-type="{e(qt)}">{ic(icn)}<span>{e(lab)}</span></button>' for k, (rid, lab, icn, cid, col, pk, qt, sp) in enumerate(ROOMS))
     centers = [('fire', 'Fire pit'), ('fireplace', 'Fireplace'), ('dining', 'Dining table'), ('pool', 'Plunge pool'), ('none', 'Open patio')]
     addons = [('bench', 'Seat wall bench'), ('kitchen', 'Outdoor kitchen'), ('seating', 'Lounge seating'), ('pergola', 'Pergola'), ('planting', 'Planting')]
@@ -720,27 +734,24 @@ def p_home():
       <div class="rooms-copy" id="roomCfg">
         <p class="rc-l">Start from</p>
         <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Start from a room">{pres}</div>
-        <p class="rc-l">Centrepiece</p>
-        <div class="rc-chips" id="roomCenter" role="radiogroup" aria-label="Centrepiece">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-v="{v}">{e(t)}</button>' for k, (v, t) in enumerate(centers))}</div>
+        <p class="rc-l">Centerpiece</p>
+        <div class="rc-chips" id="roomCenter" role="radiogroup" aria-label="Centerpiece">{''.join(f'<button type="button" role="radio" aria-checked="{str(k == 0).lower()}" data-v="{v}">{e(t)}</button>' for k, (v, t) in enumerate(centers))}</div>
         <p class="rc-l">Add to your room</p>
         <div class="rc-chips rc-add" id="roomAdd">{''.join(f'<button type="button" aria-pressed="{str(v in ("bench", "seating", "planting")).lower()}" data-v="{v}">{e(t)}</button>' for v, t in addons)}</div><p class="rc-note" id="roomNote" aria-live="polite"></p>
         <p class="rc-l">Pavers <output id="roomPavName"></output></p>
         <div class="rc-pav"><select id="roomColl" aria-label="Tremron paver collection">{copts}</select><div class="rc-pat" id="roomPat" role="radiogroup" aria-label="Laying pattern"></div></div>
-        <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Colour"></div>
+        <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Color"></div>
         <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">Add this room to my estimate {ARROW}</a><a class="btn btn-ghost" href="#studio">Open the full 3D studio</a></div>
       </div></div></div></section>"""
-    BA = [('pool', 'Pool', '50% 50%', 'A torn-up pool surround with bare dirt and a covered pool', 'The same pool with a new paver deck and coping'),
-          ('yard', 'Backyard', '50% 55%', 'A plain lawn behind the house', 'The same backyard with a new pool, paver patio and fire pit lounge'),
-          ('porch', 'Entrance', '50% 60%', 'A worn front porch and old pavers', 'The same entrance with a raised paver porch and steps'),
-          ('driveway', 'Driveway', '50% 50%', 'A cracked, weed-filled concrete driveway', 'The same driveway laid in herringbone pavers')]
+    BA = BA_SETS
     k0 = BA[0]
     ba = f"""<section class="ba-sec light" id="before-after" aria-labelledby="ba-h"><div class="wrap">
-      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">Real transformations, from tired yards to finished paver spaces. Drag the handle to compare.</p></div>
+      <div class="sec-intro center">{eyebrow('Before & after')}<h2 class="display" id="ba-h">See the difference.</h2><p class="lede">{e(BA_INTRO)} Drag the handle to compare.</p></div>
       <div class="ba-tabs" role="tablist" aria-label="Project">{''.join(f'<button type="button" role="tab" aria-selected="{str(k == 0).lower()}" data-ba="{sid}" data-ar="{ar}" data-alt-b="{e(ab)}" data-alt-a="{e(aa)}" data-a="/assets/ba-{sid}-after.webp" data-b="/assets/ba-{sid}-before.webp">{e(lab)}</button>' for k, (sid, lab, ar, ab, aa) in enumerate(BA))}</div>
       <div class="ba" id="ba" style="--pos:{k0[2]}"><img class="ba-a" src="/assets/ba-{k0[0]}-after.webp" alt="{e(k0[4])}" decoding="async" loading="lazy"><div class="ba-b"><img src="/assets/ba-{k0[0]}-before.webp" alt="{e(k0[3])}" decoding="async" loading="lazy"></div>
         <span class="ba-l ba-lb">Before</span><span class="ba-l ba-la">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" class="ba-r"><span class="ba-h" aria-hidden="true"></span></div>
-      <p class="ba-note">Real transformations · Pool, backyard and entrance photos: Unilock. Driveway photos: Carvalho Pro Services. <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
-    work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p></div></div>
+      <p class="ba-note">{e(BA_NOTE)} <a href="/get-a-quote/">Get a free estimate for your own transformation</a></p></div></section>"""
+    work = f"""<section class="work" id="work" aria-labelledby="work-h"><div class="wrap"><div class="sec-intro center">{eyebrow('Our work')}<h2 class="display" id="work-h">Projects that speak for themselves.</h2><p class="lede">Driveways, patios, pool decks and outdoor living across Northeast Florida. Tap any photo to see it larger.</p><button type="button" class="mq-pause" data-mq-pause aria-pressed="false">{ic('i-pause')}<span>Pause motion</span></button></div></div>
       {work_rows()}<div class="wrap"><div class="work-foot"><a class="btn btn-primary" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
     import urllib.parse as _up
     q = _up.quote_plus(f'{BIZ["name"]}, {ADDRESS_ONE_LINE}')
@@ -748,7 +759,7 @@ def p_home():
       <figure class="meet-ph"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ['manager'])}, Manager of iTOP Pavers" loading="lazy" decoding="async" width="720" height="900"></figure>
       <div>{eyebrow('Meet the manager')}<h2 class="display" id="meet-h">{e(BIZ['manager'])}</h2><p class="meet-role">Manager, iTOP Pavers</p>
         <p class="lede">{e(ABOUT['intro'])}</p><p class="meet-story">{e(ABOUT['story'][1])}</p>
-        <ul class="ticks"><li>Licensed and insured Florida contractor {BIZ['licence']}</li><li>{BIZ['experience']} building outdoor spaces</li><li>Pavers, pools and remodeling from one team</li></ul>
+        <ul class="ticks"><li>Licensed and insured Florida contractor {BIZ['licence']}</li><li>{BIZ['experience']} in construction, building in Florida since 2017</li><li>Pavers, pools and remodeling from one team</li></ul>
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your project with Fabio {ARROW}</a><a class="btn btn-ghost" href="/about/">About iTOP Pavers</a></div></div></div></section>"""
     location = f"""<section class="loc light" id="location" aria-labelledby="loc-h"><div class="wrap loc-in">
       <div class="loc-copy"><span class="loc-ic">{ic('i-pin')}</span><h2 class="display" id="loc-h">Rooted in Jacksonville.</h2>
@@ -760,7 +771,7 @@ def p_home():
     </div></section>"""
     simband = f"""<section class="simband" id="simulator" aria-labelledby="simb-h"><div class="wrap simband-in">
       <div class="simband-copy">{eyebrow('Estimate simulator')}<h2 class="display h-md" id="simb-h">Get your free quote in about a minute.</h2>
-        <p class="lede">Six quick questions about your project. We call you back within one business day to book your free on-site estimate.</p></div>
+        <p class="lede">{len(SIM)} quick questions about your project. We call you back within one business day to book your free on-site estimate.</p></div>
       <div class="simband-go"><p class="simband-q">What are you planning?</p>
         <div class="simband-chips">{''.join(f'<button type="button" data-sim="{e(t)}">{e(t)}</button>' for t in SIM_BAND)}<button type="button" data-sim="">Something else</button></div>
         <button type="button" class="btn btn-primary" data-sim="">Start the estimate simulator {ARROW}</button></div>
@@ -784,7 +795,7 @@ def p_home():
   </div></section>
   {quote_form()}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
-         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living across Jacksonville, St. Augustine and St. Johns County. Licensed & insured, CBC 1264958.',
+         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living in Duval, St. Johns, Clay and Nassau counties. Licensed & insured, CBC 1264958.',
          main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ, '/')], data=js_data(True, True), prio='1.0', body='home')
 
 def p_services():
@@ -828,7 +839,7 @@ def p_service(s):
     cats = INSPO_FOR.get(s['slug'])
     if cats and inspo_items(cats):
         ideas = (f'<section class="sec-tight{"" if last_light else " light"}" aria-labelledby="idea-h"><div class="wrap">'
-                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to help you picture the space. Bring a favourite to your free estimate.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
+                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to help you picture the space. Bring a favorite to your free estimate.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
     main = page_hero(crumbs, s['group'], e(s['h1']), e(s['answer']), aside, bg=img(s['img']) if s['img'] else None)
     main += f'''<section class="svc-body light" aria-labelledby="inc-h"><div class="wrap svc-cols">
       <div>
@@ -856,27 +867,27 @@ def p_service(s):
     page(svc_url(s), s['title'], s['desc'], main, [service_node(s), faq_node(s['faqs'], svc_url(s)), crumbs_node(crumbs)], active=s['group'], data=js_data(True, True), prio='0.9')
 
 def belgard_block():
-    """Belgard collections we also install. Colours vary by region, so they are confirmed at the estimate. Photos: Belgard (credited, not watermarked)."""
+    """Belgard collections we also install. Colors vary by region, so they are confirmed at the estimate. Photos: Belgard (credited, not watermarked)."""
     cards = ''.join(f'''<article class="bel"><figure><img src="/img/pavers/belgard-{b["id"]}.webp" alt="Belgard {e(b["name"])} pavers" loading="lazy" decoding="async"{' style="object-position:50% 85%"' if b["id"] == "papyrus" else ''}><figcaption>Photo: Belgard</figcaption></figure>
       <h3>{e(b["name"])}</h3><p>{e(b["d"])}</p>{f'<p class="bel-sz">{e(b["sizes"])}</p>' if b["sizes"] else ''}</article>''' for b in BELGARD)
     also = ' and '.join(BELGARD_ALSO)
-    return f'''<section class="sec-tight light" id="belgard" aria-labelledby="bel-h"><div class="wrap">{sec_head('Also available', 'Belgard pavers, on request.', 'We also install these Belgard collections. Belgard colours vary by region, so we confirm the exact colours and bring samples to your free estimate.', 'bel-h')}
+    return f'''<section class="sec-tight light" id="belgard" aria-labelledby="bel-h"><div class="wrap">{sec_head('Also available', 'Belgard pavers, on request.', 'We also install these Belgard collections. Belgard colors vary by region, so we confirm the exact colors and bring samples to your free estimate.', 'bel-h')}
       <div class="bels">{cards}</div><p class="bel-also">Also ask us about {e(also)}.</p></div></section>'''
 
 def p_styles():
     crumbs = [('Home', '/'), ('Paver styles', '/styles/')]
-    main = page_hero(crumbs, 'Paver styles', 'Paver styles, colours & patterns',
-                     f'iTOP Pavers installs all {len(COLLS)} Tremron paver collections, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone, and Belgard collections on request. Choose a collection and colour below, see it laid to scale, and compare pavers with concrete and travertine.', cls='short edge-dark', bg='/img/pavers/installed-olde-towne.webp')
-    main += f'''<section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', f'The {len(COLLS)} Tremron collections we install.', 'Every collection comes in several colour blends. We help you choose at your free consultation and bring real samples.', 'col-h')}
-      <div class="colls">{''.join(f'<a class="coll" href="{coll_url(c)}"><img src="{c["ph"][0]["th"] if c["ph"] else tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">{e(c["sizes"])} · {len(c["c"])} colours · View specs</p></a>' for c in COLLS)}</div></div></section>'''
+    main = page_hero(crumbs, 'Paver styles', 'Paver styles, colors & patterns',
+                     f'iTOP Pavers installs all {len(COLLS)} Tremron paver collections, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone, and Belgard collections on request. Choose a collection and color below, see it laid to scale, and compare pavers with concrete and travertine.', cls='short edge-dark', bg='/img/pavers/installed-olde-towne.webp')
+    main += f'''<section class="sec-tight light" aria-labelledby="col-h"><div class="wrap">{sec_head('Collections', f'The {len(COLLS)} Tremron collections we install.', 'Every collection comes in several color blends. We help you choose at your free consultation and bring real samples.', 'col-h')}
+      <div class="colls">{''.join(f'<a class="coll" href="{coll_url(c)}"><img src="{c["ph"][0]["th"] if c["ph"] else tex(c["id"], c["c"][0][0])}" alt="{e(c["name"])} pavers" loading="lazy" decoding="async"><h3>{e(c["name"])}</h3><p>{e(c["d"])}</p><p class="blends">{e(c["sizes"])} · {len(c["c"])} colors · View specs</p></a>' for c in COLLS)}</div></div></section>'''
     main += styles_explorer('h2', 'sx-h2')
     main += f'''<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head('Installation patterns', 'Patterns for each collection.', 'Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.', 'pat-h')}{patterns_block()}</div></section>
     <section class="sec-tight" aria-labelledby="cmp-h"><div class="wrap">{sec_head('Compare materials', 'Pavers vs concrete vs travertine.', 'A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.', 'cmp-h')}{compare_table()}</div></section>
     {belgard_block()}
 
     {cta_band('Found a style you like?')}'''
-    page('/styles/', 'Paver Styles, Colours & Patterns | iTOP Pavers Jacksonville',
-         'All 14 Tremron paver collections in every colour, plus Belgard. See them laid to scale and compare pavers, concrete and travertine. iTOP Pavers, Jacksonville.',
+    page('/styles/', 'Paver Styles, Colors & Patterns | iTOP Pavers Jacksonville',
+         'All 14 Tremron paver collections in every color, plus Belgard. See them laid to scale and compare pavers, concrete and travertine. iTOP Pavers, Jacksonville.',
          main, [crumbs_node(crumbs), {'@type': 'ItemList', '@id': U('/styles/#collections'), 'name': 'Tremron paver collections installed by iTOP Pavers',
                 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': {'@type': 'Product', 'name': f'Tremron {c["name"]} pavers', 'brand': {'@type': 'Brand', 'name': 'Tremron'},
                 'description': c['d'], 'image': U(tex(c['id'], c['c'][0][0])), 'url': c['url']}} for i, c in enumerate(COLLS)]}], active='styles', data=js_data(False, True), prio='0.8')
@@ -886,7 +897,7 @@ def p_projects():
     main = page_hero(crumbs, 'Projects', 'Paver projects in Northeast Florida',
                      'These are real iTOP Pavers jobs: paver driveways, pool decks, patios, front entries and a screen enclosure, built by our own crew for homeowners across Northeast Florida. Filter by the space you are planning and tap any photo to see it larger.', cls='short', bg=img('patio-circle', False))
     main += f'<section class="sec-tight light" aria-label="Project gallery"><div class="wrap">{projects_block(PROJ)}</div></section>'
-    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to help you picture your space. Bring a favourite to your free estimate and we will talk through how it would work in your yard.", "ideas-h")}{inspo_block()}</div></section>'
+    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to help you picture your space. Bring a favorite to your free estimate and we will talk through how it would work in your yard.", "ideas-h")}{inspo_block()}</div></section>'
     main += cta_band('Planning something similar?')
     gal = {'@type': 'ImageGallery', '@id': U('/projects/#gallery'), 'name': 'iTOP Pavers projects', 'image': [{'@type': 'ImageObject', 'contentUrl': U(img(p['img'], not p.get('full'))), 'name': p['title'], 'description': p['sub']} for p in PROJ]}
     page('/projects/', 'Paver Projects in Jacksonville & NE Florida | iTOP Pavers',
@@ -956,7 +967,7 @@ def p_contact():
     maps = 'https://www.google.com/maps/search/?api=1&query=' + ADDRESS_ONE_LINE.replace(' ', '+').replace(',', '%2C')
     main = page_hero(crumbs, 'Contact', 'Contact iTOP Pavers',
                      f'Call or WhatsApp iTOP Pavers on {BIZ["phone"]}, email {BIZ["email"]}, or visit our office at {e(ADDRESS_ONE_LINE)}. The office is open Monday to Friday 8 am to 6 pm and Saturday 9 am to 1 pm, and we offer free on-site estimates.', cls='short', bg=img('front-entry'))
-    cards = [('i-phone', 'Call or WhatsApp', f'<a href="tel:{BIZ["phone_e164"]}">{BIZ["phone"]}</a>'), ('i-mail', 'Email', f'<a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>'),
+    cards = [('i-phone', 'Call', f'<a href="tel:{BIZ["phone_e164"]}">{BIZ["phone"]}</a>'), ('i-wa', 'WhatsApp', f'<a href="{BIZ["whatsapp"]}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">Message us on WhatsApp</a>'), ('i-mail', 'Email', f'<a href="mailto:{BIZ["email"]}">{BIZ["email"]}</a>'),
              ('i-pin', 'Office', f'{e(BIZ["street"])}<br>{BIZ["city"]}, {BIZ["region"]} {BIZ["zip"]}<br><a href="{e(maps)}" target="_blank" rel="noopener">Open in Google Maps</a>'), ('i-clock', 'Office hours', hours_html())]
     main += '<section class="sec-tight light" aria-label="Contact details"><div class="wrap"><div class="contact-cards">' + ''.join(f'<div class="cc">{ic(i)}<h2>{t}</h2><div>{v}</div></div>' for i, t, v in cards) + '</div></div></section>'
     main += quote_form('h2')
@@ -966,15 +977,25 @@ def p_contact():
 
 def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]
+    # audit BUG-12: the form comes first here (no photo, the hero button jumps to the form instead of reloading the page)
     main = page_hero(crumbs, 'Free estimate', 'Get a free paver estimate',
-                     'Tell iTOP Pavers what you are planning in four quick steps. We call you within one business day to book a free on-site consultation, measure the space and give you a detailed written estimate, with no obligation.', cls='short edge-dark', bg=img('driveway-curved'))
-    main += quote_form('h2')
+                     'Tell iTOP Pavers what you are planning in four quick steps. We call you within one business day to book a free on-site consultation, measure the space and give you a detailed written estimate, with no obligation.', cls='short qhero')
+    main = main.replace('href="/get-a-quote/">Get a free estimate', 'href="#quote">Start my estimate', 1)
+    main += quote_form('h2').replace('class="quote light"', 'class="quote light quote-first"', 1)
     page('/get-a-quote/', 'Free Paver Estimate in Jacksonville, FL | iTOP Pavers',
          'Request a free on-site estimate for a paver patio, driveway, pool deck or outdoor living project in Northeast Florida. We call within one business day.',
          main, [crumbs_node(crumbs)], data=js_data(False, True), prio='0.8')
 
+LEGAL_IDS = {'TEXT MESSAGES (SMS)': 'sms', 'GOOGLE MAPS AND PHOTO UPLOADS': 'maps-photos', 'SUMMARY OF KEY POINTS': 'summary'}
+
 def legal_html(slug):
     h = read(f'src/content/legal/{slug}.html')
+    # the template's table of contents gives the anchor name of each numbered section, in order
+    m = re.search(r'TABLE OF CONTENTS\s*</h3>(.*?)<h3>\s*1\.', h, flags=re.S | re.I)
+    toc_ids = re.findall(r'href="[^"]*#([^"]+)"', m.group(1)) if m else []
+    # the template linked to another company's copy of the same page: keep every link on this page
+    h = re.sub(r'href="https?://(?:www\.)?shinemasterpro\.com/[^"#]*#([^"]*)"', r'href="#\1"', h)
+    h = re.sub(r'href="https?://(?:www\.)?shinemasterpro\.com/[^"]*"', 'href="#toc"', h)
     h = re.sub(r'<strong>\s*<strong>(.*?)</strong>\s*</strong>', r'<strong>\1</strong>', h, flags=re.S)
     h = re.sub(r'^\s*<h1>.*?</h1>\s*(<h2>.*?</h2>)?', '', h, count=1, flags=re.S)
     h = re.sub(r'<h3>\s*(PRIVACY POLICY|COOKIE POLICY|TERMS OF USE)\s*</h3>', '', h, flags=re.I)
@@ -983,13 +1004,29 @@ def legal_html(slug):
     h = re.sub(r'<h3>(?=[^<]*(\d+\.|SUMMARY))', '<h2>', h)
     h = re.sub(r'<h2>([^<]*)</h3>', r'<h2>\1</h2>', h)
     h = h.replace('<h1>', '<h2>').replace('</h1>', '</h2>')
-    h = re.sub(r'<h3>([^<a-z]*[A-Z][^<a-z]*)</h3>', r'<h2></h2>', h)   # ALL-CAPS section titles are top-level sections
+    h = re.sub(r'<h3>([^<a-z]*[A-Z][^<a-z]*)</h3>', r'<h2>\1</h2>', h)   # ALL-CAPS section titles are top-level sections
     if slug == 'terms-of-use':
         # Documented factual corrections (the old Terms were a template from another business). Client's lawyer to review.
         h = h.replace('We provide professional residential and commercial cleaning services. We offer regular cleaning, deep cleaning, move-i/move-out cleaning, office cleaning and Airbnb cleaning.',
                       'We provide paver and outdoor living construction services, including paver patios, driveways, pool decks, walkways, paving maintenance, fiberglass pools, outdoor kitchens, pergolas and gazebos, retaining walls and fire pits, and screen enclosures.')
         h = h.replace('+1 (951) 719-0366', '(904) 525-9191')
-    return h
+    # ids on the section headings, so every in-page link lands, plus a fresh contents list
+    toc = []
+    def hid(mo):
+        txt = re.sub(r'<[^>]+>', '', mo.group(1)).replace('&nbsp;', ' ').strip()
+        num = re.match(r'(\d+)\.', txt)
+        i = (toc_ids[int(num.group(1)) - 1] if num and int(num.group(1)) <= len(toc_ids) else
+             LEGAL_IDS.get(txt.upper()) or re.sub(r'[^a-z0-9]+', '-', txt.lower()).strip('-')[:40])
+        if num or txt.upper() in LEGAL_IDS: toc.append((i, txt))
+        return f'<h2 id="{i}">{mo.group(1)}</h2>'
+    h = re.sub(r'<h2>(.*?)</h2>', hid, h, flags=re.S)
+    h = re.sub(r'<h3>\s*(?:<strong>)?\s*Personal information you disclose to us', lambda mo: mo.group(0).replace('<h3>', '<h3 id="personalinfo">', 1), h, count=1)
+    ids = set(re.findall(r'\sid="([^"]+)"', h)) | {'toc'}
+    h = re.sub(r'href="#([^"]*)"', lambda mo: mo.group(0) if mo.group(1) in ids else 'href="#toc"', h)
+    nav = ('<nav class="legal-toc" id="toc" aria-label="Contents"><h2>Contents</h2><ol>' +
+           ''.join(f'<li><a href="#{i}">{e(re.sub(r"^\d+\.\s*", "", t).capitalize())}</a></li>' for i, t in toc if i != 'summary') + '</ol></nav>') if len(toc) > 3 else ''
+    m = re.search(r'<h2 id="(?!summary)', h)
+    return h[:m.start()] + nav + h[m.start():] if nav and m else h
 
 def p_legal(slug, title_short, title):
     crumbs = [('Home', '/'), (title_short, f'/{slug}/')]
@@ -1002,7 +1039,7 @@ def p_thanks(slug, h1):
       <p class="lede">We’ll call you within one business day to book your free on-site visit. Need us sooner? Call or WhatsApp {BIZ['phone']}.</p>
       <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to home {ARROW}</a><a class="btn btn-ghost" href="/projects/">See our projects</a></div></div></section>
     <section class="sec-tight light" aria-labelledby="next-h"><div class="wrap">{sec_head('What happens next', 'Three simple steps.', 'No pressure and no obligation at any point.', 'next-h')}
-      <ol class="steps next-steps"><li class="step"><div class="n">01</div><h3>We call you</h3><p>Within one business day, to book a time that suits you.</p></li><li class="step"><div class="n">02</div><h3>Free on-site visit</h3><p>We measure the space and talk through layout, pavers and colours with you.</p></li><li class="step"><div class="n">03</div><h3>Written estimate</h3><p>A detailed estimate in writing, so you know exactly what is included.</p></li></ol>
+      <ol class="steps next-steps"><li class="step"><div class="n">01</div><h3>We call you</h3><p>Within one business day, to book a time that suits you.</p></li><li class="step"><div class="n">02</div><h3>Free on-site visit</h3><p>We measure the space and talk through layout, pavers and colors with you.</p></li><li class="step"><div class="n">03</div><h3>Written estimate</h3><p>A detailed estimate in writing, so you know exactly what is included.</p></li></ol>
     </div></section>'''
     page(f'/{slug}/', f'{h1} | iTOP Pavers', 'Thank you for contacting iTOP Pavers. We will call you within one business day.', main, [], noindex=True, sitemap=False)
 
@@ -1030,7 +1067,7 @@ def write_files():
             '## Services', *[f'- [{s["name"]}]({U(svc_url(s))}): {s["card"]}' for s in SERVICES], '',
             '## Area served', f'{towns_inline()}, Northeast Florida. Office: {ADDRESS_ONE_LINE}.', '',
             '## Contact', f'- Phone / WhatsApp: {BIZ["phone"]}', f'- Email: {BIZ["email"]}', f'- Address: {ADDRESS_ONE_LINE}', f'- Office hours: {hrs}', f'- Instagram: {BIZ["instagram"]}', f'- Facebook: {BIZ["facebook"]}', '',
-            '## Products', f'- All {len(COLLS)} Tremron paver collections in every colour (Mega Olde Towne installed most): ' + ', '.join(c['name'] for c in COLLS) + '.', '- Belgard pavers on request: ' + ', '.join(b['name'] for b in BELGARD) + '.', '',
+            '## Products', f'- All {len(COLLS)} Tremron paver collections in every color (Mega Olde Towne installed most): ' + ', '.join(c['name'] for c in COLLS) + '.', '- Belgard pavers on request: ' + ', '.join(b['name'] for b in BELGARD) + '.', '',
             '## How iTOP builds a paver surface', *[f'{i + 1}. {n}: {t}' for i, (n, t, _) in enumerate(LAYERS)], '',
             '## Common questions', *[f'- {q} {a}' for q, a in FAQ], '',
             '## Key pages', f'- [Home]({U("/")})', f'- [All services]({U("/services/")})', f'- [Paver styles, patterns and material comparison]({U("/styles/")})', f'- [Projects]({U("/projects/")})',
@@ -1051,6 +1088,7 @@ def copy_assets():
     for sub in ('assets/fonts', 'assets/vendor', 'img/pavers'): (D / sub).mkdir(parents=True, exist_ok=True)
     (D / 'assets' / 'site.css').write_text(CSS, encoding='utf-8')
     (D / 'assets' / 'app.js').write_text(APP, encoding='utf-8')
+    (D / 'assets' / 'analytics.js').write_text(ANA, encoding='utf-8')
     for f in (R / 'assets' / 'fonts').glob('*.woff2'): shutil.copy2(f, D / 'assets' / 'fonts' / f.name)
     shutil.copy2(R / 'assets' / 'vendor' / 'three.min.js', D / 'assets' / 'vendor' / 'three.min.js')
     for f in (R / 'assets' / 'brand').glob('*'): shutil.copy2(f, (D / f.name) if f.name in BRAND_ROOT else (D / 'assets' / f.name))

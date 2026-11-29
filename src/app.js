@@ -140,6 +140,14 @@ uplSync();
 const uplFiles=()=>upl.list.map((p,i)=>{const b=atob(p.d.split(',')[1]),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);
   return new File([a],(p.n||'photo-'+(i+1)).replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});});
 
+const T=(n,p)=>{try{window.track&&window.track(n,p);}catch(_){}};
+/* service area check (audit BUG-13): non-blocking note for ZIPs outside Duval, St. Johns, Clay and Nassau */
+const inArea=z=>{z=String(z||'').trim().slice(0,5);if(!/^\d{5}$/.test(z))return null;const q=document.getElementById('quote'),L=((q&&q.dataset.zips)||'').split(' ');return z.startsWith('322')||L.includes(z);};
+
+/* SMS / call consent: the same optional box in the form, simulator and chat; every lead carries the answer and the exact wording */
+function consentOf(root){const c=root&&root.querySelector('[data-consent]'),t=root&&root.querySelector('[data-consent-text]');
+  return {sms_consent:c&&c.checked?'yes':'no',consent_text:t?t.textContent.trim():'',consent_ts:new Date().toISOString(),consent_page:location.pathname};}
+
 /* ---------------- quote form ---------------- */
 function selectType(t){const r=$$('input[name="type"]').find(i=>i.value===t);if(r)r.checked=true;try{sessionStorage.setItem('itop-type',t);}catch(_){}}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a)selectType(a.dataset.q);});
@@ -148,8 +156,10 @@ function renderDesignBox(){
   const roomChip=room?`<div class="design-chip" style="margin-bottom:8px"><div><small>Your outdoor room</small><b>${esc(room)}</b><a href="/#rooms">Change</a></div></div>`:'';
   box.innerHTML=roomChip+(design&&design.used
     ?`<div class="design-chip"><img src="${texSrc(design.coll.id,design.color[0],1)}" alt=""><div><small>Paver selection</small><b>${esc(designText())}</b><a href="/styles/">Change</a></div></div>`
-    :(room?'':`<div class="design-chip"><div><small>No paver style yet</small><b>Want to pick a style and colour first?</b><a href="/styles/">Browse paver styles</a></div></div>`));
+    :(room?'':`<div class="design-chip"><div><small>No paver style yet</small><b>Want to pick a style and color first?</b><a href="/styles/">Browse paver styles</a></div></div>`))
+    +(upl.list.length?`<div class="design-ph"><small>Your photos from the 3D Studio (${upl.list.length}) will be sent with this request</small><ul>${upl.list.map((p,i)=>`<li><img src="${p.d}" alt="Your photo ${i+1}"><button type="button" class="upl-x" data-dph-x="${i}" aria-label="Remove photo ${i+1}">×</button></li>`).join('')}</ul></div>`:'');
 }
+document.addEventListener('click',e=>{const x=e.target.closest('[data-dph-x]');if(!x)return;upl.list.splice(+x.dataset.dphX,1);uplSave();uplSync();renderDesignBox();});
 const qform=$('#qform');
 if(qform){
   try{const t=sessionStorage.getItem('itop-type');if(t)selectType(t);}catch(_){}
@@ -157,10 +167,10 @@ if(qform){
   let qStep=1; const qBack=$('#qBack'), qNext=$('#qNext');
   const showStep=(n,focus)=>{qStep=n;$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==n);$$('#qsteps li').forEach((li,i)=>{li.className=i+1<n?'past':i+1===n?'on':'';});
     qBack.hidden=n===1;qNext.innerHTML=n===4?'Submit <svg aria-hidden="true"><use href="#i-arrow"/></svg>':'Next <svg aria-hidden="true"><use href="#i-right"/></svg>';
-    if(n===4)renderDesignBox();if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
+    if(n===4)renderDesignBox();T('estimate_step',{step:n});if(focus){const c=$('#qcard').getBoundingClientRect();if(c.top<70)scrollTo({top:scrollY+c.top-90,behavior:reduce?'auto':'smooth'});const el=$(`#qform fieldset[data-step="${n}"]`).querySelector('input,textarea');el&&el.focus({preventScroll:true});}};
   const setErr=(id,msg)=>{const el=$('#e-'+id);if(el)el.textContent=msg;const f=$('#f-'+id);if(f){if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');}return !msg;};
   const validate=n=>{const v=id=>$('#'+id).value.trim();
-    if(n===3)return setErr('type',$('input[name="type"]:checked')?'':'Choose the project closest to yours.');
+    if(n===3)return setErr('type',$('input[name="type"]:checked')?'':'Choose a project type, or pick “Not sure yet”.');
     if(n===4)return setErr('time',$('input[name="time"]:checked')?'':'Pick a rough start time. “Just exploring” is fine.');
     let ok=true,first=null;const chk=(id,cond,msg)=>{if(!setErr(id,cond?'':msg)){ok=false;first=first||$('#f-'+id);}};
     if(n===1){chk('name',v('f-name'),'Enter your name so we know who to ask for.');
@@ -168,10 +178,14 @@ if(qform){
     chk('phone',/^\+?[\d\s().-]+$/.test(ph)&&d.length>=7&&d.length<=15,'Enter a phone number we can reach you on.');
     chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('f-email')),'Enter an email like name@example.com.');}
     if(n===2){chk('addr',v('f-addr').length>=5,'Enter the street address where the work will be done.');
-    chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');}
+    chk('zip',/^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(v('f-zip')),'Enter your ZIP or postal code.');zipNote();}
     if(first)first.focus();return ok;};
+  const zn=$('#zipNote'),zipNote=()=>{if(!zn)return;const a=inArea($('#f-zip').value);zn.hidden=a!==false;};
+  $('#f-zip').addEventListener('blur',zipNote);
+  qform.addEventListener('focusin',()=>T('estimate_start'),{once:true});
   qform.addEventListener('submit',e=>{
     e.preventDefault(); if(!validate(qStep))return; if(qStep<4){showStep(qStep+1,true);return;}
+    T('estimate_submit',{project:$('input[name="type"]:checked').value});
     const full=$('#f-name').value.trim(),name=full.split(' ')[0],type=$('input[name="type"]:checked').value;
     const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:'Not given';};
     const F={project:type,size:val('size'),start:val('time'),pavers:design&&design.used?designText():'',notes:$('#f-msg').value.trim(),name:full,phone:$('#f-phone').value.trim(),address:$('#f-addr').value.trim(),email:$('#f-email').value.trim(),zip:$('#f-zip').value.trim()};
@@ -184,9 +198,11 @@ if(qform){
     /* 1. CRM webhook set: post everything, photo included (TODO(client): webhook URL in site_data QUOTE) */
     const hook=$('#quote')&&$('#quote').dataset.hook;
     if(hook){/* GoHighLevel inbound webhook: a simple form-encoded POST (no CORS preflight); the opaque reply is fine, a network failure falls back */
-      const parts=full.split(/\s+/),sp=new URLSearchParams({...F,full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),address1:F.address,postal_code:F.zip,message:body,source:location.href});
+      const parts=full.split(/\s+/),sp=new URLSearchParams({...F,...consentOf(qform),in_service_area:String(inArea(F.zip)!==false),photo_count:String(upl.list.length),full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),address1:F.address,postal_code:F.zip,message:body,source:location.href});
       qNext.disabled=true;qNext.textContent='Sending…';card.setAttribute('aria-busy','true');
-      fetch(hook,{method:'POST',mode:'no-cors',body:sp}).then(thanks).catch(()=>fallback());return;}
+      fetch(hook,{method:'POST',mode:'no-cors',body:sp}).then(()=>{thanks();
+        if(upl.list.length){const ph=new URLSearchParams({form:'Estimate photos',full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),email:F.email,phone:F.phone,photo_count:String(upl.list.length),source:location.href});
+          upl.list.forEach((x,i)=>ph.append('photo_'+(i+1),x.d));fetch(hook,{method:'POST',mode:'no-cors',body:ph}).catch(()=>{});}}).catch(()=>fallback());return;}
     fallback();
     function fallback(){
       /* 2. no webhook yet: the visitor sends it from their own phone (share sheet carries the photo) or email app, so no lead is lost */
@@ -206,8 +222,11 @@ if(qform){
   const dlg=$('#sim');if(!dlg)return;
   const form=$('#simForm'),steps=$$('.sim-step',dlg),prev=$('#simPrev'),next=$('#simNext'),nEl=$('#simN'),bar=$('.sim-bar i',dlg);let i=0,from=null;
   const NEXT='Next <svg aria-hidden="true"><use href="#i-right"/></svg>',SUB='Submit <svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+  const skip=s=>s.dataset.k==='city'&&/in Jacksonville/.test(val('distance'));
+  const go=d=>{let j=i+d;while(steps[j]&&skip(steps[j]))j+=d;return j;};
   const show=k=>{i=Math.max(0,Math.min(steps.length-1,k));steps.forEach((s,j)=>s.hidden=j!==i);prev.hidden=i===0;
-    const last=i===steps.length-1;next.innerHTML=last?SUB:NEXT;nEl.textContent=`${i+1} of ${steps.length}`;bar.style.width=((i+1)/steps.length*100)+'%';
+    const vis=steps.filter(s=>!skip(s)),n=vis.indexOf(steps[i])+1;
+    const last=i===steps.length-1;next.innerHTML=last?SUB:NEXT;nEl.textContent=`${n} of ${vis.length}`;bar.style.width=(n/vis.length*100)+'%';if(dlg.open)T('sim_step',{step:n});
     const f=steps[i].querySelector('input:checked')||steps[i].querySelector('input');if(f&&dlg.open)f.focus({preventScroll:true});};
   const err=(m)=>{steps[i].querySelector('.sim-err').textContent=m||'';};
   const val=k=>{const s=steps.find(x=>x.dataset.k===k);if(!s)return '';const c=s.querySelector('input:checked');return c?c.value:(s.dataset.kind==='text'?s.querySelector('input').value.trim():'');};
@@ -221,15 +240,15 @@ if(qform){
       if(d.length<7||d.length>15)return err('Enter a phone number we can reach you on.'),$('#sim-phone').focus(),false;}
     err('');return true;};
   const open=pre=>{from=document.activeElement;if(pre){const r=$$('input[name="sim-project"]',dlg).find(x=>x.value===pre);if(r){r.checked=true;}}
-    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.documentElement.classList.add('lock-sim');show(pre&&i===0?1:i);};
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');T('sim_start',{project:pre||''});document.documentElement.classList.add('lock-sim');show(pre&&i===0?1:i);};
   const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open');};
   dlg.addEventListener('close',()=>{document.documentElement.classList.remove('lock-sim');from&&from.focus&&from.focus({preventScroll:true});});
   dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-sim-x]'))close();});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;e.preventDefault();open(b.dataset.sim);});
-  prev.addEventListener('click',()=>{err('');show(i-1);});
-  form.addEventListener('change',e=>{if(e.target.type==='radio'){err('');setTimeout(()=>{if(i<steps.length-1)show(i+1);},180);}});
-  form.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;if(i<steps.length-1)return show(i+1);
-    const full=v('sim-name'),parts=full.split(/\s+/),F={form:'Estimate simulator',project:val('project'),size:val('size'),distance:val('distance'),city:val('city'),start:val('start'),name:full,phone:v('sim-phone'),email:v('sim-email')};
+  prev.addEventListener('click',()=>{err('');show(go(-1));});
+  form.addEventListener('change',e=>{if(e.target.type==='radio'){err('');setTimeout(()=>{if(i<steps.length-1)show(go(1));},180);}});
+  form.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;if(i<steps.length-1)return show(go(1));T('sim_submit',{project:val('project')});
+    const full=v('sim-name'),parts=full.split(/\s+/),F={form:'Estimate simulator',project:val('project'),size:val('size'),distance:val('distance'),city:val('city')||(/in Jacksonville/.test(val('distance'))?'Jacksonville':''),start:val('start'),name:full,phone:v('sim-phone'),email:v('sim-email')};
     const msg=[`Estimate simulator`,`Project: ${F.project}`,`Size: ${F.size}`,`Distance from Jacksonville: ${F.distance}`,`City: ${F.city}`,`Start: ${F.start}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Email: ${F.email}`].join('\n');
     const body=$('.sim-body',dlg),nav=$('.sim-nav',dlg);
     const done=()=>{nav.hidden=true;bar.style.width='100%';body.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(parts[0])}!</h3><p>Your request has been submitted. Our team will get in touch with you soon.</p></div>`;};
@@ -237,7 +256,7 @@ if(qform){
       body.innerHTML=`<div class="done"><h3>We couldn’t send that just now.</h3><p>Please send it to our office instead and we’ll call you within one business day.</p><div class="ctas"><a class="btn btn-primary" href="${mail}">Email my request</a><a class="btn btn-ghost" href="tel:+19045259191">Call (904) 525-9191</a></div></div>`;};
     const hook=dlg.dataset.hook;if(!hook)return fail();
     next.disabled=true;next.textContent='Sending…';
-    fetch(hook,{method:'POST',mode:'no-cors',body:new URLSearchParams({...F,full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),message:msg,source:location.href})}).then(done).catch(fail);});
+    fetch(hook,{method:'POST',mode:'no-cors',body:new URLSearchParams({...F,...consentOf(form),full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),message:msg,source:location.href})}).then(done).catch(fail);});
   show(0);
 })();
 
@@ -250,7 +269,7 @@ let lbOpen=()=>{};
     lbImg.alt=t.dataset.ex?`${t.dataset.title} (example design)`:t.dataset.title||'';
     lbCap.innerHTML=`<small>${esc(t.dataset.f||'')} · ${lbI+1} / ${cur.length}</small><b>${esc(t.dataset.title||'')}</b><span>${esc(t.dataset.sub||'')}</span>`;};
   const close=()=>{lb.hidden=true;document.documentElement.classList.remove('lock');from&&from.focus();};
-  lbOpen=(list,i)=>{from=document.activeElement;cur=list;show(i);lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();};
+  lbOpen=(list,i)=>{T('gallery_open');from=document.activeElement;cur=list;show(i);lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();};
   $$('[data-gallery]').forEach(g=>{
     const tiles=()=>[...g.querySelectorAll('.proj,.gt')].filter(x=>!x.hidden&&!x.dataset.dup), filters=g.querySelector('.filters');
     const all=[...g.querySelectorAll('.proj')];
@@ -282,7 +301,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]'
   const PRE={living:{center:'fire',add:['bench','seating','planting']},fireplace:{center:'fireplace',add:['seating','planting']},covered:{center:'none',add:['seating','pergola','planting']},
     kitchen:{center:'none',add:['kitchen','seating','planting']},dining:{center:'dining',add:['kitchen','pergola','planting']},pool:{center:'pool',add:['seating','planting']}};
   const PN=DATA.patn||{};
-  /* what fits with each centrepiece (1 = yes, 'kitchen' = only over/with the kitchen, 0 = no) */
+  /* what fits with each centerpiece (1 = yes, 'kitchen' = only over/with the kitchen, 0 = no) */
   const RULES={fire:{bench:1,kitchen:1,seating:1,pergola:'kitchen',planting:1},fireplace:{bench:0,kitchen:1,seating:1,pergola:1,planting:1},dining:{bench:0,kitchen:1,seating:1,pergola:1,planting:1},
     pool:{bench:0,kitchen:0,seating:1,pergola:0,planting:1},none:{bench:0,kitchen:1,seating:1,pergola:1,planting:1}};
   const WHY={bench:'The curved seat wall wraps a fire pit',kitchen:'A pool lounge keeps the deck clear for loungers',pergola:'The pergola shades a kitchen or a dining table'};
@@ -353,7 +372,7 @@ function paveRects(kind,units,x0,y0,x1,y1,seed){
       out.push([x0+x*m,y0+y*m,pick[0]*m,pick[1]*m]);}}
   return out;
 }
-/* colour palette sampled from the real Tremron product photo (skips the dark joint lines) */
+/* color palette sampled from the real Tremron product photo (skips the dark joint lines) */
 const palCache={};
 function paveePalette(src){
   if(palCache[src])return palCache[src];
@@ -483,10 +502,10 @@ if(hv){
   document.addEventListener('visibilitychange',()=>{if(!hv.src)return;if(document.hidden)hv.pause();else if(!hctl.classList.contains('paused'))hv.play().catch(()=>{});});
 }
 
-/* phone quick-action bar: stays hidden while the page's own CTAs are on screen */
-(function(){const bar=document.querySelector('.mbar'),c=document.querySelector('main .ctas');if(!bar)return;
-  if(!c||!('IntersectionObserver' in window)){document.body.classList.add('mbar-on');return;}
-  new IntersectionObserver(es=>{const e=es[es.length-1];document.body.classList.toggle('mbar-on',!e.isIntersecting&&e.boundingClientRect.top<0);}).observe(c);})();
+/* pause / play for the moving photo and logo rows (WCAG 2.2.2) */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mq-pause]');if(!b)return;const on=document.documentElement.classList.toggle('mq-paused');$$('[data-mq-pause]').forEach(x=>{x.setAttribute('aria-pressed',on);x.lastChild.textContent=on?'Play motion':'Pause motion';});});
+/* phone quick-action bar (Call / WhatsApp / Free estimate): on screen from the first view (audit UX-01); CSS hides it while the menu or a dialog is open */
+if(document.querySelector('.mbar'))document.body.classList.add('mbar-on');
 /* 3D safety net: if the 3D yard hasn't drawn a few seconds after it is on screen, show the pattern instead */
 function sxPhoto(){const st=$('.sx-stage');if(!st||!st.classList.contains('m3d'))return;st.classList.remove('m3d');st.classList.add('mpat');$$('[data-sxv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sxv==='pat'));}
 (function(){const st=$('.sx-stage');if(!st||!('IntersectionObserver' in window))return;let tm=0;
@@ -514,7 +533,7 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
   const touch=matchMedia('(hover:none)').matches;
   const open=on=>{panel.hidden=!on;box.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat with iTOP Pavers');
     if(on&&!touch)setTimeout(()=>(form.hidden?btn:nm).focus(),60);};
-  btn.addEventListener('click',()=>open(panel.hidden));
+  btn.addEventListener('click',()=>{if(panel.hidden)T('chat_open');open(panel.hidden);});
   $$('[data-chat]').forEach(b=>b.addEventListener('click',()=>open(panel.hidden)));
   $('#chatClose').addEventListener('click',()=>{open(false);btn.focus();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);btn.focus();}});
@@ -528,15 +547,18 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
     if(!name)return bad(nm,'Please add your name.');
     if(phone.replace(/\D/g,'').length!==10)return bad(ph,'Enter a 10-digit mobile number so we can reply.');
     if(!text)return bad(msg,'Type a short message.');
-    const first=esc(name.split(' ')[0]),body=`Hi iTOP Pavers, this is ${name} (${phone}). ${text}`;
+    T('chat_send');const first=esc(name.split(' ')[0]),body=`Hi iTOP Pavers, this is ${name} (${phone}). ${text}`;
     const manual=()=>finish(`<p class="chat-msg"><b>Almost there, ${first}.</b> Tap below to send your message to our office by text or email.</p><div class="chat-quick"><a href="sms:+19045259191?&body=${encodeURIComponent(body)}">Send as a text</a><a href="mailto:info@itoppavers.com?subject=${encodeURIComponent('Website chat from '+name)}&body=${encodeURIComponent(body)}">Send by email</a></div>`);
     if(!hook){manual();return;}
     const send=$('#chatSend');send.disabled=true;
-    fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,first_name:name.split(' ')[0],last_name:name.split(' ').slice(1).join(' '),phone,message:text,page:location.pathname,source:'website_chat'})})
+    fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,first_name:name.split(' ')[0],last_name:name.split(' ').slice(1).join(' '),phone,message:text,page:location.pathname,source:'website_chat',...consentOf(form)})})
       .then(r=>{if(!r.ok)throw 0;finish(`<p class="chat-msg"><b>Thanks, ${first}.</b> Your message is with our crew. We’ll reply by text or call during business hours.</p>`);})
       .catch(manual).finally(()=>{send.disabled=false;});
   });
 })();
+
+(function(){const c=$('#chat'),f=$$('#qcard,.sim-body');if(!c||!f.length||!('IntersectionObserver' in window))return;const on=new Set();
+  new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?on.add(x.target):on.delete(x.target));c.classList.toggle('chat-aside',on.size>0);},{rootMargin:'-10% 0px -10% 0px'}).observe(f[0]);})();
 
 /* ---------------- 3D: Three.js is loaded only when a 3D canvas is near the viewport ---------------- */
 function no3d(){document.documentElement.classList.add('no3d');$$('#buildCanvas,#labCanvas,#roomCanvas').forEach(c=>c.style.visibility='hidden');sxPhoto();}
@@ -1054,7 +1076,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     planting(){plants(-9.6,5.8,7,true);plants(9.8,-4.2,7,true);plants(10,5.6,5,false);rb(G,1.7,1.8,1.7,.3,M.block,7.6,.9,-8.2);plants(7.6,-8.2,3,false);}};
   /* island: soft organic outline; the top is the chosen Tremron paver */
   const outline=seed=>{const pts=[];for(let i=0;i<80;i++){const a=i/80*Math.PI*2,r=R*(1+.06*Math.sin(3*a+seed)+.045*Math.sin(5*a+seed*2)+.02*Math.sin(11*a+seed*3));pts.push([Math.cos(a)*r,Math.sin(a)*r]);}return pts;};
-  const cv=document.createElement('canvas');cv.style.cssText='position:fixed;left:-99999px;top:0;width:1024px;height:1024px;pointer-events:none';document.body.appendChild(cv);
+  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;left:-99999px;top:0;width:1024px;height:1024px;pointer-events:none';document.body.appendChild(cv);
   const tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.anisotropy=8;
   const top=new T.MeshStandardMaterial({color:0xf2f2f2,map:tex,bumpMap:tex,bumpScale:.03,roughness:.9});
   let island=null;

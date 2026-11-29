@@ -16,12 +16,12 @@
   --sand:#ebe5dc;
   --ink:#14213a;           /* text on light (navy ink, never black) */
   --ink-2:#3d4a63;
-  --muted:#66738c;
+  --muted:#58647d;
   --line:#e4ddd2;
   --line-2:#d3cabd;
   --orange:#EA680F;
   --orange-hover:#ff7a1f;
-  --orange-text:#b4520b;
+  --orange-text:#a04808;
   --on-orange:#092947;
   --shade:6,26,46;
   --ok:#2f7d4f; --err:#b42318;
@@ -43,7 +43,7 @@ main>section:not(.light),.top,.mnav,footer,.mega{
   color:var(--ink);
 }
 /* light islands inside dark areas */
-.qcard,.chat-p,.sx-stage{--bg:#fff;--bg-2:#f4efe7;--card:#fff;--ink:#14213a;--ink-2:#3d4a63;--muted:#66738c;--line:#e4ddd2;--line-2:#d3cabd;--orange-text:#b4520b;color:var(--ink)}
+.qcard,.chat-p,.sx-stage{--bg:#fff;--bg-2:#f4efe7;--card:#fff;--ink:#14213a;--ink-2:#3d4a63;--muted:#58647d;--line:#e4ddd2;--line-2:#d3cabd;--orange-text:#a04808;color:var(--ink)}
 
 /* ------------------------------------------------------------------ base */
 *{box-sizing:border-box}
@@ -142,7 +142,7 @@ main>section:not(.light) .btn-ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
   transition:background .35s,border-color .35s,box-shadow .35s}
 .top.at-top .bar .wrap{background:rgba(9,41,71,.42)}
 .top.scrolled .bar .wrap{background:rgba(9,41,71,.8)}
-.top.on-light:not(.mega-open){--ink:#14213a;--ink-2:#3d4a63;--muted:#66738c;--line:#e4ddd2;--orange-text:#b4520b}
+.top.on-light:not(.mega-open){--ink:#14213a;--ink-2:#3d4a63;--muted:#58647d;--line:#e4ddd2;--orange-text:#a04808}
 .top.on-light:not(.mega-open) .bar .wrap{background:rgba(255,255,255,.8);border-color:rgba(9,41,71,.12);box-shadow:0 16px 38px -18px rgba(9,41,71,.38),0 2px 6px rgba(9,41,71,.08),inset 0 1px 0 rgba(255,255,255,.8)}
 .top.on-light:not(.mega-open) .nl:hover,.top.on-light:not(.mega-open) .nl[aria-expanded="true"]{background:rgba(9,41,71,.06)}
 .top.on-light:not(.mega-open) .callbox .ci{box-shadow:inset 0 0 0 1.5px rgba(9,41,71,.18)}
@@ -1142,3 +1142,67 @@ html.lock-sim{overflow:hidden}
 .sim-nav[hidden]{display:none}
 
 @media (max-width:520px){.sx-view{top:10px;left:10px;right:10px;justify-content:space-between}.sx-view button{padding:8px 6px;font-size:12.5px;flex:1 1 auto}}
+
+/* ------------------------------------------------------------------ audit fixes 2026-11-29 */
+html{scroll-padding-top:calc(var(--hdr) + 26px)}
+/* SMS / call consent (BUG-05/06) */
+.consent{display:flex!important;align-items:flex-start;gap:12px;margin:16px 0 0!important;min-height:44px;padding:4px 0;font:400 14px/1.5 var(--f-body)!important;color:var(--ink-2);cursor:pointer;text-align:left}
+.consent input{flex:none;width:24px!important;height:24px;min-height:0;margin:1px 0 0;padding:0;accent-color:var(--orange);cursor:pointer}
+.consent a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:2px 0}
+.chat-f .consent{font-size:13px!important;line-height:1.45}
+.sim .consent{margin-top:14px!important}
+.qnote{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg-2);font-size:14px;line-height:1.45;color:var(--ink-2)}
+.qnote[hidden]{display:none}
+.design-ph{margin-top:10px}.design-ph small{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+.design-ph ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.design-ph li{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden}
+.design-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.design-ph .upl-x{position:absolute;top:2px;right:2px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(9,41,71,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+/* WhatsApp (BUG-01) */
+.wabtn{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--ink);border:1px solid var(--line-2);text-decoration:none;transition:border-color .2s,color .2s}
+.wabtn:hover{border-color:#25d366;color:#25d366}
+.wabtn svg{width:21px;height:21px}
+@media (max-width:760px){.wabtn{display:none}}
+.mcall{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mwa .ci{color:#25d366}
+/* legal pages */
+.legal-draft{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#fdf0e6;color:#5a2a05;font-size:15px}
+.legal-toc{margin:22px 0 30px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.legal-toc h2{margin:0 0 8px!important;font-size:18px}
+.legal-toc ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}
+.legal-toc li{margin:0;break-inside:avoid}.legal-toc a{display:inline-block;padding:4px 0}
+/* active filter chips readable everywhere (BUG-11) */
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.75}
+/* contrast (A11Y) */
+.sx-coll em{color:#8a3d06;background:#fdf0e6}
+.rc-chips button:disabled{opacity:1;color:var(--muted);border-color:var(--line-2)}
+.rc-note{color:var(--ink-2);font-size:13px}
+/* chat: bubble steps aside over the estimate form, panel fits short screens with a fixed header (BUG-10/15) */
+.chat.chat-aside:not(.open) .chat-btn{opacity:0;pointer-events:none;transform:scale(.6)}
+.chat-btn{transition:transform .2s,background .2s,opacity .2s}
+.chat-p{max-height:min(620px,calc(100vh - 120px));max-height:min(620px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden}
+.chat-p:not([hidden]){display:flex}
+.chat-h{flex:none;position:sticky;top:0;background:#fff;z-index:1}
+.chat-b{overflow:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+/* phones and tablets: quick bar on screen from the first view, chat bubble above it (UX-01) */
+@media (max-width:1100px){
+  .chat-btn{display:grid;width:50px;height:50px}.chat-btn svg{width:22px;height:22px}
+  .chat-p{bottom:62px;max-height:calc(100dvh - 200px)}
+  html.lock .mbar,html.lock-sim .mbar{transform:translateY(170%)}
+  html.lock .chat,html.lock-sim .chat{visibility:hidden}
+}
+@media (max-width:760px){.chat{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+/* touch targets (A11Y 2.5.8) */
+footer li a,.legal a{display:inline-block;padding:4px 0}
+.qnav small a{display:inline-block;padding:3px 0}
+@media (hover:none){.rc-chips button,.sx-view button,.chip{min-height:44px}}
+/* /get-a-quote/: the form first (BUG-12) */
+.qhero{padding-bottom:8px}
+@media (max-width:1000px){.quote-first .quote-in{display:flex;flex-direction:column}.quote-first .qcard{order:-1}.quote-first{padding-top:10px}}
+html.mq-paused .mq-track,html.mq-paused .brands-track{animation-play-state:paused}
+.mq-pause{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-2);background:none;color:var(--ink-2);font:600 14px/1 var(--f-display);cursor:pointer}
+.mq-pause svg{width:14px;height:14px}.mq-pause:hover{border-color:var(--orange)}
+@media (prefers-reduced-motion:reduce){.mq-pause{display:none}}
+@media (max-width:760px){.qhero .ctas,.qhero .lic-note{display:none}.qhero{padding-bottom:0}.qhero .lede{margin-bottom:0}.quote-first{padding-top:6px}}
+.mwa .ci{background:#25d366;color:#fff}.mcall .mphone b{white-space:nowrap}@media (max-width:480px){.mcall{grid-template-columns:1fr}}
