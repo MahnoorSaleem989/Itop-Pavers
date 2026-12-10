@@ -1206,3 +1206,33 @@ html.mq-paused .mq-track,html.mq-paused .brands-track{animation-play-state:pause
 @media (prefers-reduced-motion:reduce){.mq-pause{display:none}}
 @media (max-width:760px){.qhero .ctas,.qhero .lic-note{display:none}.qhero{padding-bottom:0}.qhero .lede{margin-bottom:0}.quote-first{padding-top:6px}}
 .mwa .ci{background:#25d366;color:#fff}.mcall .mphone b{white-space:nowrap}@media (max-width:480px){.mcall{grid-template-columns:1fr}}
+
+/* chat & voice panel (2026-12-10, like the iTop Pools site) */
+.chat-h{background:var(--orange);color:#092947;border-bottom:0}
+.chat-h small{color:rgba(9,41,71,.8)}
+.chat-av{background:#fff;box-shadow:0 0 0 2px rgba(9,41,71,.08)}
+.chat-x{background:transparent;color:#092947}.chat-x:hover{background:rgba(9,41,71,.12)}
+.chat-tabs{flex:none;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:#fff}
+.chat-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;cursor:pointer;font:700 14px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chat-tabs button svg{width:19px;height:19px}
+.chat-tabs button[aria-selected="true"]{color:var(--orange-text);border-bottom-color:var(--orange)}
+.chat-tabs button:hover{color:var(--ink)}
+.chat-tabs button:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.chat-b[hidden]{display:none}
+.chat-acts{display:grid;gap:10px;margin:4px 0 6px}
+.chat-act{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.chat-act:hover{border-color:var(--orange)}
+.chat-act i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--bg-2);color:#092947}
+.chat-act i svg{width:20px;height:20px}
+.chat-act i.wa{background:#25d366;color:#fff}
+.chat-act b{display:block;font:600 15px/1.25 var(--f-display)}
+.chat-act small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.chat-act.pri{background:var(--orange);border-color:var(--orange);color:#092947}
+.chat-act.pri:hover{background:var(--orange-hover);border-color:var(--orange-hover)}
+.chat-act.pri i{background:rgba(9,41,71,.12)}
+.chat-act.pri small{color:rgba(9,41,71,.8)}
+.chat-or{display:flex;align-items:center;gap:10px;margin:16px 0 2px;font:600 13px/1 var(--f-display);color:var(--ink-2)}
+.chat-or::before,.chat-or::after{content:"";flex:1;height:1px;background:var(--line)}
+/* while the CRM widget is open our button sits above it as its close button; on phones the CRM fills the screen */
+.chat.crm-on{z-index:2147483647}
+@media (max-width:680px){.chat.crm-on{display:none}}

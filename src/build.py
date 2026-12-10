@@ -308,10 +308,18 @@ def sim_dialog():
 </dialog>'''
 
 def chat_widget():
+    """Chat & voice, bottom right on every page (2026-12-10, user: same options as the iTop Pools site).
+    With CHAT['crm_widget_id'] set, the orange button opens the CRM widget (AI chat + Voice AI) and this panel is the
+    backup. Chat sends a message; Voice offers tap-to-call, WhatsApp, or a call-back request (request=callback)."""
+    PH = '''<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="currentColor"/></svg>'''
     return f'''<div class="chat" id="chat" data-hook="{e(CHAT['webhook'])}" data-crm="{e(CHAT['crm_widget_id'])}">
   <div class="chat-p" id="chatPanel" role="dialog" aria-labelledby="chatTitle" hidden>
     <div class="chat-h"><span class="chat-av"><img src="/favicon.svg" alt="" width="24" height="24"></span><div><b id="chatTitle">iTOP Pavers</b><small>Our crew replies {e(BIZ['days'])}</small></div><button type="button" class="chat-x" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-    <div class="chat-b">
+    <div class="chat-tabs" role="tablist" aria-label="How would you like to reach us?">
+      <button type="button" role="tab" id="chatTabC" aria-selected="true" aria-controls="chatPaneC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Chat</button>
+      <button type="button" role="tab" id="chatTabV" aria-selected="false" aria-controls="chatPaneV" tabindex="-1">{PH}Voice</button>
+    </div>
+    <div class="chat-b" id="chatPaneC" role="tabpanel" aria-labelledby="chatTabC">
       <p class="chat-msg">Hi there. Questions about pavers, a patio or a free estimate? Send us a message and someone from our crew will get back to you.</p>
       <div class="chat-quick"><a href="/get-a-quote/">Get a free estimate</a><a href="tel:{BIZ['phone_e164']}">Call {e(BIZ['phone'])}</a></div>
       <form class="chat-f" id="chatForm" novalidate>
@@ -325,8 +333,25 @@ def chat_widget():
       </form>
       <div class="chat-done" id="chatDone" hidden></div>
     </div>
+    <div class="chat-b" id="chatPaneV" role="tabpanel" aria-labelledby="chatTabV" hidden>
+      <p class="chat-msg">Prefer to talk? Ask about pavers, colors, patterns or prices, or book your free on-site estimate by phone.</p>
+      <div class="chat-acts">
+        <a class="chat-act pri" href="tel:{BIZ['phone_e164']}" data-t="voice_call"><i>{PH}</i><span><b>Call {e(BIZ['phone'])}</b><small>Talk to our team now</small></span></a>
+        <a class="chat-act" href="{e(BIZ['whatsapp'])}" target="_blank" rel="noopener" data-t="whatsapp_click"><i class="wa">{ic('i-wa')}</i><span><b>WhatsApp us</b><small>Voice note, photos or a quick message</small></span></a>
+      </div>
+      <form class="chat-f" id="cbForm" novalidate>
+        <p class="chat-or">Or have us call you</p>
+        <div class="hp" aria-hidden="true"><label for="cbCo">Company</label><input id="cbCo" name="company" tabindex="-1" autocomplete="off"></div>
+        <label for="cbName">Your name</label><input id="cbName" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next">
+        <label for="cbPhone">Mobile number</label><input id="cbPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send">
+        {consent('cbConsent')}
+        <p class="chat-err" id="cbErr" role="alert"></p>
+        <button type="submit" class="btn btn-primary" id="cbSend">Call me back</button>
+      </form>
+      <div class="chat-done" id="cbDone" hidden></div>
+    </div>
   </div>
-  <button type="button" class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chatPanel" aria-label="Chat with iTOP Pavers"><svg class="chat-i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg><svg class="chat-i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button type="button" class="chat-btn" id="chatBtn" aria-expanded="false" aria-controls="chatPanel" aria-label="Chat or talk with iTOP Pavers"><svg class="chat-i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg><svg class="chat-i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div>'''
 
 def sec_head(eb, h2, lede, hid=None):
