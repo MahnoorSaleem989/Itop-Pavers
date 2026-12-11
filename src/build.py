@@ -337,7 +337,7 @@ def chat_widget():
       <p class="chat-msg">Prefer to talk? Ask about pavers, colors, patterns or prices, or book your free on-site estimate by phone.</p>
       <div class="chat-acts">
         <a class="chat-act pri" href="tel:{BIZ['phone_e164']}" data-t="voice_call"><i>{PH}</i><span><b>Call {e(BIZ['phone'])}</b><small>Talk to our team now</small></span></a>
-        <a class="chat-act" href="{e(BIZ['whatsapp'])}" target="_blank" rel="noopener" data-t="whatsapp_click"><i class="wa">{ic('i-wa')}</i><span><b>WhatsApp us</b><small>Voice note, photos or a quick message</small></span></a>
+        <a class="chat-act" href="{e(BIZ['whatsapp'])}" target="_blank" rel="noopener"><i class="wa">{ic('i-wa')}</i><span><b>WhatsApp us</b><small>Voice note, photos or a quick message</small></span></a>
       </div>
       <form class="chat-f" id="cbForm" novalidate>
         <p class="chat-or">Or have us call you</p>
