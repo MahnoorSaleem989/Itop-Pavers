@@ -184,7 +184,7 @@ if(qform){
   $('#f-zip').addEventListener('blur',zipNote);
   qform.addEventListener('focusin',()=>T('estimate_start'),{once:true});
   qform.addEventListener('submit',e=>{
-    e.preventDefault(); if(!validate(qStep))return; if(qStep<4){showStep(qStep+1,true);return;}
+    e.preventDefault(); if($('#qCo')&&$('#qCo').value)return; /* bot trap */ if(!validate(qStep))return; if(qStep<4){showStep(qStep+1,true);return;}
     T('estimate_submit',{project:$('input[name="type"]:checked').value});
     const full=$('#f-name').value.trim(),name=full.split(' ')[0],type=$('input[name="type"]:checked').value;
     const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:'Not given';};
@@ -195,7 +195,7 @@ if(qform){
     if(thumb)thumb=`<span class="done-ph">${thumb}</span>`;
     const sum=`<div class="done-sum"><b>${esc(type)}</b>${F.pavers?`<span>${esc(F.pavers)}</span>`:''}${thumb}</div>`;
     const thanks=()=>{card.removeAttribute('aria-busy');card.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(name)}!</h3><p>Your request has been submitted. Our team will get in touch with you soon.</p></div>`;card.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});};
-    /* 1. CRM webhook set: post everything, photo included (TODO(client): webhook URL in site_data QUOTE) */
+    /* 1. CRM webhook set: post everything, photo included (webhook URL in site_data QUOTE) */
     const hook=$('#quote')&&$('#quote').dataset.hook;
     if(hook){/* GoHighLevel inbound webhook: a simple form-encoded POST (no CORS preflight); the opaque reply is fine, a network failure falls back */
       const parts=full.split(/\s+/),sp=new URLSearchParams({...F,...consentOf(qform),in_service_area:String(inArea(F.zip)!==false),photo_count:String(upl.list.length),full_name:full,first_name:parts[0],last_name:parts.slice(1).join(' '),address1:F.address,postal_code:F.zip,message:body,source:location.href});
@@ -247,7 +247,7 @@ if(qform){
   document.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;e.preventDefault();open(b.dataset.sim);});
   prev.addEventListener('click',()=>{err('');show(go(-1));});
   form.addEventListener('change',e=>{if(e.target.type==='radio'){err('');setTimeout(()=>{if(i<steps.length-1)show(go(1));},180);}});
-  form.addEventListener('submit',e=>{e.preventDefault();if(!ok())return;if(i<steps.length-1)return show(go(1));T('sim_submit',{project:val('project')});
+  form.addEventListener('submit',e=>{e.preventDefault();if($('#simCo')&&$('#simCo').value)return;if(!ok())return;if(i<steps.length-1)return show(go(1));T('sim_submit',{project:val('project')});
     const full=v('sim-name'),parts=full.split(/\s+/),F={form:'Estimate simulator',project:val('project'),size:val('size'),distance:val('distance'),city:val('city')||(/in Jacksonville/.test(val('distance'))?'Jacksonville':''),start:val('start'),name:full,phone:v('sim-phone'),email:v('sim-email')};
     const msg=[`Estimate simulator`,`Project: ${F.project}`,`Size: ${F.size}`,`Distance from Jacksonville: ${F.distance}`,`City: ${F.city}`,`Start: ${F.start}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Email: ${F.email}`].join('\n');
     const body=$('.sim-body',dlg),nav=$('.sim-nav',dlg);
@@ -263,9 +263,9 @@ if(qform){
 /* ---------------- photo galleries: filters + one shared lightbox (projects, sliding rows, product photos, studio) ---------------- */
 let lbOpen=()=>{};
 (function(){
-  const lb=$('#lightbox'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); if(!lb)return; let cur=[], lbI=0, from=null;
+  const lb=$('#lightbox'), lbImg=document.createElement('img'), lbCap=$('#lbCap'); if(!lb)return; lbImg.id='lbImg';lbImg.alt=''; let cur=[], lbI=0, from=null;
   const srcOf=t=>t.dataset.src||`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp${DATA.imgv?'?v='+DATA.imgv:''}`;
-  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=srcOf(t);
+  const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=srcOf(t);if(!lbImg.isConnected)lb.querySelector('figure').appendChild(lbImg);
     lbImg.alt=t.dataset.ex?`${t.dataset.title} (example design)`:t.dataset.title||'';
     lbCap.innerHTML=`<small>${esc(t.dataset.f||'')} · ${lbI+1} / ${cur.length}</small><b>${esc(t.dataset.title||'')}</b><span>${esc(t.dataset.sub||'')}</span>`;};
   const close=()=>{lb.hidden=true;document.documentElement.classList.remove('lock');from&&from.focus();};

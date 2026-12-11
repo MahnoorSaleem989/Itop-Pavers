@@ -492,7 +492,7 @@ BELGARD_ALSO = ['Catalina Stone', 'Mega Cambridge']
 # ---------------------------------------------------------------- redesign 2026-11-19 (client review 2026-11-17: minimal, light, image-led)
 TAGLINE = 'Build to last, design to impress.'
 HERO = dict(eyebrow=TAGLINE, kw='Paver contractor in Jacksonville, FL', h1='Outdoor spaces designed to impress.',
-            lede='Paver, Pool and Remodeling Contractor')   # client 2026-11-21
+            lede='Paver patios, driveways and pool decks built to last in Florida weather, by a licensed and insured Jacksonville crew.')   # audit 2026-12-10: lead with the customer's result (was 'Paver, Pool and Remodeling Contractor', client 2026-11-21)
 # hero film: assets/video/hero.mp4 (+ hero-sm.mp4 for phones), footage from the old itoppavers.com. TODO(client): iTOP drone film of a finished job.
 # Feature: the gate and driveway job Fabio likes most. TODO(client): drone and step-by-step photos of this same job (he has them).
 FEATURE = dict(img='driveway-gated', eyebrow='Featured project', h2='First impressions, built to last.',
@@ -540,3 +540,56 @@ SIM = [
     ('contact', 'Where should we reach you?', 'contact', 'We call or text you within one business day to talk through your project and book your free on-site estimate.'),
 ]
 SIM_BAND = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Outdoor kitchen', 'Paving maintenance']
+
+
+# ---------------------------------------------------------------- audit 2026-12-10
+BA_ON_HOME = False   # before/after slider hidden on home until the client sends real iTOP before/after photos (BA_SETS are Unilock / Carvalho)
+
+# Real Google reviews, shown next to the estimate form when filled. Copy them word for word; never write or edit a review.
+# TODO(client): 3 to 6 reviews, e.g. dict(name='Maria', city='Nocatee', project='Paver driveway', text='...')
+REVIEWS = []
+
+# Shown next to the estimate form when set. Only facts the client has confirmed in writing. TODO(client): all four.
+PROMISES = dict(
+    warranty='',    # e.g. the workmanship warranty in years, as Fabio states it
+    financing='',   # only with a real financing partner
+    offer='',       # e.g. a seasonal offer with its end date
+    languages='',   # e.g. 'Hablamos español · Falamos português' if the crew does
+)
+
+# City pages /service-area/<slug>/ (audit 2026-12-10). Local facts only: county, permit office, ground and coast.
+# No invented local jobs: add 'jobs' (PROJ img keys) when the client says which jobs were in that town.
+CITIES = [
+    dict(slug='st-augustine', name='St. Augustine', county='St. Johns County', img='driveway-long',
+         lede='iTOP Pavers builds paver patios, driveways, pool decks and walkways for homeowners in St. Augustine and across St. Johns County, with a free on-site estimate from our Jacksonville office.',
+         pts=[('Historic districts', 'Homes inside St. Augustine’s historic districts can need design review for exterior work seen from the street. We check this before we quote, so the pavers, colors and borders we propose suit the review.'),
+              ('Salt air and strong sun', 'Close to the ocean and the Matanzas River, pavers face salt air and strong sun. A sealer helps protect the color and keeps the joint sand in place; we tell you when it is worth it.'),
+              ('Sandy ground', 'Soils near the coast are mostly sand. A compacted stone base and a firm edge restraint keep a driveway or patio from shifting. That is how we build every job.')],
+         faqs=[('Do you install pavers in St. Augustine?', 'Yes. iTOP Pavers builds paver patios, driveways, pool decks, walkways and outdoor living spaces in St. Augustine and across St. Johns County, starting with a free on-site estimate.'),
+               ('Do I need a permit for pavers in St. Augustine?', 'It depends on the project and where the home is. Inside city limits the City of St. Augustine handles permits and historic review; outside them it is St. Johns County. We check what your project needs at the free estimate.'),
+               ('Which pavers suit a coastal St. Augustine home?', 'Concrete pavers on a well compacted base hold up well near the coast, and a sealer helps them keep their color. At your estimate we bring samples of the Tremron collections, including the coastal looks.')]),
+    dict(slug='ponte-vedra-beach', name='Ponte Vedra Beach', county='St. Johns County', img='pool-deck',
+         lede='iTOP Pavers builds paver pool decks, patios, driveways and walkways for homeowners in Ponte Vedra Beach, a short drive from our Jacksonville office, with a free on-site estimate.',
+         pts=[('HOA and design review', 'Many Ponte Vedra Beach neighborhoods have HOA or design review rules for driveways, pool decks and patios. We prepare the plan, paver and color details your application needs.'),
+              ('Salt air and strong sun', 'Near the beach, pavers face salt air and strong sun. A sealer helps protect the color and keeps the joint sand in place; we tell you when it is worth it.'),
+              ('Sandy ground', 'Coastal soils are mostly sand. A compacted stone base and a firm edge restraint keep a pool deck or driveway level for years. That is how we build every job.')],
+         faqs=[('Do you install pavers in Ponte Vedra Beach?', 'Yes. iTOP Pavers builds paver pool decks, patios, driveways, walkways and outdoor living spaces in Ponte Vedra Beach, starting with a free on-site estimate.'),
+               ('Who issues permits in Ponte Vedra Beach?', 'Ponte Vedra Beach is in St. Johns County, so building permits go through the county. Many neighborhoods also need HOA approval. We check both at your free estimate.'),
+               ('Can you match pavers my HOA has already approved?', 'Usually, yes. Tell us the collection and color your HOA lists, or send a photo, and we confirm it with the supplier before your estimate.')]),
+    dict(slug='nocatee', name='Nocatee', county='St. Johns County', img='patio-circle',
+         lede='iTOP Pavers builds paver patios, pool decks, driveways and walkways for homeowners in Nocatee, close to our Jacksonville office, with a free on-site estimate.',
+         pts=[('Community design review', 'Most Nocatee neighborhoods are part of community associations with design review, so new pavers, colors and patterns usually need approval before work starts. We prepare the layout and product details for your application.'),
+              ('Builder slabs', 'Many Nocatee homes came with a small concrete patio or a plain driveway. We can extend the space with pavers or remove the slab and build a new base, and we tell you which makes sense.'),
+              ('Sandy ground', 'Soils here are mostly sand. A compacted stone base and a firm edge restraint keep a patio or driveway from shifting. That is how we build every job.')],
+         faqs=[('Do you install pavers in Nocatee?', 'Yes. iTOP Pavers builds paver patios, pool decks, driveways, walkways and outdoor living spaces in Nocatee, starting with a free on-site estimate.'),
+               ('Do I need approval for pavers in Nocatee?', 'Usually. Most Nocatee homes are in a community association with design review, and some projects also need a St. Johns County permit. We prepare the plan and product details and tell you what applies.'),
+               ('Can you extend my builder patio with pavers?', 'Often, yes. We look at the existing slab at the free estimate and tell you whether to extend it with pavers or replace it with a full paver patio on a new base.')]),
+    dict(slug='fleming-island', name='Fleming Island', county='Clay County', img='driveway-curved',
+         lede='iTOP Pavers builds paver driveways, patios, pool decks and walkways for homeowners on Fleming Island and across Clay County, with a free on-site estimate from our Jacksonville office.',
+         pts=[('Clay County permits', 'Fleming Island is in Clay County, so permits go through the county, and many neighborhoods also have HOA rules. We check both before work starts.'),
+              ('Near the river', 'Yards near the St. Johns River and Doctors Lake can hold water after heavy rain. We set the base and the slope so water runs away from the house and off the pavers.'),
+              ('Sandy ground', 'Soils here are mostly sand. A compacted stone base and a firm edge restraint keep a driveway or patio from shifting. That is how we build every job.')],
+         faqs=[('Do you install pavers on Fleming Island?', 'Yes. iTOP Pavers builds paver driveways, patios, pool decks, walkways and outdoor living spaces on Fleming Island and across Clay County, starting with a free on-site estimate.'),
+               ('Who issues permits on Fleming Island?', 'Fleming Island is in Clay County, so building permits go through the county. Many neighborhoods also need HOA approval. We check both at your free estimate.'),
+               ('How do you keep water off a riverside patio?', 'We slope the base away from the house and toward a safe outlet, and set the edge so water can leave the patio. We look at how your yard drains at the free estimate.')]),
+]
