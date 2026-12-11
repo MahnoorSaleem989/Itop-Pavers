@@ -359,7 +359,7 @@ BA_NOTE = 'Example transformations · Pool, backyard and entrance photos: Uniloc
 # Analytics (audit SEO-01). Paste the GA4 measurement ID (G-XXXXXXX) to turn tracking on; empty = nothing loads.
 # Events: call_click, whatsapp_click, estimate_start, estimate_step, estimate_submit, sim_start, sim_step, sim_submit,
 # design_to_estimate, chat_open, chat_send, gallery_open. TODO(client): GA4 ID. If ad pixels are added, add a consent banner first.
-ANALYTICS = dict(ga4='')
+ANALYTICS = dict(ga4='G-R7FK7NS0X3')
 
 # Service-area ZIPs (audit BUG-13): Duval (every 322xx is treated as in area), St. Johns, Clay and Nassau. A ZIP outside the
 # list only shows a friendly note; the form still sends. TODO(client): confirm the list matches where you work.
