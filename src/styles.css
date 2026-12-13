@@ -1291,3 +1291,17 @@ html.mq-paused .mq-track,html.mq-paused .brands-track{animation-play-state:pause
 @media (max-width:1100px){.area-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.areas-in{grid-template-columns:1fr;gap:30px}}
 @media (max-width:420px){.area-tiles{gap:8px}.area-tiles li>a,.area-tiles li>div{padding:11px 10px;gap:8px}.area-tiles b{font-size:14.5px}.area-tiles .pin{width:17px;height:17px}}
+/* subcontractor application: the client's Google Form, embedded (2026-12-14) */
+.subs-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.subs-side{position:sticky;top:calc(var(--hdr,80px) + 20px)}
+.subs-side h2{margin:10px 0 14px}
+.subs-side .ticks{margin:8px 0 0}
+.subs-h{margin:26px 0 10px;font:600 15px/1.3 var(--f-display)}
+.subs-trades{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.subs-trades li{padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px}
+.subs-note,.subs-alt{margin:20px 0 0;font-size:14px;color:var(--muted)}
+.subs-alt a{color:var(--orange-text);font-weight:600}
+.subs-form{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px rgba(9,41,71,.08)}
+.subs-form iframe{display:block;width:100%;height:2650px;border:0}
+@media (max-width:900px){.subs-in{grid-template-columns:1fr;gap:30px}.subs-side{position:static}.subs-form iframe{height:3150px}}
+@media (max-width:420px){.subs-form iframe{height:3300px}}

@@ -198,7 +198,7 @@ def footer():
     {col('Pavers', [li(svc_url(s), s['nav']) for s in PAVERS])}
     {col('Outdoor living', [li(svc_url(s), s['nav']) for s in LIVING])}
     <div><p class="fh">Catalogs</p><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in FOOT_CATALOGS)}<li><a href="/styles/">Tremron paver styles</a></li></ul></div>
-    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate')])}
+    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate'), li('/subcontractors/', 'Subcontractors')])}
     <div class="f-contact"><p class="fh">Contact</p>
       <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">WhatsApp us</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
       {hours_html()}
@@ -1061,6 +1061,27 @@ def p_contact():
          f'Call or WhatsApp {BIZ["phone"]}, email {BIZ["email"]} or visit 6510 Columbia Park Dr, Jacksonville. Office Mon–Fri 8–6, Sat 9–1. Free on-site estimates.',
          main, [crumbs_node(crumbs)], data=js_data(False, True), prio='0.7')
 
+def p_subs():
+    """Subcontractor application: the client's Google Form embedded, with a direct link in case the embed is blocked
+    (some privacy settings block Google inside other sites)."""
+    crumbs = [('Home', '/'), ('Subcontractors', '/subcontractors/')]
+    f = SUBS['form']
+    main = page_hero(crumbs, 'Work with us', 'Subcontractor application', e(SUBS['lede']), cls='short')
+    main = re.sub(r'<div class="ctas">.*?</div>', f'<div class="ctas"><a class="btn btn-primary" href="#apply">Apply now {ARROW}</a><a class="btn btn-ghost" href="{e(f)}" target="_blank" rel="noopener">Open in Google Forms</a></div>', main, count=1, flags=re.S)
+    need = ''.join(f'<li>{e(x)}</li>' for x in SUBS['need'])
+    trades = ''.join(f'<li>{e(x)}</li>' for x in SUBS['trades'])
+    main += f"""<section class="sec-tight light sand subs" id="apply" aria-labelledby="apply-h"><div class="wrap subs-in">
+      <aside class="subs-side">{eyebrow('Before you start')}<h2 class="display h-md" id="apply-h">Apply in about five minutes.</h2>
+        <p>Have these ready:</p><ul class="ticks">{need}</ul>
+        <p class="subs-h">Trades we hire</p><ul class="subs-trades">{trades}</ul>
+        <p class="subs-note">{e(SUBS['note'])}</p>
+        <p class="subs-alt">Form not loading? <a href="{e(f)}" target="_blank" rel="noopener">Open it in Google Forms</a>.</p></aside>
+      <div class="subs-form"><iframe src="{e(f)}?embedded=true" title="Subcontractor application form" loading="lazy">Loading the form. <a href="{e(f)}">Open the subcontractor application</a>.</iframe></div>
+    </div></section>"""
+    page('/subcontractors/', 'Subcontractor Application | iTOP Pavers Jacksonville',
+         'Licensed trades in Northeast Florida: apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Masonry, paving, landscaping, electrical, plumbing and more.',
+         main, [crumbs_node(crumbs)], prio='0.4')
+
 def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]
     # audit BUG-12: the form comes first here (no photo, the hero button jumps to the form instead of reloading the page)
@@ -1201,7 +1222,7 @@ def main():
     for s in SERVICES: p_service(s)
     p_styles(); p_projects()
     for c in COLLS: p_product(c)
-    p_about(); p_area(); [p_city(c) for c in CITIES]; p_faq(); p_contact(); p_quote()
+    p_about(); p_area(); [p_city(c) for c in CITIES]; p_faq(); p_contact(); p_quote(); p_subs()
     p_legal('privacy-policy', 'Privacy Policy', 'Privacy Policy | iTOP Pavers (iTop Pavers LLC), Jacksonville')
     p_legal('terms-of-use', 'Terms of Use', 'Terms of Use | iTOP Pavers (iTop Pavers LLC), Jacksonville')
     p_legal('cookie-policy', 'Cookie Policy', 'Cookie Policy | iTOP Pavers (iTop Pavers LLC), Jacksonville')

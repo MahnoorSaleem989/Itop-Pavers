@@ -595,3 +595,14 @@ CITIES = [
                ('Who issues permits on Fleming Island?', 'Fleming Island is in Clay County, so building permits go through the county. Many neighborhoods also need HOA approval. We check both at your free estimate.'),
                ('How do you keep water off a riverside patio?', 'We slope the base away from the house and toward a safe outlet, and set the edge so water can leave the patio. We look at how your yard drains at the free estimate.')]),
 ]
+
+# Subcontractor application (2026-12-14, client): their Google Form (iTop Builder LLC), embedded on /subcontractors/ and linked
+# in the footer. Answers go straight to the client's Google Form responses. Trades = the form's own options; keep in step if they change it.
+SUBS = dict(
+    form='https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/viewform',
+    lede='Licensed trades and crews in Northeast Florida can apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Tell us about your company, your insurance and the work you do, and we will contact you when a project fits.',
+    need=['Your name, mobile number and email', 'Company name and IEN number', 'Whether you carry workers compensation and liability insurance', 'The trades you work in', 'Your resume or cover letter (optional)'],
+    trades=['General Construction', 'Masonry & Exterior', 'Carpentry & Woodwork', 'Electrical', 'Plumbing', 'HVAC', 'Drywall', 'Flooring (Tile, Wood, Vinyl, Carpet)',
+            'Painting & Coating', 'Glass', 'Welding', 'Insulation', 'Landscaping', 'Paving', 'Fencing', 'Asphalt', 'Drainage Systems', 'Truck Driver'],
+    note='Applying does not guarantee work. We review every application and keep your information confidential, used only to evaluate subcontractors.',
+)
