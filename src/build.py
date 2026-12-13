@@ -128,7 +128,10 @@ def social():
 
 def header(active=''):
     act = lambda k: ' data-active="1" aria-current="page"' if k == active else ''
-    links = ''.join(f'<li><a class="nl" href="{h}"{act(k)}>{t}</a></li>' for k, h, t in NAV)
+    # About carries a small dropdown with the subcontractor page (2026-12-14: easier to find, the bar stays the same)
+    dd = lambda: f'<ul class="dd" aria-label="About"><li><a href="/about/">About iTOP Pavers</a></li><li><a href="/subcontractors/">Work with us<small>Subcontractor application</small></a></li></ul>'
+    links = ''.join(f'<li class="has-dd"><a class="nl" href="{h}"{act(k)}>{t}{ic("i-chev", "chev")}</a>{dd()}</li>' if k == 'about'
+                    else f'<li><a class="nl" href="{h}"{act(k)}>{t}</a></li>' for k, h, t in NAV)
     grp = lambda g: ' data-active="1"' if active == g else ''
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="hdr">
@@ -173,6 +176,7 @@ def header(active=''):
     <details class="macc"><summary>Pavers{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in PAVERS)}</ul></details>
     <details class="macc"><summary>Outdoor Living{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in LIVING)}</ul></details>
     {''.join(f'<a class="mlink" href="{h}">{t}{ic("i-arrow")}</a>' for k, h, t in NAV)}
+    <a class="mlink" href="/subcontractors/">Work with us{ic('i-arrow')}</a>
     <a class="mlink" href="/service-area/">Service Area{ic('i-arrow')}</a>
     <a class="mlink" href="/contact/">Contact{ic('i-arrow')}</a>
     <div class="mnav-foot">
@@ -1080,7 +1084,7 @@ def p_subs():
     </div></section>"""
     page('/subcontractors/', 'Subcontractor Application | iTOP Pavers Jacksonville',
          'Licensed trades in Northeast Florida: apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Masonry, paving, landscaping, electrical, plumbing and more.',
-         main, [crumbs_node(crumbs)], prio='0.4')
+         main, [crumbs_node(crumbs)], active='about', prio='0.4')
 
 def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]

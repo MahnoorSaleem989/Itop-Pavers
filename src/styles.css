@@ -1305,3 +1305,14 @@ html.mq-paused .mq-track,html.mq-paused .brands-track{animation-play-state:pause
 .subs-form iframe{display:block;width:100%;height:2650px;border:0}
 @media (max-width:900px){.subs-in{grid-template-columns:1fr;gap:30px}.subs-side{position:static}.subs-form iframe{height:3150px}}
 @media (max-width:420px){.subs-form iframe{height:3300px}}
+/* About dropdown: About iTOP Pavers + Work with us (subcontractors), 2026-12-14. Hover or keyboard focus opens it; About itself stays a link */
+.has-dd{position:relative}
+.dd{position:absolute;top:100%;left:50%;min-width:236px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid rgba(9,41,71,.1);border-radius:14px;
+  box-shadow:0 22px 44px -16px rgba(4,20,38,.45),0 2px 6px rgba(4,20,38,.1);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility 0s .18s;z-index:5}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,10px);transition:opacity .18s,transform .18s}
+.has-dd:hover>.nl .chev,.has-dd:focus-within>.nl .chev{transform:rotate(180deg)}
+.dd a{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:9px;font:600 14.5px/1.2 var(--f-display);color:#14213a;text-decoration:none;white-space:nowrap}
+.dd a small{font:400 12.5px/1.2 var(--f-body);color:#58647d}
+.dd a:hover,.dd a:focus-visible{background:#f4efe7;color:#a04808;outline:none}
+@media (prefers-reduced-motion:reduce){.dd,.has-dd:hover .dd,.has-dd:focus-within .dd{transition:none}}
