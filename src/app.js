@@ -107,7 +107,6 @@ const scrollers=[]; let ticking=false;
 function onScroll(){ticking=false;const y=scrollY;if(hdr){hdr.classList.toggle('scrolled',y>40);const max=document.documentElement.scrollHeight-innerHeight;hdr.style.setProperty('--p',max>0?Math.min(1,y/max).toFixed(4):0);if(!hdr.classList.contains('mega-open'))hdrTone();}scrollers.forEach(f=>f());}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
 addEventListener('resize',()=>requestAnimationFrame(onScroll));
-const stepsEl=$('#steps'); if(stepsEl)scrollers.push(()=>{const r=stepsEl.getBoundingClientRect();stepsEl.style.setProperty('--sp',clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35),0,1).toFixed(3));});
 /* reveal-on-scroll is pure CSS (animation-timeline: view()) so it never forces layout */
 
 

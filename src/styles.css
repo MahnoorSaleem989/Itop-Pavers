@@ -467,15 +467,14 @@ main>section:not(.light) .build-stage{background:radial-gradient(80% 70% at 50% 
 
 /* ------------------------------------------------------------------ process */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:23px;right:23px;top:23px;height:2px;background:var(--line)}
-.steps::after{content:"";position:absolute;left:23px;right:23px;top:23px;height:2px;background:var(--orange);transform:scaleX(var(--sp,0));transform-origin:left}
-.step{position:relative;padding-right:10px}
-.step .n{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 15px/1 var(--f-display);color:var(--orange-text);background:var(--bg);border:2px solid var(--orange)}
-main>section.sand .step .n{background:var(--bg-2)}
+.steps::before{content:"";position:absolute;left:24px;right:calc((100% - 60px) / 4 - 24px);top:23px;height:2px;background:var(--line);z-index:0}
+.step{position:relative;z-index:1;padding-right:10px}
+/* client 2026-12-13: line through the numbers and a half-drawn progress line looked odd; now one static line behind solid circles */
+.step .n{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:600 15px/1 var(--f-display);color:var(--on-orange);background:var(--orange);border:0}
 .step h3,.step h4{font:600 19px/1.3 var(--f-display);margin:20px 0 8px}
 .step p{margin:0;font-size:15.5px;color:var(--ink-2)}
 .step .tag{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--orange-text);background:#fdf0e6;padding:5px 11px;border-radius:999px}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:34px 20px}.steps::before,.steps::after{display:none}}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:34px 20px}.steps::before{display:none}}
 @media (max-width:520px){.steps{grid-template-columns:1fr;gap:0}.step{display:grid;grid-template-columns:48px 1fr;gap:0 16px;padding:0 0 26px}.step .n{grid-row:span 3}.step h3,.step h4{margin:10px 0 4px}.step:not(:last-child)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:var(--line)}}
 
 /* ------------------------------------------------------------------ reviews + service area */

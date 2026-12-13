@@ -37,6 +37,7 @@ ARROW = ic('i-arrow')
 IMGV = hashlib.md5(b''.join(f.read_bytes() for f in sorted((R / 'assets' / 'photos').glob('*.webp')))).hexdigest()[:8]
 ICONV = hashlib.md5(b''.join((R / 'assets' / 'brand' / f).read_bytes() for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'))).hexdigest()[:8]
 def img(name, sm=True): return f'/img/{name}{"-sm" if sm else ""}.webp?v={IMGV}'
+def img_big(name): return img(name, not (R / 'assets' / 'photos' / f'{name}.webp').exists())  # full size when it exists, else the small copy
 def tex(cid, col, t=False): return f'/img/pavers/{cid}-{col}{"-t" if t else ""}.webp'
 def svc_url(s): return f'/services/{s["slug"]}/'
 PAVERS = [s for s in SERVICES if s['group'] == 'Pavers']
@@ -697,9 +698,11 @@ def compare_table():
     rows = ''.join(f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>' for r in COMPARE)
     return f'<div class="tbl-wrap"><table class="cmp"><caption class="sr">Concrete pavers vs poured concrete vs travertine</caption><thead><tr><td></td>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
 
-def cta_band(text='Ready to plan your project?', sub=None):
+def cta_band(text='Ready to plan your project?', sub=None, bg='driveway-gated'):
+    """Closing estimate band. bg = photo name in assets/photos; service pages pass their own photo so the image matches the service (client 2026-12-12: screen enclosure page showed pavers)."""
     sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed & insured Florida contractor {BIZ["licence"]}.'
-    return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img('driveway-gated', False)}" srcset="{img('driveway-gated')} 720w, {img('driveway-gated', False)} 1600w" sizes="(max-width:1240px) 100vw, 1240px" alt="" loading="lazy" decoding="async">
+    if not (R / 'assets' / 'photos' / f'{bg}.webp').exists(): bg = 'driveway-gated'  # only 640px small copy: too soft for a full-width band
+    return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img(bg, False)}" srcset="{img(bg)} 720w, {img(bg, False)} 1600w" sizes="(max-width:1240px) 100vw, 1240px" alt="" loading="lazy" decoding="async">
       <div><h2 class="display">{e(text)}</h2><p>{e(sub)}</p></div>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
     </div></div></section>'''
@@ -894,7 +897,7 @@ def p_service(s):
       {faq_list(s['faqs'])}
     </div></section>
     <section class="sec-tight" aria-labelledby="rel-h"><div class="wrap">{sec_head('Related services', 'Often built together.', 'Many of our projects combine several of these, planned and built by one team.', 'rel-h')}<div class="svc-grid rel">{''.join(svc_card(x) for x in related)}</div></div></section>
-    {cta_band('Ready to plan your ' + s['name'].lower() + ' project?')}'''
+    {cta_band('Ready to plan your ' + s['name'].lower() + ' project?', bg=s['img'] or 'driveway-gated')}'''
     page(svc_url(s), s['title'], s['desc'], main, [service_node(s), faq_node(s['faqs'], svc_url(s)), crumbs_node(crumbs)], active=s['group'], data=js_data(True, True), prio='0.9')
 
 def belgard_block():
@@ -981,7 +984,7 @@ def city_url(c): return f'/service-area/{c["slug"]}/'
 
 def p_city(c):
     crumbs = [('Home', '/'), ('Service area', '/service-area/'), (c['name'], city_url(c))]
-    main = page_hero(crumbs, c['county'], f'Paver contractor in {e(c["name"])}, FL', e(c['lede']), cls='short', bg=img(c['img'], False))
+    main = page_hero(crumbs, c['county'], f'Paver contractor in {e(c["name"])}, FL', e(c['lede']), cls='short', bg=img_big(c['img']))
     pts = ''.join(f'<li><h3>{e(t)}</h3><p>{e(x)}</p></li>' for t, x in c['pts'])
     main += f'''<section class="sec-tight light" aria-labelledby="loc-pts"><div class="wrap">{sec_head(f'Building in {e(c["name"])}', 'What we plan for here.', f'Every job starts with a free on-site visit. In {e(c["name"])} these are the things we check first.', 'loc-pts')}<ul class="city-pts">{pts}</ul></div></section>'''
     cards = ''.join(f'<a class="svc4-c" href="{svc_url(s)}"><img src="{img(s["img"], not (R / "assets" / "photos" / (s["img"] + ".webp")).exists())}" alt="{e(s["name"])} by iTOP Pavers" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(s["name"])}</b><small>{e(s["card"])}</small></span>{ic("i-arrow", "go")}</a>' for s in PAVERS if s['slug'] != 'paving-maintenance')
@@ -1156,7 +1159,8 @@ def copy_assets():
     for f in (R / 'assets' / 'tremron' / 'img').glob('*.webp'): shutil.copy2(f, D / 'img' / 'tremron' / f.name)
     for f in (R / 'assets' / 'brands').glob('*'): shutil.copy2(f, D / 'img' / 'brands' / f.name)
     (D / 'img' / 'pavers' / 'patterns').mkdir(parents=True, exist_ok=True)
-    for f in (R / 'assets' / 'pavers' / 'patterns').glob('*.jpg'): shutil.copy2(f, D / 'img' / 'pavers' / 'patterns' / f.name)
+    for f in (R / 'assets' / 'pavers' / 'patterns').glob('*'):
+        if f.suffix.lower() in ('.jpg', '.jpeg', '.png', '.gif', '.webp'): shutil.copy2(f, D / 'img' / 'pavers' / 'patterns' / f.name)
 
 def main():
     if D.exists():
