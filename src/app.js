@@ -141,7 +141,7 @@ const uplFiles=()=>upl.list.map((p,i)=>{const b=atob(p.d.split(',')[1]),a=new Ui
 
 const T=(n,p)=>{try{window.track&&window.track(n,p);}catch(_){}};
 /* service area check (audit BUG-13): non-blocking note for ZIPs outside Duval, St. Johns, Clay and Nassau */
-const inArea=z=>{z=String(z||'').trim().slice(0,5);if(!/^\d{5}$/.test(z))return null;const q=document.getElementById('quote'),L=((q&&q.dataset.zips)||'').split(' ');return z.startsWith('322')||L.includes(z);};
+const inArea=z=>{z=String(z||'').trim().slice(0,5);if(!/^\d{5}$/.test(z))return null;const q=document.querySelector('[data-zips]'),L=((q&&q.dataset.zips)||'').split(' ');return z.startsWith('322')||L.includes(z);};
 
 /* SMS / call consent: the same optional box in the form, simulator and chat; every lead carries the answer and the exact wording */
 function consentOf(root){const c=root&&root.querySelector('[data-consent]'),t=root&&root.querySelector('[data-consent-text]');
@@ -338,8 +338,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-try-coll]'
 /* ---------------- service-area map highlight ---------------- */
 if($('#towns')){
   const hl=(n,on)=>$$(`#map [data-town="${n}"], #towns [data-town="${n}"]`).forEach(x=>x.classList.toggle('hl',on));
-  $$('#towns li, #map .town').forEach(el=>{const n=el.dataset.town;['mouseenter','focus'].forEach(ev=>el.addEventListener(ev,()=>hl(n,true)));['mouseleave','blur'].forEach(ev=>el.addEventListener(ev,()=>hl(n,false)));});
+  $$('#towns li, #map .town').forEach(el=>{const n=el.dataset.town;['mouseenter','focusin'].forEach(ev=>el.addEventListener(ev,()=>hl(n,true)));['mouseleave','focusout'].forEach(ev=>el.addEventListener(ev,()=>hl(n,false)));});
 }
+
+/* home "Do we work in your area?" ZIP check (same list the estimate form uses) */
+if($('#zipchk')){const f=$('#zipchk'),out=$('#zipOut'),inp=$('#zipIn'),tel=out.textContent.match(/\(\d{3}\) \d{3}-\d{4}/);
+  f.addEventListener('submit',ev=>{ev.preventDefault();const r=inArea(inp.value);out.classList.toggle('ok',r===true);out.classList.toggle('no',r===false);
+    out.textContent=r===null?'Please enter a 5-digit ZIP code.':r?'Yes, we work in your area. Get your free estimate below.':`That ZIP is outside our usual area. Call ${tel?tel[0]:'us'} and we will tell you whether we can take on your project.`;
+    if(r)T('zip_check',{in_area:true});else if(r===false)T('zip_check',{in_area:false});});}
 
 /* ---------------- installation patterns drawn to scale (2D canvas, sizes in inches) ---------------- */
 const PATN=DATA.patn||{};

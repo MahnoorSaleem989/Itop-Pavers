@@ -37,16 +37,17 @@ BIZ = {
 ADDRESS_ONE_LINE = f"{BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}"
 
 # Service area: identical on the page, the map and in the schema.
-# TODO(client): confirm the list. The old FAQ listed 22 places (incl. Ocala, Palatka, Palm Coast, Yulee); the map shows these 12.
-TOWNS = [  # name, lat, lon, label always visible, label side
-    ('Jacksonville', 30.332, -81.656, 1, 'r'), ('Fernandina Beach', 30.669, -81.462, 1, 'r'),
-    ('Atlantic Beach', 30.334, -81.399, 0, 'r'), ('Neptune Beach', 30.312, -81.396, 0, 'r'),
-    ('Jacksonville Beach', 30.288, -81.393, 1, 'r'), ('Ponte Vedra Beach', 30.240, -81.386, 1, 'r'),
-    ('Nocatee', 30.105, -81.420, 1, 'r'), ('St. Johns', 30.081, -81.548, 1, 'r'),
-    ('Fruit Cove', 30.111, -81.642, 0, 'l'), ('Orange Park', 30.166, -81.706, 1, 'l'),
-    ('Fleming Island', 30.093, -81.719, 0, 'l'), ('St. Augustine', 29.895, -81.315, 1, 'r'),
+# 2026-12-13 client: "these are the areas we need to cater" = the 13 areas on the old itoppavers.com, in that order.
+TOWNS = [  # name, lat, lon, label always visible, label side, county
+    ('Jacksonville', 30.332, -81.656, 1, 'r', 'Duval County'), ('St. Johns', 30.081, -81.548, 1, 'r', 'St. Johns County'),
+    ('Nocatee', 30.105, -81.420, 1, 'r', 'St. Johns County'), ('Ponte Vedra', 30.170, -81.430, 0, 'r', 'St. Johns County'),
+    ('Ponte Vedra Beach', 30.240, -81.386, 1, 'r', 'St. Johns County'), ('Fruit Cove', 30.111, -81.642, 0, 'l', 'St. Johns County'),
+    ('Fleming Island', 30.093, -81.719, 1, 'l', 'Clay County'), ('Orange Park', 30.166, -81.706, 1, 'l', 'Clay County'),
+    ('Green Cove Springs', 29.992, -81.678, 1, 'l', 'Clay County'), ('St. Augustine', 29.895, -81.315, 1, 'r', 'St. Johns County'),
+    ('Palm Coast', 29.585, -81.208, 1, 'l', 'Flagler County'), ('Yulee', 30.632, -81.606, 1, 'l', 'Nassau County'),
+    ('Fernandina Beach', 30.669, -81.462, 1, 'r', 'Nassau County'),
 ]
-COUNTIES = ['Duval County', 'St. Johns County', 'Clay County', 'Nassau County']
+COUNTIES = ['Duval County', 'St. Johns County', 'Clay County', 'Nassau County', 'Flagler County']
 TOWN_NAMES = [t[0] for t in TOWNS]
 OFFICE_LL = (30.19, -81.565)                  # approximate, for the schematic map only (not used in schema)
 
@@ -361,12 +362,13 @@ BA_NOTE = 'Example transformations · Pool, backyard and entrance photos: Uniloc
 # design_to_estimate, chat_open, chat_send, gallery_open. TODO(client): GA4 ID. If ad pixels are added, add a consent banner first.
 ANALYTICS = dict(ga4='G-R7FK7NS0X3')
 
-# Service-area ZIPs (audit BUG-13): Duval (every 322xx is treated as in area), St. Johns, Clay and Nassau. A ZIP outside the
+# Service-area ZIPs (audit BUG-13): Duval (every 322xx is treated as in area), St. Johns, Clay, Nassau and Flagler (Palm Coast). A ZIP outside the
 # list only shows a friendly note; the form still sends. TODO(client): confirm the list matches where you work.
 SERVICE_ZIPS = ('32099 '                                                     # Duval outside 322xx
                 '32004 32033 32080 32081 32082 32084 32085 32086 32092 32095 32145 '  # St. Johns
                 '32003 32006 32030 32043 32050 32065 32067 32068 32073 32079 32656 '  # Clay
-                '32009 32011 32034 32035 32041 32046 32097')                 # Nassau
+                '32009 32011 32034 32035 32041 32046 32097 '                 # Nassau
+                '32135 32137 32142 32164')                                   # Flagler (Palm Coast)
 
 QUOTE_TYPES = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Paving maintenance', 'Fiberglass pool', 'Outdoor kitchen', 'Pergola or gazebo', 'Fire pit or retaining wall', 'Screen enclosure', 'Not sure yet']
 

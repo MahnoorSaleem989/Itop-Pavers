@@ -439,13 +439,13 @@ def faq_list(qas):
     return '<div class="faq">' + ''.join(f'<details class="qa"{" open" if i == 0 else ""}><summary><h3>{e(q)}</h3>{ic("i-chev")}</summary><div class="qa-a"><p>{wa_links(e(a))}</p></div></details>' for i, (q, a) in enumerate(qas)) + '</div>'
 
 def map_svg():
-    W, H, L0, L1, A0, A1, T = 640, 400, -81.88, -81.16, 29.82, 30.74, 14
+    W, H, L0, L1, A0, A1, T = 640, 400, -81.88, -81.10, 29.52, 30.74, 14
     def P(lat, lon):
         bx, by = (lon - L0) / (L1 - L0), (A1 - lat) / (A1 - A0); sc = .74 + .26 * by
         return (W / 2 + (bx - .5) * 560 * sc, 34 + by * 300)
     f = lambda pt: f'{pt[0]:.1f},{pt[1]:.1f}'
-    coast = [(30.74, -81.452), (30.62, -81.432), (30.52, -81.42), (30.40, -81.403), (30.33, -81.393), (30.28, -81.385), (30.20, -81.37), (30.10, -81.35), (30.00, -81.322), (29.90, -81.292), (29.82, -81.262)]
-    river = [(30.40, -81.42), (30.39, -81.52), (30.36, -81.60), (30.32, -81.65), (30.27, -81.675), (30.18, -81.69), (30.08, -81.68), (29.98, -81.645), (29.86, -81.61)]
+    coast = [(30.74, -81.452), (30.62, -81.432), (30.52, -81.42), (30.40, -81.403), (30.33, -81.393), (30.28, -81.385), (30.20, -81.37), (30.10, -81.35), (30.00, -81.322), (29.90, -81.292), (29.80, -81.255), (29.67, -81.212), (29.58, -81.172), (29.52, -81.150)]
+    river = [(30.40, -81.42), (30.39, -81.52), (30.36, -81.60), (30.32, -81.65), (30.27, -81.675), (30.18, -81.69), (30.08, -81.68), (29.98, -81.645), (29.86, -81.61), (29.76, -81.60), (29.66, -81.64)]
     nw, sw, se = P(A1, L0), P(A0, L0), P(A0, L1)
     land = ' '.join(f(p) for p in [nw] + [P(a, b) for a, b in coast] + [sw])
     grid = ''
@@ -474,7 +474,32 @@ def map_svg():
             f'<polyline points="{rv}" fill="none" stroke="#b9d3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<polyline points="{rv}" fill="none" stroke="#8fb7c8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
             + lbl(30.47, -81.27, 'ATLANTIC', '#8aa7b4', ' font-weight="700" letter-spacing="3"') + lbl(30.43, -81.27, 'OCEAN', '#8aa7b4', ' font-weight="700" letter-spacing="3"')
-            + lbl(29.96, -81.70, 'St. Johns River', '#7d98a4', ' font-style="italic"') + out + '</svg>')
+            + lbl(29.70, -81.74, 'St. Johns River', '#7d98a4', ' font-style="italic"') + out + '</svg>')
+
+def areas_section():
+    """Home 'Areas we serve' (client 2026-12-13: the old site's 13 areas, made prominent): Jacksonville as the home-base tile,
+    the other towns with their county, the area map and a ZIP check."""
+    pages = {c['name']: city_url(c) for c in CITIES}
+    def tile(t):
+        n, cty = t[0], t[5]
+        hq = n == BIZ['city']
+        sub = f'{e(cty)} · our office is here' if hq else e(cty)
+        inner = f'{ic("i-pin", "pin")}<span><b>{e(n)}</b><small>{sub}</small></span>'
+        cls = ' class="hq"' if hq else ''
+        if n in pages: return f'<li{cls} data-town="{e(n)}"><a href="{pages[n]}" aria-label="{e(n)}: town page">{inner}{ic("i-arrow", "go")}</a></li>'
+        return f'<li{cls} data-town="{e(n)}" tabindex="0"><div>{inner}</div></li>'
+    lede = f'From our Jacksonville office, our own crew builds in {len(TOWN_NAMES)} communities across {e(", ".join(c.replace(" County", "") for c in COUNTIES[:-1]))} and {COUNTIES[-1].replace(" County", "")} counties.'
+    return f"""<section class="areas-sec light sand" id="areas" aria-labelledby="areas-h" data-zips="{SERVICE_ZIPS}"><div class="wrap">
+      {sec_head('Areas we serve', 'Building across Northeast Florida.', lede, 'areas-h')}
+      <div class="areas-in">
+        <ul class="area-tiles" id="towns">{''.join(tile(t) for t in TOWNS)}</ul>
+        <div class="areas-side"><div class="map" id="map">{map_svg()}</div>
+          <form class="zipchk" id="zipchk" novalidate><label for="zipIn">Do we work in your area?</label>
+            <div class="zipchk-row"><input id="zipIn" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code"><button class="btn btn-primary" type="submit">Check</button></div>
+            <p class="zipchk-out" id="zipOut" role="status" aria-live="polite">Not listed? Call {BIZ['phone']} and we will tell you whether we can take on your project.</p></form>
+          <p class="more-link"><a href="/service-area/">More about our service area {ARROW}</a></p></div>
+      </div>
+    </div></section>"""
 
 def towns_list(): return '<ul class="towns" id="towns">' + ''.join(f'<li class="{"hq" if n == "Jacksonville" else ""}" data-town="{e(n)}" tabindex="0">{e(n)}</li>' for n in TOWN_NAMES) + '</ul>'
 
@@ -749,7 +774,7 @@ def p_home():
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
       <div class="sec-intro center">{eyebrow('What we build')}<h2 class="display" id="intro-h">{e(SVC_HEAD['h2'])}</h2>
-        <p class="lede">{e(SVC_HEAD['lede'])}</p><p class="lede-sm">iTOP Pavers is a licensed and insured paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving Duval, St. Johns, Clay and Nassau counties.</p></div>
+        <p class="lede">{e(SVC_HEAD['lede'])}</p><p class="lede-sm">iTOP Pavers is a licensed and insured paver contractor ({BIZ['licence']}) in Jacksonville, FL, serving {e(', '.join(c.replace(' County', '') for c in COUNTIES[:-1]))} and {COUNTIES[-1].replace(' County', '')} counties.</p></div>
       <div class="svc4">{cards}</div>
       <div class="svc-more"><span>Also from our crew</span>{more}</div>
     </div>
@@ -797,8 +822,7 @@ def p_home():
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your project with Fabio {ARROW}</a><a class="btn btn-ghost" href="/about/">About iTOP Pavers</a></div></div></div></section>"""
     location = f"""<section class="loc light" id="location" aria-labelledby="loc-h"><div class="wrap loc-in">
       <div class="loc-copy"><span class="loc-ic">{ic('i-pin')}</span><h2 class="display" id="loc-h">Rooted in Jacksonville.</h2>
-        <p class="lede">Visit our Jacksonville office or invite us to your property. We proudly serve {e(', '.join(TOWN_NAMES[:-1]))} and {e(TOWN_NAMES[-1])}.</p>
-        <p class="city-more"><span>Town pages</span>{''.join(f'<a href="{city_url(c)}">{e(c["name"])}</a>' for c in CITIES)}</p>
+        <p class="lede">Visit our Jacksonville office or invite us to your property. <a href="#areas">See the {len(TOWN_NAMES)} areas we serve</a>.</p>
         <address class="loc-addr"><b>{e(BIZ['name'])}</b><span>{e(BIZ['street'])}</span><span>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span><span>{BIZ['days']}</span></address>
         <div class="ctas"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={q}" target="_blank" rel="noopener">Get directions {ARROW}</a><a class="btn btn-ghost" href="{BIZ['google_reviews']}" target="_blank" rel="noopener">Read our Google reviews</a></div></div>
       <div class="loc-map"><iframe title="Map: {e(BIZ['name'])}, {e(ADDRESS_ONE_LINE)}" src="https://www.google.com/maps?q={q}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -814,6 +838,7 @@ def p_home():
     main = f"""{hero}
   {trust_bar()}
   {intro}
+  {areas_section()}
   {brands}
   {simband}
   {roomsec}
