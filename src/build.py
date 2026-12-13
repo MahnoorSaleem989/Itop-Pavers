@@ -43,7 +43,10 @@ def svc_url(s): return f'/services/{s["slug"]}/'
 PAVERS = [s for s in SERVICES if s['group'] == 'Pavers']
 # Tremron's own installation pattern diagrams (image + layout PDF), collected from tremron.com product pages
 _TP = json.loads((R / 'assets' / 'pavers' / 'patterns' / 'patterns.json').read_text(encoding='utf-8'))
-for _c in COLLS: _c['tp'] = [dict(name=html.unescape(x['name']), pdf=x['pdf'], file=x['file']) for x in _TP.get(_c['id'], [])]
+def _tp_src(f):  # content-hashed: /img is cached for 30 days, and a stale 404 for these files stuck in browsers (2026-12-13)
+    fp = R / 'assets' / 'pavers' / 'patterns' / f
+    return f'/img/pavers/patterns/{f}?v=' + (hashlib.md5(fp.read_bytes()).hexdigest()[:8] if fp.exists() else '0')
+for _c in COLLS: _c['tp'] = [dict(name=html.unescape(x['name']), pdf=x['pdf'], file=x['file'], src=_tp_src(x['file'])) for x in _TP.get(_c['id'], [])]
 TR = json.loads((R / 'assets' / 'tremron' / 'tremron.json').read_text(encoding='utf-8'))
 def trimg(f): return f'/img/tremron/{f}'
 for _c in COLLS: _c['ph'] = [dict(src=trimg(x['img']), th=trimg(x['thumb']), color=x['color']) for x in TR.get(_c['id'], {}).get('photos', [])]
@@ -683,7 +686,7 @@ def build_section():
 def patterns_block(h='h3'):
     def card(c):
         if c['tp']:
-            tiles = ''.join(f'<figure class="pv pv-tp"><a href="{x["pdf"]}" target="_blank" rel="noopener" aria-label="{e(x["name"])} layout guide (PDF)"><img src="/img/pavers/patterns/{x["file"]}" alt="{e(x["name"])} installation pattern for Tremron {e(c["name"])} pavers" loading="lazy" decoding="async"></a><figcaption>{e(x["name"])}</figcaption></figure>' for x in c['tp'])
+            tiles = ''.join(f'<figure class="pv pv-tp"><a href="{x["pdf"]}" target="_blank" rel="noopener" aria-label="{e(x["name"])} layout guide (PDF)"><img src="{x["src"]}" alt="{e(x["name"])} installation pattern for Tremron {e(c["name"])} pavers" loading="lazy" decoding="async"></a><figcaption>{e(x["name"])}</figcaption></figure>' for x in c['tp'])
             n = len(c['tp']); more = ''
         else:
             tiles = ''.join(f'<figure class="pv"><canvas data-pv="{k}" data-coll="{c["id"]}" aria-hidden="true"></canvas><figcaption>{e(PAT_NAMES[k])}</figcaption></figure>' for k in c['pats'])
