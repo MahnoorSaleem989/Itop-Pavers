@@ -799,7 +799,7 @@ def p_home():
              ('Pool decks', SVC['pool-decks'], 'pool-deck'), ('Outdoor living', None, 'screen-enclosure')]
     def svc_tile(t, s_, im):
         href = svc_url(s_) if s_ else '/services/#living'
-        return f'<a class="svc4-c" href="{href}"><img src="{img_big(im)}" alt="" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(t)}</b></span>{ic("i-arrow", "go")}</a>'
+        return f'<a class="svc4-c" href="{href}"><img src="{img(im)}" srcset="{img(im)} 640w, {img_big(im)} 1400w" sizes="(max-width:900px) 46vw, 23vw" alt="" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(t)}</b></span>{ic("i-arrow", "go")}</a>'
     h2a, h2b = SVC_HEAD['h2'].rsplit(' ', 1)
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
@@ -879,20 +879,16 @@ def p_service(s):
     alt = f'{s["name"]}: example design' if s.get('img_note') else f'{s["name"]} by iTOP Pavers'
     aside = (f'<figure class="phero-ph"><img src="{img(s["img"], not big)}" alt="{e(alt)}" fetchpriority="high" decoding="async"><figcaption>{e(note)}</figcaption></figure>'
              if s['img'] else f'<div class="phero-ic">{ic(s["icon"])}<p>{e(s["card"])}</p></div>')
-    why = ''.join(f'<li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in s['why'])
-    inc = ''.join(f'<li>{e(x)}</li>' for x in s['included'])
+    inc = ''.join(f'<li>{e(x)}</li>' for x in s['included'][:3])  # client 2026-12-15: at most 3 bullets
     proc = PAVER_PROCESS if s['group'] == 'Pavers' else LIVING_PROCESS
     steps = ''.join(f'<li class="step"><div class="n">0{i + 1}</div><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(proc))
     related = [x for x in SERVICES if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
     extra = ''
-    if s['group'] == 'Pavers' and s['slug'] != 'paving-maintenance':
-        extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Installation patterns", "Patterns for each collection.", "Drawn to scale for each collection.", "pat-h")}{patterns_block()}</div></section>'
-    if s['slug'] in ('pool-decks', 'patios'):
-        extra += f'<section class="sec-tight{"" if s["group"] == "Pavers" and s["slug"] != "paving-maintenance" else " light"}" aria-labelledby="cmp-h"><div class="wrap">{sec_head("Compare materials", "Pavers vs concrete vs travertine.", "A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.", "cmp-h")}{compare_table()}</div></section>'
+    extra = ''  # patterns and the materials comparison live on /styles/ only (client 2026-12-15: less busy)
     gallery = ''
     if photos:
         prev_light = bool(extra) and extra.rstrip().endswith('</section>') and 'cmp-h' not in extra  # patterns (light) was last
-        gallery = f'<section class="sec-tight{"" if prev_light else " light"}" aria-labelledby="gal-h"><div class="wrap">{sec_head("Recent work", e(s["nav"]) + " we have built.", "Real iTOP Pavers jobs in Northeast Florida. Tap a photo to see it larger.", "gal-h")}{projects_block(photos, filters=False)}<div class="proj-more"><p>See driveways, pool decks, patios and more.</p><a class="btn btn-ghost" href="/projects/">All projects {ARROW}</a></div></div></section>'
+        gallery = f'<section class="sec-tight{"" if prev_light else " light"}" aria-labelledby="gal-h"><div class="wrap">{sec_head("Recent work", e(s["nav"]) + " we have built.", "Real iTOP Pavers jobs.", "gal-h")}{projects_block(photos, filters=False)}<div class="proj-more"><p>See driveways, pool decks, patios and more.</p><a class="btn btn-ghost" href="/projects/">All projects {ARROW}</a></div></div></section>'
     # light/dark rhythm: process (dark) -> patterns (light) -> compare (dark) -> recent work -> design ideas, each opposite the one above
     last_light = False
     if 'pat-h' in extra: last_light = True
@@ -908,24 +904,21 @@ def p_service(s):
       <div>
         <h2 class="display h-md" id="inc-h">What’s included</h2>
         <ul class="ticks big">{inc}</ul>
-        <h2 class="display h-md">Why choose iTOP Pavers</h2>
-        <ul class="why">{why}</ul>
       </div>
       <aside class="svc-aside" aria-label="Free estimate">
         <p class="eyebrow">Free estimate</p><p class="aside-h">Plan your project with us.</p>
-        <p>We visit, measure and give you a detailed written estimate, with no obligation.</p>
+        <p>We visit, measure and give you a written estimate.</p>
         <a class="btn btn-primary" href="/get-a-quote/" data-q="{e(s['type'])}">Get a free estimate {ARROW}</a>
         <a class="aside-call" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a>
-        <p class="lic-note">{ic('i-shield')}Licensed & insured Florida contractor {BIZ['licence']}</p>
       </aside>
     </div></section>
-    <section class="process sec-tight" aria-labelledby="sp-h"><div class="wrap">{sec_head('How we work', 'Our ' + e(s['nav'].lower()) + ' process.', 'Simple, seamless and stress-free, from the first visit to the final inspection.', 'sp-h')}<ol class="steps" id="steps">{steps}</ol></div></section>
+    <section class="process sec-tight" aria-labelledby="sp-h"><div class="wrap">{sec_head('How we work', 'Our ' + e(s['nav'].lower()) + ' process.', 'From first visit to final inspection.', 'sp-h')}<ol class="steps" id="steps">{steps}</ol></div></section>
     {extra}{gallery}{ideas}
     <section class="sec-tight light" aria-labelledby="sfaq-h"><div class="wrap faq-wrap">
       <div class="faq-side">{eyebrow('FAQ')}<h2 class="display" id="sfaq-h">{e(s['nav'])}: common questions.</h2><p class="more-link"><a href="/faq/">All questions and answers {ARROW}</a></p></div>
       {faq_list(s['faqs'])}
     </div></section>
-    <section class="sec-tight" aria-labelledby="rel-h"><div class="wrap">{sec_head('Related services', 'Often built together.', 'Many of our projects combine several of these, planned and built by one team.', 'rel-h')}<div class="svc-grid rel">{''.join(svc_card(x) for x in related)}</div></div></section>
+    <section class="sec-tight" aria-labelledby="rel-h"><div class="wrap">{sec_head('Related services', 'Often built together.', 'Planned and built by one team.', 'rel-h')}<div class="svc-grid rel">{''.join(svc_card(x) for x in related)}</div></div></section>
     {cta_band('Ready to plan your ' + s['name'].lower() + ' project?', bg=s['img'] or 'driveway-gated')}'''
     page(svc_url(s), s['title'], s['desc'], main, [service_node(s), faq_node(s['faqs'], svc_url(s)), crumbs_node(crumbs)], active=s['group'], data=js_data(True, True), prio='0.9')
 

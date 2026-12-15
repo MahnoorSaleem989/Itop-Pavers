@@ -1277,3 +1277,12 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 .cinfo dd{color:var(--ink-2)}
 .cinfo a{color:var(--ink);text-decoration:none;font-weight:600}.cinfo a:hover{color:var(--orange-text)}
 @media (max-width:760px){.cinfo-wrap{grid-template-columns:1fr}.cinfo{grid-template-columns:110px minmax(0,1fr)}}
+
+/* 2026-12-15 (user): hero text centered on the film, horizontally and vertically */
+.hero{align-items:center;padding-bottom:clamp(56px,8vh,96px)!important}
+.hero-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero .hero-h{max-width:16ch;margin-inline:auto}
+.hero-sub{margin-inline:auto}
+.hero .ctas{justify-content:center}
+.hero-shade{background:radial-gradient(ellipse 70% 60% at 50% 52%,rgba(var(--shade),.55) 0%,rgba(var(--shade),.3) 55%,rgba(var(--shade),.12) 100%),linear-gradient(0deg,rgba(var(--shade),.45) 0%,rgba(var(--shade),0) 30%,rgba(var(--shade),0) 75%,rgba(var(--shade),.35) 100%)}
+@media (max-width:760px){.hero{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}.hero .ctas{width:100%}}
