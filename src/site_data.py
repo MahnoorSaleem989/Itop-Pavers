@@ -641,7 +641,7 @@ SUBS = dict(
     form='https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/viewform',
     entries=dict(name=1781500597, phone=297979220, email=1640447617, company=1850066453, ien=1275820870,
                  workers_comp=1690701577, liability=193525703, trades=1078004677, notes=2040870261),
-    h1='Become a subcontractor',
+    h1='Become a Sub Contractor',
     lede='Join our crew and get paver and outdoor living work in Northeast Florida.',
     need=['Company name and IEN number', 'Workers compensation and liability insurance', 'The trades you work in'],
     trades=['General Construction', 'Masonry & Exterior', 'Carpentry & Woodwork', 'Electrical', 'Plumbing', 'HVAC', 'Drywall', 'Flooring (Tile, Wood, Vinyl, Carpet)',

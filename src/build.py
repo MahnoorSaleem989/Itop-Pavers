@@ -132,7 +132,7 @@ def social():
 def header(active=''):
     act = lambda k: ' data-active="1" aria-current="page"' if k == active else ''
     # About carries a small dropdown with the subcontractor page (2026-12-14: easier to find, the bar stays the same)
-    dd = lambda: f'<ul class="dd" aria-label="About"><li><a href="/about/">About iTOP Pavers</a></li><li><a href="/subcontractors/">Become a subcontractor<small>Join our crew</small></a></li></ul>'
+    dd = lambda: f'<ul class="dd" aria-label="About"><li><a href="/about/">About iTOP Pavers</a></li><li><a href="/subcontractors/">Become a Sub Contractor<small>Join our crew</small></a></li></ul>'
     links = ''.join(f'<li class="has-dd"><a class="nl" href="{h}"{act(k)}>{t}{ic("i-chev", "chev")}</a>{dd()}</li>' if k == 'about'
                     else f'<li><a class="nl" href="{h}"{act(k)}>{t}</a></li>' for k, h, t in NAV)
     grp = lambda g: ' data-active="1"' if active == g else ''
@@ -177,7 +177,7 @@ def header(active=''):
     <details class="macc"><summary>Pavers{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in PAVERS)}</ul></details>
     <details class="macc"><summary>Outdoor Living{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in LIVING)}</ul></details>
     {''.join(f'<a class="mlink" href="{h}">{t}{ic("i-arrow")}</a>' for k, h, t in NAV)}
-    <a class="mlink" href="/subcontractors/">Become a subcontractor{ic('i-arrow')}</a>
+    <a class="mlink" href="/subcontractors/">Become a Sub Contractor{ic('i-arrow')}</a>
     <a class="mlink" href="/service-area/">Service Area{ic('i-arrow')}</a>
     <a class="mlink" href="/contact/">Contact{ic('i-arrow')}</a>
     <div class="mnav-foot">
@@ -203,7 +203,7 @@ def footer():
     {col('Pavers', [li(svc_url(s), s['nav']) for s in PAVERS])}
     {col('Outdoor living', [li(svc_url(s), s['nav']) for s in LIVING])}
     <div><p class="fh">Catalogs</p><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in FOOT_CATALOGS)}<li><a href="/styles/">Tremron paver styles</a></li></ul></div>
-    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate'), li('/subcontractors/', 'Become a subcontractor')])}
+    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate'), li('/subcontractors/', 'Become a Sub Contractor')])}
     <div class="f-contact"><p class="fh">Contact</p>
       <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">WhatsApp us</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
       {hours_html()}
@@ -1106,7 +1106,7 @@ def p_subs():
         </form>
       </div>
     </div></section>"""
-    page('/subcontractors/', 'Become a Subcontractor | iTOP Pavers Jacksonville',
+    page('/subcontractors/', 'Become a Sub Contractor | iTOP Pavers Jacksonville',
          'Licensed trades in Northeast Florida: apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Masonry, paving, landscaping, electrical, plumbing and more.',
          main, [crumbs_node(crumbs)], active='about', prio='0.4')
 
