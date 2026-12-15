@@ -548,21 +548,37 @@ def area_card(h='h2', more=True):
         {ml}
       </div>'''
 
-def stars(n=5):
-    return '<span class="stars" aria-hidden="true">' + '★' * n + '</span>'
+GLOGO = ('<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/>'
+         '<path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/>'
+         '<path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/>'
+         '<path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>')
+
+def stars(rating=5):
+    """Star row; a fractional rating fills the last star partly (CSS gradient)."""
+    return f'<span class="stars" style="--p:{rating / 5 * 100:.0f}%" aria-hidden="true"><span>★★★★★</span></span>'
 
 def reviews_section():
     """Real Google reviews (src/content/reviews.json; user 2026-12-16, from the client's Google Business Profile).
-    Rating shown, review count not (user 2026-11-12). No aggregateRating schema."""
+    Google-style cards in a swipe row with arrows. Rating shown, review count not (user 2026-11-12). No aggregateRating schema."""
     if not REVIEWS: return ''
-    cards = ''.join(f'''<figure class="grv">{stars()}<blockquote>“{e(r["text"])}”</blockquote>
-      <figcaption><b>{e(r["name"])}</b><span>{e(r["project"]) + " · " if r.get("project") else ""}Google review</span></figcaption></figure>''' for r in REVIEWS)
+    hue = lambda n: sum(map(ord, n)) * 47 % 360
+    cards = ''.join(f'''<figure class="grv">
+        <div class="grv-h"><span class="grv-av" style="--h:{hue(r["name"])}" aria-hidden="true">{e(r["name"][0])}</span><div class="grv-who"><b>{e(r["name"])}</b><small>{e(r.get("when", ""))}</small></div>{GLOGO}</div>
+        {stars()}<span class="sr">5 out of 5 stars</span>
+        <blockquote class="grv-q"><p>{e(r["text"])}</p></blockquote>
+        <button type="button" class="grv-more" hidden aria-expanded="false">Read more</button>
+        {f'<figcaption class="grv-tag">{ic("i-pin")}{e(r["project"])}</figcaption>' if r.get("project") else '<figcaption class="grv-tag">Google review</figcaption>'}
+      </figure>''' for r in REVIEWS)
     rating = REVIEWS_DATA.get('rating')
-    head = f'<p class="grv-rate">{stars()}<span><b>{rating}</b> on Google</span></p>' if rating else ''
+    badge = (f'<a class="grv-badge" href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">{GLOGO}<span class="grv-bn"><b>{rating}</b>{stars(rating)}</span><small>Google rating</small></a>'
+             if rating else '')
     return f"""<section class="greviews light sand" id="reviews" aria-labelledby="grv-h"><div class="wrap">
-      <div class="sec-intro center"><h2 class="display" id="grv-h">What homeowners <em class="ser">say</em>.</h2>{head}</div>
-      <div class="grv-row">{cards}</div>
-      <p class="grv-links"><a class="btn btn-ghost" href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">Read all reviews on Google {ARROW}</a><a class="grv-write" href="{e(GBP_WRITE_REVIEW_URL)}" target="_blank" rel="noopener">Leave us a review</a></p>
+      <div class="grv-top"><h2 class="display" id="grv-h">What homeowners <em class="ser">say</em>.</h2>{badge}</div>
+      <div class="grv-row" id="grvRow" tabindex="0" role="region" aria-label="Google reviews, scroll sideways for more">{cards}</div>
+      <div class="grv-foot">
+        <div class="grv-arrows"><button type="button" class="grv-arr" id="grvPrev" aria-label="Previous reviews">{ic('i-right')}</button><button type="button" class="grv-arr" id="grvNext" aria-label="Next reviews">{ic('i-right')}</button></div>
+        <p class="grv-links"><a class="btn btn-ghost" href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">Read all reviews {ARROW}</a><a class="grv-write" href="{e(GBP_WRITE_REVIEW_URL)}" target="_blank" rel="noopener">Leave us a review</a></p>
+      </div>
     </div></section>"""
 
 def quote_proof(reviews=True):

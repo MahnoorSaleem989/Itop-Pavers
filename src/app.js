@@ -573,6 +573,17 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
   tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);addEventListener('load',upd);upd();
 });
 
+/* Google review cards: "Read more" only on clamped reviews, arrows scroll the row a card at a time */
+if($('#grvRow')){const row=$('#grvRow'),pv=$('#grvPrev'),nx=$('#grvNext'),cards=[...row.querySelectorAll('.grv')];
+  const clamp=()=>cards.forEach(c=>{if(c.classList.contains('open'))return;const p=c.querySelector('.grv-q p'),b=c.querySelector('.grv-more');b.hidden=p.scrollHeight<=p.clientHeight+2;});
+  cards.forEach(c=>{const b=c.querySelector('.grv-more');b.addEventListener('click',()=>{const o=c.classList.toggle('open');b.textContent=o?'Show less':'Read more';b.setAttribute('aria-expanded',o);});});
+  const step=()=>cards[0]?cards[0].getBoundingClientRect().width+20:row.clientWidth;
+  const upd=()=>{const max=row.scrollWidth-row.clientWidth-4;if(pv)pv.disabled=row.scrollLeft<=4;if(nx)nx.disabled=row.scrollLeft>=max;};
+  if(pv)pv.addEventListener('click',()=>row.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'}));
+  if(nx)nx.addEventListener('click',()=>row.scrollBy({left:step(),behavior:reduce?'auto':'smooth'}));
+  row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  addEventListener('resize',()=>{clamp();upd();});if(document.fonts)document.fonts.ready.then(clamp);clamp();upd();}
+
 /* ---------------- chat & voice widget (like the iTop Pools site) ----------------
    With CHAT['crm_widget_id'] set, the orange button opens the CRM widget (AI chatbot + Voice AI call); its own bubble and
    automatic pop-up are hidden so there is one button. Until it loads (or if it is blocked), the button opens our panel:
