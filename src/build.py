@@ -514,6 +514,14 @@ def memories_section():
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your space {ARROW}</a></div></div>
     </div></section>"""
 
+def comfort_section():
+    """'Comfort & style' band from the old site, right above the estimate form (user 2026-12-16). Example design photo."""
+    return f"""<section class="mem rev light sand" id="comfort" aria-labelledby="cmf-h"><div class="mem-in">
+      <div class="mem-copy"><h2 class="display" id="cmf-h">Comfort &amp; <em class="ser">style</em>.</h2>
+        <p class="lede">True luxury is having your favorite space at home.</p></div>
+      <figure class="mem-ph"><img src="{img('ex-lounge-around-a-fire-table', False)}" srcset="{img('ex-lounge-around-a-fire-table')} 640w, {img('ex-lounge-around-a-fire-table', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Patio lounge with a sectional around a fire table at dusk" loading="lazy" decoding="async"><figcaption>Example design</figcaption></figure>
+    </div></section>"""
+
 def location_section():
     """Office + Google map on the home page (user 2026-12-16: keep the office location on the main page)."""
     import urllib.parse as _up
@@ -880,6 +888,7 @@ def p_home():
   {areas_section()}
   {location_section()}
   {faq}
+  {comfort_section()}
   {quote_form()}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
          'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living in Duval, St. Johns, Clay and Nassau counties. Licensed & insured, CBC 1264958.',

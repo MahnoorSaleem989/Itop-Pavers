@@ -1317,3 +1317,6 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 .hero-lic{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font:500 14px/1.3 var(--f-display);color:#fff;backdrop-filter:blur(6px)}
 .hero-lic svg{width:16px;height:16px;color:var(--orange);flex:none}
 .hero .hero-lic+.ctas{margin-top:22px}
+.mem.rev .mem-in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.mem.rev .mem-ph img{object-position:50% 60%}
+@media (max-width:900px){.mem.rev .mem-in{grid-template-columns:1fr}.mem.rev .mem-ph{order:-1}}
