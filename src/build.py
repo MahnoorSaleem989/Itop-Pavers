@@ -548,16 +548,33 @@ def area_card(h='h2', more=True):
         {ml}
       </div>'''
 
-def quote_proof():
+def stars(n=5):
+    return '<span class="stars" aria-hidden="true">' + '★' * n + '</span>'
+
+def reviews_section():
+    """Real Google reviews (src/content/reviews.json; user 2026-12-16, from the client's Google Business Profile).
+    Rating shown, review count not (user 2026-11-12). No aggregateRating schema."""
+    if not REVIEWS: return ''
+    cards = ''.join(f'''<figure class="grv">{stars()}<blockquote>“{e(r["text"])}”</blockquote>
+      <figcaption><b>{e(r["name"])}</b><span>{e(r["project"]) + " · " if r.get("project") else ""}Google review</span></figcaption></figure>''' for r in REVIEWS)
+    rating = REVIEWS_DATA.get('rating')
+    head = f'<p class="grv-rate">{stars()}<span><b>{rating}</b> on Google</span></p>' if rating else ''
+    return f"""<section class="greviews light sand" id="reviews" aria-labelledby="grv-h"><div class="wrap">
+      <div class="sec-intro center"><h2 class="display" id="grv-h">What homeowners <em class="ser">say</em>.</h2>{head}</div>
+      <div class="grv-row">{cards}</div>
+      <p class="grv-links"><a class="btn btn-ghost" href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">Read all reviews on Google {ARROW}</a><a class="grv-write" href="{e(GBP_WRITE_REVIEW_URL)}" target="_blank" rel="noopener">Leave us a review</a></p>
+    </div></section>"""
+
+def quote_proof(reviews=True):
     """Warranty / financing / offer / languages and real Google reviews beside the form, only once the client supplies them (PROMISES, REVIEWS)."""
     lab = dict(warranty='Warranty', financing='Financing', offer='Offer', languages='Languages')
     pr = ''.join(f'<li><b>{lab[k]}</b><span>{e(v)}</span></li>' for k, v in PROMISES.items() if v)
-    rv = ''.join(f'<figure class="qrev"><blockquote>“{e(r["text"])}”</blockquote><figcaption>{e(r["name"])}{", " + e(r["city"]) if r.get("city") else ""}{" · " + e(r["project"]) if r.get("project") else ""}</figcaption></figure>' for r in REVIEWS[:6])
+    rv = '' if not reviews else ''.join(f'<figure class="qrev"><blockquote>“{e(r["text"])}”</blockquote><figcaption>{e(r["name"])}{", " + e(r["city"]) if r.get("city") else ""}{" · " + e(r["project"]) if r.get("project") else ""}</figcaption></figure>' for r in REVIEWS[:2])
     out = f'<ul class="qpromise">{pr}</ul>' if pr else ''
     if rv: out += f'<div class="qrevs"><p class="qrevs-h">From our Google reviews</p>{rv}<a class="more-link" href="{BIZ["google_reviews"]}" target="_blank" rel="noopener">Read all our Google reviews</a></div>'
     return out
 
-def quote_form(h='h2'):
+def quote_form(h='h2', reviews=True):
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
     radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
     return f"""<section class="quote light" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}" data-zips="{SERVICE_ZIPS}">
@@ -572,7 +589,7 @@ def quote_form(h='h2'):
           <li>{ic('i-pin')}<span>{e(ADDRESS_ONE_LINE)}</span></li>
           <li>{ic('i-clock')}<span>{BIZ['days']}</span></li>
           <li>{ic('i-shield')}<span>Licensed & insured Florida contractor <b>{BIZ['licence']}</b></span></li>
-        </ul>{quote_proof()}
+        </ul>{quote_proof(reviews)}
       </div>
       <div class="qcard" id="qcard">
         <div class="qprog"><ol class="qsteps" id="qsteps"><li class="on"><i>1</i>Contact</li><li><i>2</i>Address</li><li><i>3</i>Project</li><li><i>4</i>Details</li></ol></div>
@@ -869,12 +886,10 @@ def p_home():
       <div class="sec-intro center"><h2 class="display" id="work-h">Our recent <em class="ser">work</em>.</h2><p class="lede">Real iTOP Pavers jobs in Northeast Florida.</p></div>
       <div class="hpj-grid" data-gallery>{''.join(hp(pmap[k]) for k in picks if k in pmap)}</div>
       <div class="work-foot"><a class="btn btn-ghost" href="/projects/">See all projects {ARROW}</a></div></div></section>"""
-    revs = ''.join(f'<figure class="rv"><blockquote>“{e(r["text"])}”</blockquote><figcaption>{e(r["name"])}{", " + e(r["city"]) if r.get("city") else ""}</figcaption></figure>' for r in REVIEWS[:3])
     faq = f"""<section id="faq" class="faq-sec" aria-labelledby="faq-h"><div class="wrap faq-wrap">
     <div class="faq-side"><h2 class="display h-md" id="faq-h">Questions homeowners <em class="ser">ask</em>.</h2>
       <p class="more-link"><a href="/faq/">See all FAQs {ARROW}</a></p>
-      {f'<div class="rvs">{revs}</div>' if revs else ''}
-      <p class="rv-links"><a href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">{ic('i-star')}Read our Google reviews</a><a href="{e(GBP_WRITE_REVIEW_URL)}" target="_blank" rel="noopener">Leave us a Google review</a></p></div>
+</div>
     {faq_list(HOME_FAQ[:6])}
   </div></section>"""
     main = f"""{hero}
@@ -882,6 +897,7 @@ def p_home():
   {intro}
   {roomsec}
   {work}
+  {reviews_section()}
   {ba_section() if BA_ON_HOME else ''}
   {process_section(light=True)}
   {memories_section()}
@@ -889,7 +905,7 @@ def p_home():
   {location_section()}
   {faq}
   {comfort_section()}
-  {quote_form()}"""
+  {quote_form(reviews=False)}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
          'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living in Duval, St. Johns, Clay and Nassau counties. Licensed & insured, CBC 1264958.',
          main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ[:6], '/')], data=js_data(True, True), prio='1.0', body='home')

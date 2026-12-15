@@ -1,8 +1,16 @@
 {
-  "_note": "Real Google reviews only, copied word for word (never write or edit one). rating and count stay null until real reviews are shown; no aggregateRating schema until then. Each review: {\"name\": \"Maria\", \"city\": \"Nocatee\", \"project\": \"Paver driveway\", \"text\": \"...\"}. TODO(client): direct Google Business Profile links (GBP_REVIEWS_URL to read, GBP_WRITE_REVIEW_URL to leave one) and 3 to 6 reviews.",
-  "GBP_REVIEWS_URL": "https://www.google.com/search?q=iTOP+Pavers+Jacksonville+reviews",
-  "GBP_WRITE_REVIEW_URL": "",
-  "rating": null,
-  "count": null,
-  "reviews": []
+  "_note": "Real Google reviews of iTop Pavers (Google Business Profile, copied 2026-12-16), word for word. Long reviews are shortened with an ellipsis only, never reworded. Reviewer shown as first name + last initial. Never invent or edit a review. The review count is not shown on the site (user 2026-11-12); no aggregateRating schema (Google does not allow self-serving review markup for a business's own site).",
+  "GBP_REVIEWS_URL": "https://www.google.com/search?q=iTop+Pavers#lrd=0x88e5cf37285b0d7d:0x5dbf1e7605e7ebb0,1,,,,",
+  "GBP_WRITE_REVIEW_URL": "https://www.google.com/search?q=iTop+Pavers#lrd=0x88e5cf37285b0d7d:0x5dbf1e7605e7ebb0,3,,,,",
+  "GBP_MAPS_URL": "https://www.google.com/maps?cid=6755151458333092784",
+  "rating": 4.6,
+  "count": 48,
+  "reviews": [
+    {"name": "Stacey M.", "project": "Paver patio", "when": "2 years ago", "text": "I highly recommend Fabio and his company iTop Pavers. He not only came to install our patio when he said he would, but his price and craftsmanship was perfect. We have him coming back for an outdoor kitchen next. Do yourself a favor and give him a call for your next job!"},
+    {"name": "Christine C.", "project": "Driveway & side walkway", "when": "a year ago", "text": "iTop Pavers did a beautiful job on our project requests! Widened driveway and created side walkway with pad for trash and recycling bins. We definitely recommend them!"},
+    {"name": "Lisa H.", "project": "Pool deck, lanai & walkway", "when": "a year ago", "text": "Fabio is an exceptional communicator and was responsive to my questions. He offered great suggestions that I had not thought about which comes from experience, and a great eye for aesthetics. … The craftsmanship of this crew was awesome and fun to watch! The job was completed in about three days with an uncompromised work ethic and an unmatched price."},
+    {"name": "Damien B.", "project": "Patio extension", "when": "2 years ago", "text": "Wow. All I can say is wow. iTop came referred by a few neighbors. I had others come for proposals and some never even followed up...why come at all? Fabio was very responsive and had a proposal over to me in a few hours. … They were clean and efficient, work was great quality. We are very happy with the end result and would recommend to anyone asking."},
+    {"name": "Fred M.", "project": "", "when": "3 years ago", "text": "Fantastic experience with Itop Pavers, Fabio and his crew work hard and did a amazing job. Communication from the initial quote to finishing the job was perfect. They keep the worksite clean and are respectful to the property as a whole. Would definitely use them again and happily refer them to anyone. THANK YOU FOR ALL"},
+    {"name": "Gary K.", "project": "Lanai pavers & extension", "when": "a year ago", "text": "Fabio came by to give an estimate to pave our lanai and put a 6 x 9 extension on it. Drew up the plans with a very good price. We accepted the contract and within two days Luis and his crew showed up to install the Pavers …"}
+  ]
 }

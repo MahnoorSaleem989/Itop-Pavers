@@ -17,6 +17,7 @@ REVIEWS_DATA = _json.loads((_pl.Path(__file__).parent / 'content' / 'reviews.jso
 REVIEWS = REVIEWS_DATA['reviews']
 GBP_REVIEWS_URL = REVIEWS_DATA['GBP_REVIEWS_URL']
 GBP_WRITE_REVIEW_URL = REVIEWS_DATA['GBP_WRITE_REVIEW_URL'] or GBP_REVIEWS_URL
+GBP_MAPS_URL = REVIEWS_DATA.get('GBP_MAPS_URL') or GBP_REVIEWS_URL
 
 # Contact email (client 2026-12-15, Fabio: "info at itop builder"). Used everywhere: pages, footer, legal pages, schema, mailto links.
 # The website domain (itoppavers.com) is unchanged. TODO(client): confirm the mailbox exists and receives mail.
@@ -61,6 +62,7 @@ BIZ = {
     'manager': 'Fabio Hesteferson',           # TODO(client): spelling (old site also shows "Hesterferson")
     'slogan': 'Build to last, design to impress.',   # from the iTOP vehicle wrap (client 2026-11-17)
     'google_reviews': REVIEWS_DATA['GBP_REVIEWS_URL'],
+    'google_maps': REVIEWS_DATA.get('GBP_MAPS_URL', ''),
 }
 ADDRESS_ONE_LINE = f"{BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}"
 

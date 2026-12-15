@@ -1320,3 +1320,19 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 .mem.rev .mem-in{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
 .mem.rev .mem-ph img{object-position:50% 60%}
 @media (max-width:900px){.mem.rev .mem-in{grid-template-columns:1fr}.mem.rev .mem-ph{order:-1}}
+
+/* Google reviews on home (user 2026-12-16) */
+.stars{color:#f5a623;letter-spacing:2px;font-size:16px;line-height:1}
+.grv-rate{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;font-size:16px;color:var(--ink-2)}
+.grv-rate .stars{font-size:20px}.grv-rate b{color:var(--ink);font:600 18px/1 var(--f-display)}
+.grv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+.grv{margin:0;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(9,41,71,.06)}
+.grv blockquote{margin:0;flex:1;font-size:16px;line-height:1.6;color:var(--ink)}
+.grv figcaption{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--muted)}
+.grv figcaption b{font:600 15px/1.3 var(--f-display);color:var(--ink)}
+.grv-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 26px;margin:clamp(26px,3vw,40px) 0 0}
+.grv-write{color:var(--orange-text);font-weight:600}
+@media (max-width:1000px){.grv-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 10px;scrollbar-width:none}.grv-row::-webkit-scrollbar{display:none}.grv{flex:0 0 86%;scroll-snap-align:center}}
+@media (min-width:1001px){.grv:nth-child(n+4){display:none}}
+@media (min-width:641px) and (max-width:1000px){.grv:nth-child(n+5){display:none}}
