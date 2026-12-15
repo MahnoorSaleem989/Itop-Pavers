@@ -811,6 +811,7 @@ def p_home():
     <div class="wrap hero-in">
       <h1 class="display hero-h" id="h1">{e(H['h1_pre'])} <em class="ser">{e(H['h1_em'])}</em>{e(H['h1_post'])}</h1>
       <p class="hero-sub">{e(H['lede'])}</p>
+      <p class="hero-lic">{ic('i-shield')}<span>Licensed &amp; insured · {BIZ['licence']}</span></p>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-light" href="#rooms">{ic('i-cube')}See it in 3D</a></div>
       {offer}
     </div>
