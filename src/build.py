@@ -505,6 +505,15 @@ def areas_section():
       </div>
     </div></section>"""
 
+def memories_section():
+    """'Make memories & cherish moments' band from the old site (user 2026-12-16). Old-site staged photo, so it is labelled Example design."""
+    return f"""<section class="mem" id="memories" aria-labelledby="mem-h"><div class="mem-in">
+      <figure class="mem-ph"><img src="{img('family-pool-example', False)}" srcset="{img('family-pool-example')} 640w, {img('family-pool-example', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Family relaxing on a paver pool deck" loading="lazy" decoding="async"><figcaption>Example design</figcaption></figure>
+      <div class="mem-copy"><h2 class="display" id="mem-h">Make memories &amp; cherish <em class="ser">moments</em>.</h2>
+        <p class="lede">Outdoor spaces made for laughter, connection and unforgettable days.</p>
+        <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your space {ARROW}</a></div></div>
+    </div></section>"""
+
 def location_section():
     """Office + Google map on the home page (user 2026-12-16: keep the office location on the main page)."""
     import urllib.parse as _up
@@ -866,6 +875,7 @@ def p_home():
   {work}
   {ba_section() if BA_ON_HOME else ''}
   {process_section(light=True)}
+  {memories_section()}
   {areas_section()}
   {location_section()}
   {faq}
