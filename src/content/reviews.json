@@ -1,0 +1,8 @@
+{
+  "_note": "Real Google reviews only, copied word for word (never write or edit one). rating and count stay null until real reviews are shown; no aggregateRating schema until then. Each review: {\"name\": \"Maria\", \"city\": \"Nocatee\", \"project\": \"Paver driveway\", \"text\": \"...\"}. TODO(client): direct Google Business Profile links (GBP_REVIEWS_URL to read, GBP_WRITE_REVIEW_URL to leave one) and 3 to 6 reviews.",
+  "GBP_REVIEWS_URL": "https://www.google.com/search?q=iTOP+Pavers+Jacksonville+reviews",
+  "GBP_WRITE_REVIEW_URL": "",
+  "rating": null,
+  "count": null,
+  "reviews": []
+}

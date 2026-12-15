@@ -41,6 +41,8 @@ Source: "ITOP_APRESENTAÇÃO FINAL 1 4.pdf", the Brand Presentation / Visual Ide
 - Orange text on #131313 is ≈5.7:1, which is fine.
 
 ## Typography
+> **Website fonts (decision, Dec 15 2026):** fonts match itoppools.com per client, Dec 15 2026. Headings use **Inter Tight** (weight 600, tight tracking), body text uses **Inter**, and one emphasized word per headline uses **Instrument Serif** italic. All three are self-hosted from `assets/fonts/` and licensed under the SIL Open Font License 1.1 (see `assets/fonts/FONTS.md`). Poppins has been removed. The Universo / Forma notes below describe the print brand materials only.
+
 - **Title / display: Universo.** A wide, extended geometric sans used in bold for headings, names and taglines (for example "FABIO HESTEFERSON" on the cards and "Crafting unique home solutions" on the signage).
 - **Body: Forma.** A sans family with weights from Thin through Black.
 - **Presentation-only font:** the deck itself uses a condensed heavy display face for section titles ("BRAND PRESENTATION" and so on). It's a presentation style, not one of the specified brand fonts.
@@ -56,8 +58,8 @@ Source: "ITOP_APRESENTAÇÃO FINAL 1 4.pdf", the Brand Presentation / Visual Ide
 
 ## Contact details shown on the brand materials
 - Phone (WhatsApp): (904) 525-9191
-- Instagram: @itoppaverss (two s)
-- Email: info@itoppavers.com
+- Instagram: @itoppaverss (two s) on the printed materials. The website hides its social icons until the client confirms the URLs (`SOCIAL_INSTAGRAM_URL`, `SOCIAL_FACEBOOK_URL`).
+- Email: info@itoppavers.com on the printed materials. **Website contact email from Dec 15 2026: info@itopbuilder.com** (client request; one constant, `CONTACT_EMAIL` in `src/site_data.py`). The itoppavers.com domain stays.
 - Web: www.itoppavers.com
 - Owner: Fabio Hesteferson, Manager. This is the spelling on the brand materials. The current site's About page also shows "Hesterferson".
 

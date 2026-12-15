@@ -11,28 +11,56 @@ Rules (see CLAUDE.md / docs/seo/plan.md):
 
 SITE_URL = 'https://itoppavers.com'          # TODO(client): confirm bare domain vs www (default: bare, www -> 301)
 
+# Google reviews: one data file, src/content/reviews.json (client 2026-12-15). Rating and count stay unset until real reviews show.
+import json as _json, pathlib as _pl
+REVIEWS_DATA = _json.loads((_pl.Path(__file__).parent / 'content' / 'reviews.json').read_text(encoding='utf-8'))
+REVIEWS = REVIEWS_DATA['reviews']
+GBP_REVIEWS_URL = REVIEWS_DATA['GBP_REVIEWS_URL']
+GBP_WRITE_REVIEW_URL = REVIEWS_DATA['GBP_WRITE_REVIEW_URL'] or GBP_REVIEWS_URL
+
+# Contact email (client 2026-12-15, Fabio: "info at itop builder"). Used everywhere: pages, footer, legal pages, schema, mailto links.
+# The website domain (itoppavers.com) is unchanged. TODO(client): confirm the mailbox exists and receives mail.
+CONTACT_EMAIL = 'info@itopbuilder.com'
+
+# Social links (client 2026-12-15: the Instagram link opened a competitor's page and the Facebook link did not work).
+# An empty value hides the icon and leaves it out of the schema sameAs. TODO(client): send the real Facebook page URL and
+# confirm the iTOP Pavers Instagram account (do not use @itoppaverss: that account does not exist).
+SOCIAL_INSTAGRAM_URL = ''   # was https://www.instagram.com/itoppavers/
+SOCIAL_FACEBOOK_URL = ''    # was https://www.facebook.com/itoppavers/ (page titled "ITop Builder")
+
+# Office hours: one source for the contact page, footer, chat panel, llms.txt and the schema openingHoursSpecification.
+# (label, opens, closes, schema days); opens None = closed. Matches itoppools.com. TODO(client): confirm (client 2026-12-15 said the old hours were wrong).
+OFFICE_HOURS = [
+    ('Mon to Fri', '08:00', '18:00', ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']),
+    ('Saturday', '09:00', '13:00', ['Saturday']),
+    ('Sunday', None, None, ['Sunday']),
+]
+def _t(h):  # '08:00' -> '8:00 am'
+    H, M = map(int, h.split(':')); return f"{(H - 1) % 12 + 1}:{M:02d} {'am' if H < 12 else 'pm'}"
+def _ts(h): return _t(h).replace(':00', '')
+
 BIZ = {
     'name': 'iTOP Pavers',
     'legal_name': 'iTop Pavers LLC',          # old site Privacy/Cookie/Terms
     'phone': '(904) 525-9191',
     'phone_e164': '+19045259191',
     'whatsapp': 'https://wa.me/19045259191?text=Hi%20iTOP%20Pavers%2C%20I%27d%20like%20a%20free%20estimate.',
-    'email': 'info@itoppavers.com',
+    'email': CONTACT_EMAIL,
     'street': '6510 Columbia Park Dr, Suite 206',
     'city': 'Jacksonville', 'region': 'FL', 'zip': '32258', 'country': 'US',
     'licence': 'CBC 1264958',
     'experience': '10+ years',
-    'days': 'Mon to Fri 8 am to 6 pm · Sat 9 am to 1 pm',   # confirmed by the user 2026-11-12
-    'hours': [('Mon to Fri', '8:00 am to 6:00 pm'), ('Saturday', '9:00 am to 1:00 pm'), ('Sunday', 'Closed')],
-    'hours_spec': [(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], '08:00', '18:00'), (['Saturday'], '09:00', '13:00')],
-    'instagram': 'https://www.instagram.com/itoppavers/',
-    'facebook': 'https://www.facebook.com/itoppavers/',   # page is titled "ITop Builder" - client to rename
+    'days': ' · '.join(f"{l.replace('Saturday', 'Sat')} {_ts(o)} to {_ts(c)}" for l, o, c, _ in OFFICE_HOURS if o),   # from OFFICE_HOURS
+    'hours': [(l, f'{_t(o)} to {_t(c)}' if o else 'Closed') for l, o, c, _ in OFFICE_HOURS],
+    'hours_spec': [(d, o, c) for l, o, c, d in OFFICE_HOURS if o],
+    'instagram': SOCIAL_INSTAGRAM_URL,
+    'facebook': SOCIAL_FACEBOOK_URL,
     # TODO(client): Google Business Profile URL -> add to sameAs
     # TODO(client): geo coordinates of the office (GBP pin) -> schema geo
     # TODO(client): founding year -> foundingDate
     'manager': 'Fabio Hesteferson',           # TODO(client): spelling (old site also shows "Hesterferson")
     'slogan': 'Build to last, design to impress.',   # from the iTOP vehicle wrap (client 2026-11-17)
-    'google_reviews': 'https://www.google.com/search?q=iTOP+Pavers+Jacksonville+reviews',  # TODO(client): direct GBP review link
+    'google_reviews': REVIEWS_DATA['GBP_REVIEWS_URL'],
 }
 ADDRESS_ONE_LINE = f"{BIZ['street']}, {BIZ['city']}, {BIZ['region']} {BIZ['zip']}"
 
@@ -52,17 +80,17 @@ TOWN_NAMES = [t[0] for t in TOWNS]
 OFFICE_LL = (30.19, -81.565)                  # approximate, for the schematic map only (not used in schema)
 
 # ---------------------------------------------------------------- services
-PAVER_PROCESS = [  # old site: "Our ... Installation Process"
-    ('Consultation', 'We listen to your vision and help choose the right pavers for your space.'),
-    ('Site prep', 'We clear, excavate and level the area for a strong, lasting foundation.'),
-    ('Expert installation', 'Each paver is laid with precision for a clean, durable finish.'),
-    ('Final touches', 'We secure the edges, seal the joints and inspect every detail.'),
+PAVER_PROCESS = [  # service pages; client 2026-12-15: a title and one short line each
+    ('Visit', 'We measure and help you choose the pavers.'),
+    ('Prep', 'We dig, level and compact a solid base.'),
+    ('Install', 'Every paver laid tight and cut clean.'),
+    ('Finish', 'Edges locked, joints sanded, every detail checked.'),
 ]
 LIVING_PROCESS = [
-    ('Consultation', 'We visit, measure and talk through how you want to use the space.'),
-    ('Design & approvals', 'We plan the layout and take care of HOA, engineering and permit approvals.'),
-    ('Build', 'Our crew builds it with durable materials chosen for Florida weather.'),
-    ('Walkthrough', 'We inspect every detail with you before we call it finished.'),
+    ('Visit', 'We measure and talk through how you will use it.'),
+    ('Design & approvals', 'We plan it and handle HOA and permits.'),
+    ('Build', 'Our crew builds it for Florida weather.'),
+    ('Walkthrough', 'We check every detail with you.'),
 ]
 
 SERVICES = [
@@ -115,7 +143,7 @@ SERVICES = [
     ],
   },
   {
-    'slug': 'walkways', 'name': 'Paver Walkways', 'nav': 'Walkways', 'group': 'Pavers', 'type': 'Walkway', 'img': 'front-entry', 'icon': 's-walk',
+    'slug': 'walkways', 'name': 'Paver Walkways', 'nav': 'Walkways', 'group': 'Pavers', 'type': 'Walkway', 'img': 'walkway-belgard', 'img_note': 'Example design · Photo: Belgard', 'icon': 's-walk',
     'card': 'Paths that connect the front door, garden and backyard.',
     'title': 'Paver Walkways & Entries in Jacksonville | iTOP Pavers',
     'desc': 'Paver walkways, garden paths and front-entry steps in Jacksonville and St. Johns County. Slip-resistant and built to last. Free estimate: (904) 525-9191.',
@@ -257,12 +285,12 @@ FAQ += [
 ]
 HOME_FAQ = [FAQ[i] for i in (12, 1, 2, 13, 14, 3, 4, 17)]
 
-# ---------------------------------------------------------------- process / advantage (old site wording)
-PROCESS = [
-    ('Share', 'Share your ideas, and we’ll create a clear plan.', 'Free visit'),
-    ('Design smart', 'We design a space that fits your style and needs.', 'Written estimate'),
-    ('Handle permits', 'We take care of HOA, engineering and permit approvals.', 'Paperwork done'),
-    ('Bring to life', 'We bring your vision to life with expert craftsmanship.', 'Built by our crew'),
+# ---------------------------------------------------------------- process / advantage
+PROCESS = [  # client 2026-12-15: 4 steps, a title and one line each ("one step, no surprise")
+    ('Visit', 'We meet at your home, measure and listen.'),
+    ('Design & estimate', 'You get a clear design and a written estimate.'),
+    ('Build', 'Our own crew builds it, permits included.'),
+    ('Enjoy', 'Your new outdoor space, built to last.'),
 ]
 ADVANTAGE = ['Free on-site consultation & estimate', 'HOA, engineering & permit approvals handled', 'Pools, pavers & enclosures from one team',
              f'Licensed & insured Florida contractor {BIZ["licence"]}', f'{BIZ["experience"]} of experience', 'Low-maintenance, long-lasting construction']
@@ -401,7 +429,12 @@ LIVE = dict(eyebrow='Made for living', h2='Picture it in your backyard.',
 # Chat widget (2026-11-13, user: "add the chat widget ... on this website too", matching the iTop Pools site).
 # Leave both empty and messages go out as a pre-filled text or email (no lead lost). TODO(client): set one of these.
 CHAT = dict(webhook='',          # URL that accepts a JSON POST {name, first_name, last_name, phone, message, page, source}
-            crm_widget_id='')    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours
+            crm_widget_id='',    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours
+            # "Jessica", the AI chat agent (client 2026-12-15). Shown in the chat header only once crm_widget_id is set, so the
+            # name never appears on a panel that a person answers. TODO(Mahnoor): the agent embed/ID (crm_widget_id above) and
+            # her avatar: put the image in assets/brand/ and set agent_avatar, e.g. '/assets/jessica.webp'. No face is invented:
+            # until then the header shows her initial.
+            agent_name='Jessica', agent_role='AI assistant, iTOP Pavers', agent_avatar='')
 
 # Design ideas (2026-11-14, client: "take all the pictures I have on my old website"): every scene photo from
 # itoppavers.com, shown as "Example design" (most are manufacturer or stock images, not iTOP jobs). Logos, swatches,
@@ -410,7 +443,7 @@ INSPO_CATS = ['Driveways', 'Patios', 'Pool decks', 'Walkways', 'Fire pits', 'Out
 INSPO = [
     dict(t='Driveways', img='ex-curving-estate-driveway', title='Curving estate driveway'),
     dict(t='Driveways', img='ex-palm-lined-circular-driveway', title='Palm-lined circular driveway'),
-    dict(t='Driveways', img='ex-grand-courtyard-driveway', title='Grand courtyard driveway'),
+    dict(t='Driveways', img='ex-grand-courtyard-driveway', title='Courtyard driveway with a fountain'),
     dict(t='Driveways', img='ex-driveway-to-a-stone-garage', title='Driveway to a stone garage'),
     dict(t='Driveways', img='ex-red-paver-driveway', title='Red paver driveway'),
     dict(t='Driveways', img='ex-farmhouse-driveway', title='Farmhouse driveway'),
@@ -493,8 +526,12 @@ BELGARD_ALSO = ['Catalina Stone', 'Mega Cambridge']
 
 # ---------------------------------------------------------------- redesign 2026-11-19 (client review 2026-11-17: minimal, light, image-led)
 TAGLINE = 'Build to last, design to impress.'
-HERO = dict(eyebrow=TAGLINE, kw='Paver contractor in Jacksonville, FL', h1='Outdoor spaces designed to impress.',
-            lede='Paver patios, driveways and pool decks built to last in Florida weather, by a licensed and insured Jacksonville crew.')   # audit 2026-12-10: lead with the customer's result (was 'Paver, Pool and Remodeling Contractor', client 2026-11-21)
+# Home hero (client 2026-12-15: two lines, one emphasised word, one sub-line, like itoppools.com). h1 = h1_pre + <em>h1_em</em> + h1_post
+HERO = dict(h1_pre='Jacksonville pavers,', h1_em='built to last', h1_post='.',
+            lede='Patios, driveways and pool decks that stay beautiful in Florida weather.')
+# Monthly offer (client 2026-12-15): one line under the hero buttons, dismissible, shown only when not empty.
+# TODO(client): the offer text and its end date, e.g. 'December: free sealing on driveways over 600 sq ft. Ends Dec 31.'
+MONTHLY_OFFER = ''
 # hero film: assets/video/hero.mp4 (+ hero-sm.mp4 for phones), footage from the old itoppavers.com. TODO(client): iTOP drone film of a finished job.
 # Feature: the gate and driveway job Fabio likes most. TODO(client): drone and step-by-step photos of this same job (he has them).
 FEATURE = dict(img='driveway-gated', eyebrow='Featured project', h2='First impressions, built to last.',
@@ -515,7 +552,7 @@ OWNER_PHOTO_OLD = ''           # TODO(client): new photo of Fabio (no sunglasses
 
 # ---------------------------------------------------------------- 2026-11-20 additions
 # Services heading (client's own lines from the old site)
-SVC_HEAD = dict(h2='Built to last & Designed to impress', lede='Explore our custom driveways, patios, and outdoor spaces crafted for beauty and durability.')
+SVC_HEAD = dict(h2='Built to last. Designed to impress.', lede='Choose a space to see how we build it.')   # client 2026-12-15: the old wording read as incorrect English
 # "Plan your project" (Belgard Rooms style): ready-made outdoor rooms shown in 3D on a paver island
 ROOMS = [  # id, label, icon, Tremron collection, color, pattern, quote type, studio space
     ('living', 'Fire pit lounge', 's-wall', 'templehurst', 'autumn-blend', 'rr', 'Fire pit or retaining wall', 'patio'),
@@ -528,10 +565,9 @@ ROOMS = [  # id, label, icon, Tremron collection, color, pattern, quote type, st
 # Footer catalogs (client: like jaxoutdoorspaces.com)
 FOOT_CATALOGS = [('Tremron Catalog', 'https://www.tremron.com/hardscape-catalogs/'),
                  ('Belgard Catalog', 'https://www.belgard.com/resources/?_resource_type=brochures&_user_type=homeowner')]
-BRANDS = [('Tremron', '/img/brands/tremron.png', '/styles/'), ('Belgard', '/img/brands/belgard.svg', '/styles/#belgard')]
 
 # Estimate simulator (2026-11-25, user: "include this quote simulator on the site"): one question per screen in a pop-up,
-# opened from the home band (#simulator) or any [data-sim] button; posts to SIM_WEBHOOK (its own workflow) with form="Estimate simulator".
+# opened from any [data-sim] button (the estimate form intro; the home band was removed 2026-12-15); posts to SIM_WEBHOOK (its own workflow) with form="Estimate simulator".
 SIM_WEBHOOK = ''   # TODO(user): GoHighLevel inbound webhook for the simulator (separate from QUOTE['webhook']); empty = email/call fallback
 SIM = [
     ('project', 'What are you planning?', 'choice', QUOTE_TYPES),
@@ -541,7 +577,6 @@ SIM = [
     ('start', 'When would you like to start?', 'choice', ['As soon as possible', '1 to 3 months', '3+ months', 'Just exploring']),
     ('contact', 'Where should we reach you?', 'contact', 'We call or text you within one business day to talk through your project and book your free on-site estimate.'),
 ]
-SIM_BAND = ['Patio', 'Driveway', 'Pool deck', 'Walkway', 'Outdoor kitchen', 'Paving maintenance']
 
 
 # ---------------------------------------------------------------- audit 2026-12-10
@@ -549,7 +584,6 @@ BA_ON_HOME = False   # before/after slider hidden on home until the client sends
 
 # Real Google reviews, shown next to the estimate form when filled. Copy them word for word; never write or edit a review.
 # TODO(client): 3 to 6 reviews, e.g. dict(name='Maria', city='Nocatee', project='Paver driveway', text='...')
-REVIEWS = []
 
 # Shown next to the estimate form when set. Only facts the client has confirmed in writing. TODO(client): all four.
 PROMISES = dict(
@@ -596,13 +630,22 @@ CITIES = [
                ('How do you keep water off a riverside patio?', 'We slope the base away from the house and toward a safe outlet, and set the edge so water can leave the patio. We look at how your yard drains at the free estimate.')]),
 ]
 
-# Subcontractor application (2026-12-14, client): their Google Form (iTop Builder LLC), embedded on /subcontractors/ and linked
-# in the footer. Answers go straight to the client's Google Form responses. Trades = the form's own options; keep in step if they change it.
+# Subcontractor application (2026-12-14: Google Form embed; 2026-12-15 client: our own form, "Become a subcontractor").
+# Every application is posted into the client's Google Form (gform + entry ids below), so answers still land in the
+# same Google Form responses. With SUBS_WEBHOOK set it is also posted to that GoHighLevel inbound webhook (its own
+# workflow, not the estimate one) and the resume upload appears. The form's own option labels are kept exactly
+# (Google Forms rejects a value that is not one of its options). TODO(Mahnoor): SUBS_WEBHOOK.
+SUBS_WEBHOOK = ''
 SUBS = dict(
+    gform='https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/formResponse',
     form='https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/viewform',
-    lede='Licensed trades and crews in Northeast Florida can apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Tell us about your company, your insurance and the work you do, and we will contact you when a project fits.',
-    need=['Your name, mobile number and email', 'Company name and IEN number', 'Whether you carry workers compensation and liability insurance', 'The trades you work in', 'Your resume or cover letter (optional)'],
+    entries=dict(name=1781500597, phone=297979220, email=1640447617, company=1850066453, ien=1275820870,
+                 workers_comp=1690701577, liability=193525703, trades=1078004677, notes=2040870261),
+    h1='Become a subcontractor',
+    lede='Join our crew and get paver and outdoor living work in Northeast Florida.',
+    need=['Company name and IEN number', 'Workers compensation and liability insurance', 'The trades you work in'],
     trades=['General Construction', 'Masonry & Exterior', 'Carpentry & Woodwork', 'Electrical', 'Plumbing', 'HVAC', 'Drywall', 'Flooring (Tile, Wood, Vinyl, Carpet)',
             'Painting & Coating', 'Glass', 'Welding', 'Insulation', 'Landscaping', 'Paving', 'Fencing', 'Asphalt', 'Drainage Systems', 'Truck Driver'],
-    note='Applying does not guarantee work. We review every application and keep your information confidential, used only to evaluate subcontractors.',
+    years=['Less than 2 years', '2 to 5 years', '5 to 10 years', '10+ years'],
+    note='Applying does not guarantee work. We keep your information confidential and use it only to review subcontractors.',
 )

@@ -16,8 +16,12 @@ ORIG = HERE / '_orig'
 sys.path.insert(0, str(ROOT / 'src'))
 from site_data import PROJ  # noqa: E402
 
+# Client 2026-12-15 (Fabio): no watermarks on the site. False = every photo is restored from _orig, clean.
+# Set True to mark them again (the old 2026-11-13 request).
+MARK_PHOTOS = False
+
 EXTRA = []  # add file stems of new client photos here if they are not in PROJ
-SKIP = {'fabio'}  # the owner's portrait stays clean (user, 2026-11-13)
+SKIP = {'fabio', 'walkway-belgard'}  # walkway-belgard is Belgard's photo (credited), never marked  # the owner's portrait stays clean (user, 2026-11-13)
 FONT = next((f for f in ('C:/Windows/Fonts/seguisb.ttf', 'C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf',
                          '/System/Library/Fonts/Supplemental/Arial Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
              if pathlib.Path(f).exists()), None)
@@ -56,7 +60,7 @@ def main():
     stems = sorted({f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in HERE.glob('*.webp')} | {f.stem[:-3] if f.stem.endswith('-sm') else f.stem for f in ORIG.glob('*.webp')} | set(EXTRA))
     n = 0
     for stem in stems:
-        if stem in SKIP:
+        if stem in SKIP or not MARK_PHOTOS:
             for name in (f'{stem}.webp', f'{stem}-sm.webp'):  # restore the clean original if it was marked before
                 if (ORIG / name).exists(): shutil.copy2(ORIG / name, HERE / name)
             continue
@@ -67,7 +71,7 @@ def main():
                     continue
                 shutil.copy2(live, keep)  # first run: preserve the clean original
             mark(keep, live); n += 1
-    print(f'watermarked {n} files from {ORIG}')
+    print(f'watermarked {n} files from {ORIG}' if MARK_PHOTOS else f'watermarks off: restored clean originals from {ORIG}')
 
 
 if __name__ == '__main__':

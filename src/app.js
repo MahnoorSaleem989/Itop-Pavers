@@ -9,6 +9,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMAIL=document.body.dataset.email||'';
 let DATA={}; try{const n=$('#site-data');if(n)DATA=JSON.parse(n.textContent);}catch(_){}
 const COLLS=DATA.colls||[], BORD=DATA.bord||[];
 const texSrc=(cid,col,t)=>`/img/pavers/${cid}-${col}${t==='p'?'-p':t?'-t':''}.webp`;
@@ -189,7 +190,7 @@ if(qform){
     const val=n=>{const r=$(`input[name="${n}"]:checked`);return r?r.value:'Not given';};
     const F={project:type,size:val('size'),start:val('time'),pavers:design&&design.used?designText():'',notes:$('#f-msg').value.trim(),name:full,phone:$('#f-phone').value.trim(),address:$('#f-addr').value.trim(),email:$('#f-email').value.trim(),zip:$('#f-zip').value.trim()};
     const body=[`Project: ${F.project}`,`Size: ${F.size}`,`Start: ${F.start}`,F.pavers?`Design: ${F.pavers}`:'',(()=>{try{const r=sessionStorage.getItem('itop-room');return r?`Outdoor room: ${r}`:'';}catch(_){return '';}})(),`Photos: ${upl.list.length?upl.list.length+' attached':'none'}`,`Notes: ${F.notes||'None'}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Project address: ${F.address}`,`Email: ${F.email}`,`ZIP code: ${F.zip}`].filter(Boolean).join('\n');
-    const subject='Free estimate request: '+type, mail=`mailto:info@itoppavers.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const subject='Free estimate request: '+type, mail=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     const card=$('#qcard'), files=uplFiles();let thumb=upl.list.map((p,i)=>`<img src="${p.d}" alt="Your photo ${i+1}">`).join('');
     if(thumb)thumb=`<span class="done-ph">${thumb}</span>`;
     const sum=`<div class="done-sum"><b>${esc(type)}</b>${F.pavers?`<span>${esc(F.pavers)}</span>`:''}${thumb}</div>`;
@@ -209,7 +210,7 @@ if(qform){
       card.innerHTML=`<div class="done" aria-live="polite"><p class="eyebrow">Almost done</p><h3>Thanks, ${esc(name)}. One last step.</h3><p>Send your request to our office and we’ll call you within one business day to book your free on-site visit.</p>${sum}
         <div class="ctas">${canShare?'<button type="button" class="btn btn-primary" id="qShare">Send with my photos <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>':`<a class="btn btn-primary" href="${mail}">Send my request <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`}<a class="btn btn-ghost" href="tel:+19045259191"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call (904) 525-9191</a></div>
         ${files.length&&!canShare?'<p class="done-note">Your email app opens with the details filled in. Please attach your photos to the email before sending.</p>':''}</div>`;
-      const sh=$('#qShare');if(sh)sh.addEventListener('click',()=>{navigator.share({title:subject,text:body+'\n\nSend to: info@itoppavers.com or text (904) 525-9191',files}).catch(()=>{location.href=mail;});});}
+      const sh=$('#qShare');if(sh)sh.addEventListener('click',()=>{navigator.share({title:subject,text:body+'\n\nSend to: '+EMAIL+' or text (904) 525-9191',files}).catch(()=>{location.href=mail;});});}
   });
   qBack.addEventListener('click',()=>showStep(qStep-1,true));
   qform.addEventListener('input',e=>{const t=e.target;if(t.getAttribute('aria-invalid')){t.removeAttribute('aria-invalid');const m=$('#e-'+t.id.slice(2));if(m)m.textContent='';}});
@@ -251,7 +252,7 @@ if(qform){
     const msg=[`Estimate simulator`,`Project: ${F.project}`,`Size: ${F.size}`,`Distance from Jacksonville: ${F.distance}`,`City: ${F.city}`,`Start: ${F.start}`,'',`Name: ${F.name}`,`Phone: ${F.phone}`,`Email: ${F.email}`].join('\n');
     const body=$('.sim-body',dlg),nav=$('.sim-nav',dlg);
     const done=()=>{nav.hidden=true;bar.style.width='100%';body.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(parts[0])}!</h3><p>Your request has been submitted. Our team will get in touch with you soon.</p></div>`;};
-    const fail=()=>{nav.hidden=true;const mail=`mailto:info@itoppavers.com?subject=${encodeURIComponent('Free estimate request: '+F.project)}&body=${encodeURIComponent(msg)}`;
+    const fail=()=>{nav.hidden=true;const mail=`mailto:${EMAIL}?subject=${encodeURIComponent('Free estimate request: '+F.project)}&body=${encodeURIComponent(msg)}`;
       body.innerHTML=`<div class="done"><h3>We couldn’t send that just now.</h3><p>Please send it to our office instead and we’ll call you within one business day.</p><div class="ctas"><a class="btn btn-primary" href="${mail}">Email my request</a><a class="btn btn-ghost" href="tel:+19045259191">Call (904) 525-9191</a></div></div>`;};
     const hook=dlg.dataset.hook;if(!hook)return fail();
     next.disabled=true;next.textContent='Sending…';
@@ -340,6 +341,51 @@ if($('#towns')){
   const hl=(n,on)=>$$(`#map [data-town="${n}"], #towns [data-town="${n}"]`).forEach(x=>x.classList.toggle('hl',on));
   $$('#towns li, #map .town').forEach(el=>{const n=el.dataset.town;['mouseenter','focusin'].forEach(ev=>el.addEventListener(ev,()=>hl(n,true)));['mouseleave','focusout'].forEach(ev=>el.addEventListener(ev,()=>hl(n,false)));});
 }
+
+/* monthly offer line in the hero (MONTHLY_OFFER in site_data); closing it hides it for this offer text */
+if($('#heroOffer')){const o=$('#heroOffer'),k='itop-offer-x:'+o.textContent.trim().slice(0,60);try{if(localStorage.getItem(k))o.hidden=true;}catch(_){}
+  o.querySelector('button').addEventListener('click',()=>{o.hidden=true;try{localStorage.setItem(k,'1');}catch(_){}});}
+
+/* Become a subcontractor (/subcontractors/): posts into the client's Google Form (same entry ids, so answers land in
+   its responses) and, with data-hook (SUBS_WEBHOOK) set, to GoHighLevel as well. Local previews never send anything. */
+if($('#subForm')){const f=$('#subForm'),card=$('#subCard'),E=JSON.parse(f.dataset.entries||'{}');
+  const LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const v=n=>{const x=f.elements[n];return x?String(x.value||'').trim():'';};
+  const pick=n=>{const x=f.querySelector(`[name="${n}"]:checked`);return x?x.value:'';};
+  const err=(id,msg,el)=>{const o=$('#se-'+id);if(o)o.textContent=msg||'';if(el){if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}return !msg;};
+  const fileData=fl=>new Promise(r=>{if(!fl||fl.size>5e6)return r('');const rd=new FileReader();rd.onload=()=>r(rd.result);rd.onerror=()=>r('');rd.readAsDataURL(fl);});
+  f.addEventListener('submit',async ev=>{ev.preventDefault();if(v('website'))return;
+    const trades=[...f.querySelectorAll('[name="trades"]:checked')].map(x=>x.value);
+    let ok=true,first=null;const chk=(id,cond,msg,el)=>{const good=err(id,cond?'':msg,el);if(!good&&!first)first=el||$('#se-'+id);ok=ok&&good;};
+    chk('name',v('name').length>1,'Please enter your name.',f.elements.name);
+    chk('company',v('company_name').length>1,'Please enter your company name.',f.elements.company_name);
+    chk('phone',v('phone').replace(/\D/g,'').length>=10,'Please enter a 10 digit phone number.',f.elements.phone);
+    chk('email',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')),'Please enter a valid email.',f.elements.email);
+    chk('ien',v('ien').length>1,'Please enter your IEN number.',f.elements.ien);
+    chk('years',!!v('years'),'Please choose your years of experience.',f.elements.years);
+    chk('workers_comp',!!pick('workers_comp'),'Please choose Yes or No.');
+    chk('liability',!!pick('liability'),'Please choose Yes or No.');
+    chk('trades',trades.length>0,'Please choose at least one trade.');
+    if(!ok){first&&first.focus&&first.focus();(first||f).scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});return;}
+    const cs=consentOf(f),name=v('name'),parts=name.split(/\s+/);
+    const notes=['Years of experience: '+v('years'),v('service_area')&&'Service area: '+v('service_area'),v('message')&&'Message: '+v('message'),'SMS consent: '+cs.sms_consent,'Sent from itoppavers.com'].filter(Boolean).join('\n');
+    const g=new URLSearchParams();const ge=(k,val)=>g.append('entry.'+E[k],val);
+    ge('name',name);ge('phone',v('phone'));ge('email',v('email'));ge('company',v('company_name'));ge('ien',v('ien'));
+    ge('workers_comp',pick('workers_comp'));ge('liability',pick('liability'));trades.forEach(t=>ge('trades',t));ge('notes',notes);
+    const fl=f.elements.resume&&f.elements.resume.files[0];
+    const lead=Object.assign({form:'Subcontractor application',source:'itoppavers.com subcontractors page',first_name:parts[0],last_name:parts.slice(1).join(' '),full_name:name,
+      phone:v('phone'),email:v('email'),company_name:v('company_name'),ien:v('ien'),workers_comp:pick('workers_comp'),liability_insurance:pick('liability'),
+      trades:trades.join(', '),years_experience:v('years'),service_area:v('service_area'),message:v('message'),resume_name:fl?fl.name:''},cs);
+    card.setAttribute('aria-busy','true');
+    if(fl&&f.dataset.hook)lead.resume_file=await fileData(fl);
+    const sends=[];
+    if(LOCAL){console.info('[subcontractor form] local preview, not sent. Google Form fields:',Object.fromEntries(g),'Webhook payload:',f.dataset.hook?lead:'(no SUBS_WEBHOOK)');}
+    else{sends.push(fetch(f.dataset.gform,{method:'POST',mode:'no-cors',body:g}).catch(()=>{}));
+      if(f.dataset.hook)sends.push(fetch(f.dataset.hook,{method:'POST',mode:'no-cors',body:new URLSearchParams(lead)}).catch(()=>{}));}
+    await Promise.all(sends);T('generate_lead',{form:'subcontractor'});
+    card.removeAttribute('aria-busy');
+    card.innerHTML=`<div class="done done-ok" role="status" aria-live="polite"><span class="ok-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg></span><h3>Thank you, ${esc(parts[0])}!</h3><p>We received your application. We will contact you when a project fits your trade.</p></div>`;
+    card.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});});}
 
 /* home "Do we work in your area?" ZIP check (same list the estimate form uses) */
 if($('#zipchk')){const f=$('#zipchk'),out=$('#zipOut'),inp=$('#zipIn'),tel=out.textContent.match(/\(\d{3}\) \d{3}-\d{4}/);
@@ -508,7 +554,6 @@ if(hv){
 }
 
 /* pause / play for the moving photo and logo rows (WCAG 2.2.2) */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mq-pause]');if(!b)return;const on=document.documentElement.classList.toggle('mq-paused');$$('[data-mq-pause]').forEach(x=>{x.setAttribute('aria-pressed',on);x.lastChild.textContent=on?'Play motion':'Pause motion';});});
 /* phone quick-action bar (Call / WhatsApp / Free estimate): on screen from the first view (audit UX-01); CSS hides it while the menu or a dialog is open */
 if(document.querySelector('.mbar'))document.body.classList.add('mbar-on');
 /* 3D safety net: if the 3D yard hasn't drawn a few seconds after it is on screen, show the pattern instead */
@@ -565,7 +610,7 @@ $$('.strip-wrap,[data-car]').forEach(tr=>{
   form.addEventListener('input',()=>{err.textContent='';try{sessionStorage.setItem('itop-chat',JSON.stringify({n:nm.value,p:ph.value,m:msg.value}));}catch(_){}});
   const finish=(el,f,html)=>{f.hidden=true;el.hidden=false;el.innerHTML=html;};
   const manual=(name,phone,text)=>{const body=`Hi iTOP Pavers, this is ${name} (${phone}). ${text}`;
-    return `<div class="chat-quick"><a href="sms:+19045259191?&body=${encodeURIComponent(body)}">Send as a text</a><a href="mailto:info@itoppavers.com?subject=${encodeURIComponent('Website message from '+name)}&body=${encodeURIComponent(body)}">Send by email</a></div>`;};
+    return `<div class="chat-quick"><a href="sms:+19045259191?&body=${encodeURIComponent(body)}">Send as a text</a><a href="mailto:${EMAIL}?subject=${encodeURIComponent('Website message from '+name)}&body=${encodeURIComponent(body)}">Send by email</a></div>`;};
   const post=(data,f)=>fetch(hook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,first_name:data.name.split(' ')[0],last_name:data.name.split(' ').slice(1).join(' '),page:location.pathname,source:'website_chat',...consentOf(f)})}).then(r=>{if(!r.ok)throw 0;});
   form.addEventListener('submit',e=>{e.preventDefault();
     const name=nm.value.trim(),phone=ph.value,text=msg.value.trim(),bad=(el,m)=>{err.textContent=m;el.focus();return false;};
@@ -1182,7 +1227,7 @@ function palm(parent,x,z,h,lean,rotY,trunkMat,leafMats){
     groups.push(g);
   });
   linScene(scene);
-  const tags=LAYERS.map((l,i)=>{const e=document.createElement('span');e.className='ltag';e.textContent=`0${i+1} ${l.short}`;tagsEl.appendChild(e);return e;});
+  const tags=LAYERS.map((l,i)=>{const e=document.createElement('span');e.className='ltag';e.textContent=l.short;tagsEl.appendChild(e);return e;});
   let tT=0,tS=0,narrow=false,active=-2;
   const measure=()=>{if(narrow){tT=1;return;}const r=track.getBoundingClientRect();tT=clamp(-r.top/Math.max(1,r.height-innerHeight),0,1);};
   scrollers.push(()=>{measure();st.kick();});

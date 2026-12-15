@@ -22,7 +22,7 @@
   - **123-456-7890** (the old footer placeholder)
   - **(951) 719-0366** (the old Terms of Use)
   - **(904) 685-2555** (on the old quote page; keep it only if the client confirms it as a secondary line)
-- [ ] Replace **info@itopbuilder.com** with info@itoppavers.com everywhere.
+- [x] Contact email is **info@itopbuilder.com** everywhere (client, 2026-12-15). The website domain stays itoppavers.com.
 - [ ] Check Yelp, BBB, Angi, Houzz, Nextdoor, Thumbtack, Facebook and Instagram bios: same name, address, phone, website and hours.
 - [ ] Old service-area lists (22 towns, including Ocala and Palatka) should match the confirmed list.
 
