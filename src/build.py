@@ -536,7 +536,7 @@ def quote_form(h='h2'):
       <div class="quote-copy">
         {eyebrow('Free estimate')}
         <{h} class="display" id="quote-h">Let’s plan your outdoor space.</{h}>
-        <p class="lede">Four quick steps. We call you within one business day to book a free visit. <button type="button" class="linkish" data-sim="">Or try the estimate simulator</button>.</p>
+        <p class="lede">We call you within one business day. <button type="button" class="linkish" data-sim="">Or try the simulator</button>.</p>
         <ul class="contact-list">
           <li>{ic('i-phone')}<a class="sel" href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a></li>
           <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
@@ -703,7 +703,7 @@ def p_product(c):
     t = TR[c['id']]; crumbs = [('Home', '/'), ('Paver styles', '/styles/'), (c['name'], coll_url(c))]
     hero_img = trimg(t['gallery'][0]['img']) if t['gallery'] else (c['ph'][0]['src'] if c['ph'] else tex(c['id'], c['c'][0][0]))
     aside = f'<figure class="phero-ph"><img src="{hero_img}" alt="Tremron {e(c["name"])} pavers installed" fetchpriority="high" decoding="async"><figcaption>Photo: Tremron</figcaption></figure>'
-    lede = ' '.join(t['desc']) or c['d']
+    lede = c['d']  # short line; Tremron's own description stays further down the page
     main = page_hero(crumbs, 'Tremron pavers', f'{e(c["name"])} pavers', e(lede), aside)
     units = ''.join(f"""<article class="unit"><figure><img src="{trimg(u['img'])}" alt="{e(u['name'])}" loading="lazy" decoding="async"></figure><div><h3>{e(u['name'])}</h3>
         <dl>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in u['specs'])}</dl>{''.join(f'<p class="fine">{e(f)}</p>' for f in u['fine'])}</div></article>""" for u in t['units'])
@@ -712,8 +712,8 @@ def p_product(c):
     sheets = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['sheets'])
     photos = ''.join(gtile(x['th'], x['src'], f'Tremron {c["name"]}', f'{x["color"]} · Photo: Tremron', c['name']) for x in c['ph'])
     try_btn = f'<a class="btn btn-primary" href="/styles/#studio" data-try-coll="{c["id"]}">Design it in 3D {ARROW}</a>'
-    main += f"""<section class="sec-tight light" aria-labelledby="spec-h"><div class="wrap">{sec_head('Product specs', 'Sizes, thickness and finish.', f'Tremron publishes these specifications for every {e(c["name"])} unit. We confirm quantities and the right thickness for your driveway, patio or pool deck at your free estimate.', 'spec-h')}<div class="units">{units}</div></div></section>
-    <section class="sec-tight" aria-labelledby="col-h"><div class="wrap">{sec_head('Colors', f'{e(c["name"])} colors.', 'Photos of each color blend from Tremron. Colors vary by batch and screen, so we bring real samples to your free estimate.', 'col-h')}{cols}<div class="ctas">{try_btn}</div></div></section>
+    main += f"""<section class="sec-tight light" aria-labelledby="spec-h"><div class="wrap">{sec_head('Product specs', 'Sizes, thickness and finish.', 'Published by Tremron.', 'spec-h')}<div class="units">{units}</div></div></section>
+    <section class="sec-tight" aria-labelledby="col-h"><div class="wrap">{sec_head('Colors', f'{e(c["name"])} colors.', 'We bring real samples to your estimate.', 'col-h')}{cols}<div class="ctas">{try_btn}</div></div></section>
     <section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap duo docs-duo"><div>{eyebrow('Patterns')}<h2 class="display h-md" id="pat-h">Installation patterns</h2><div class="docs">{pats or '<p class="lede">Laid to the layout we plan with you on site.</p>'}</div></div>
       <div>{eyebrow('Data sheets')}<h2 class="display h-md">Technical data sheets</h2><div class="docs">{sheets or '<p class="lede">Ask us for the technical sheet at your free estimate.</p>'}</div></div></div></section>"""
     if photos:
@@ -728,12 +728,16 @@ def compare_table():
     rows = ''.join(f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>' for r in COMPARE)
     return f'<div class="tbl-wrap"><table class="cmp"><caption class="sr">Concrete pavers vs poured concrete vs travertine</caption><thead><tr><td></td>{th}</tr></thead><tbody>{rows}</tbody></table></div>'
 
+def first_sentence(t):
+    """First sentence of a long answer (client 2026-12-15: one short line under each heading). Skips "St." / "Dr." abbreviations."""
+    m = re.search(r'(?<!\bSt)(?<!\bDr)[.!?](?=\s+[A-Z(])', t)
+    return t[:m.end()] if m else t
+
 def cta_band(text='Ready to plan your project?', sub=None, bg='driveway-gated'):
     """Closing estimate band. bg = photo name in assets/photos; service pages pass their own photo so the image matches the service (client 2026-12-12: screen enclosure page showed pavers)."""
-    sub = sub or f'Free on-site consultation and a detailed written estimate. Licensed & insured Florida contractor {BIZ["licence"]}.'
     if not (R / 'assets' / 'photos' / f'{bg}.webp').exists(): bg = 'driveway-gated'  # only 640px small copy: too soft for a full-width band
     return f'''<section class="cta-band light" aria-label="Get a free estimate"><div class="wrap"><div class="cta-in"><img class="cta-bg" src="{img(bg, False)}" srcset="{img(bg)} 720w, {img(bg, False)} 1600w" sizes="(max-width:1240px) 100vw, 1240px" alt="" loading="lazy" decoding="async">
-      <div><h2 class="display">{e(text)}</h2><p>{e(sub)}</p></div>
+      <div><h2 class="display">{e(text)}</h2></div>
       <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Get a free estimate {ARROW}</a><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div>
     </div></div></section>'''
 
@@ -860,8 +864,8 @@ def p_home():
 def p_services():
     crumbs = [('Home', '/'), ('Services', '/services/')]
     main = page_hero(crumbs, 'Services', 'Paver & outdoor living services in Northeast Florida',
-                     'iTOP Pavers designs and builds paver patios, driveways, pool decks and walkways, plus outdoor living: fiberglass pools, outdoor kitchens, pergolas, fire pits and screen enclosures. We work across Jacksonville, St. Augustine and St. Johns County, with one team and free estimates.', bg=img('driveway-gated', False))
-    main += services_section('Pavers and outdoor living, from one team.', 'Choose a service to see what is included, how we build it and answers to common questions.')
+                     'Pavers and outdoor living across Northeast Florida, from one team.', bg=img('driveway-gated', False))
+    main += services_section('Pavers and outdoor living, from one team.', 'Choose a service to see how we build it.')
     main += build_section() + process_section() + cta_band()
     page('/services/', 'Paver & Outdoor Living Services | iTOP Pavers Jacksonville',
          'Paver patios, driveways, pool decks, walkways, maintenance, fiberglass pools, outdoor kitchens, pergolas, fire pits and screen enclosures in Northeast Florida.',
@@ -882,7 +886,7 @@ def p_service(s):
     related = [x for x in SERVICES if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
     extra = ''
     if s['group'] == 'Pavers' and s['slug'] != 'paving-maintenance':
-        extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Installation patterns", "Patterns for each collection.", "Each Tremron collection is made in its own sizes, so it lays in its own set of patterns. Here they are, drawn to scale.", "pat-h")}{patterns_block()}</div></section>'
+        extra += f'<section class="sec-tight light" aria-labelledby="pat-h"><div class="wrap">{sec_head("Installation patterns", "Patterns for each collection.", "Drawn to scale for each collection.", "pat-h")}{patterns_block()}</div></section>'
     if s['slug'] in ('pool-decks', 'patios'):
         extra += f'<section class="sec-tight{"" if s["group"] == "Pavers" and s["slug"] != "paving-maintenance" else " light"}" aria-labelledby="cmp-h"><div class="wrap">{sec_head("Compare materials", "Pavers vs concrete vs travertine.", "A quick, honest comparison of the three most common patio and pool deck surfaces in Florida.", "cmp-h")}{compare_table()}</div></section>'
     gallery = ''
@@ -898,8 +902,8 @@ def p_service(s):
     cats = INSPO_FOR.get(s['slug'])
     if cats and inspo_items(cats):
         ideas = (f'<section class="sec-tight{"" if last_light else " light"}" aria-labelledby="idea-h"><div class="wrap">'
-                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to help you picture the space. Bring a favorite to your free estimate.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
-    main = page_hero(crumbs, s['group'], e(s['h1']), e(s['answer']), aside, bg=img(s['img']) if s['img'] else None)
+                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to start from.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
+    main = page_hero(crumbs, s['group'], e(s['h1']), e(first_sentence(s['answer'])), aside, bg=img(s['img']) if s['img'] else None)
     main += f'''<section class="svc-body light" aria-labelledby="inc-h"><div class="wrap svc-cols">
       <div>
         <h2 class="display h-md" id="inc-h">What’s included</h2>
@@ -954,9 +958,9 @@ def p_styles():
 def p_projects():
     crumbs = [('Home', '/'), ('Projects', '/projects/')]
     main = page_hero(crumbs, 'Projects', 'Paver projects in Northeast Florida',
-                     'These are real iTOP Pavers jobs: paver driveways, pool decks, patios, front entries and a screen enclosure, built by our own crew for homeowners across Northeast Florida. Filter by the space you are planning and tap any photo to see it larger.', cls='short', bg=img('patio-circle', False))
+                     'Real iTOP Pavers jobs, built by our own crew.', cls='short', bg=img('patio-circle', False))
     main += f'<section class="sec-tight light" aria-label="Project gallery"><div class="wrap">{projects_block(PROJ)}</div></section>'
-    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to help you picture your space. Bring a favorite to your free estimate and we will talk through how it would work in your yard.", "ideas-h")}{inspo_block()}</div></section>'
+    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to start from.", "ideas-h")}{inspo_block()}</div></section>'
     main += cta_band('Planning something similar?')
     gal = {'@type': 'ImageGallery', '@id': U('/projects/#gallery'), 'name': 'iTOP Pavers projects', 'image': [{'@type': 'ImageObject', 'contentUrl': U(img(p['img'], not p.get('full'))), 'name': p['title'], 'description': p['sub']} for p in PROJ]}
     page('/projects/', 'Paver Projects in Jacksonville & NE Florida | iTOP Pavers',
@@ -968,7 +972,7 @@ def p_about():
     aside = (f'<figure class="phero-ph portrait"><img src="{img(OWNER_PHOTO, False)}" alt="{e(BIZ["manager"])}, manager of iTOP Pavers" fetchpriority="high" decoding="async"></figure>' if OWNER_PHOTO
              else f'<figure class="phero-ph"><img src="{img("driveway-gated", False)}" alt="Gated entry driveway with tumbled pavers and a charcoal soldier course, built by iTOP Pavers" fetchpriority="high" decoding="async"><figcaption>Gated entry driveway · iTOP Pavers</figcaption></figure>')
     main = page_hero(crumbs, 'About iTOP Pavers', 'A licensed and insured paver contractor led by a builder',
-                     f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) based in Jacksonville, building paver driveways, patios, pool decks and outdoor living spaces across Northeast Florida. The company is led by manager {BIZ["manager"]}, who has worked in construction since the early 2000s.', aside)
+                     f'A Jacksonville paver contractor, led by {BIZ["manager"]}.', aside)
     story = ''.join(f'<p>{e(p)}</p>' for p in ABOUT['story'])
     diff = [('One team for the whole backyard', 'Pavers, fiberglass pools, outdoor kitchens, pergolas and screen enclosures, planned together.'),
             ('Approvals handled', 'We take care of HOA, engineering and permit approvals.'),
@@ -993,11 +997,11 @@ def p_about():
 def p_area():
     crumbs = [('Home', '/'), ('Service area', '/service-area/')]
     main = page_hero(crumbs, 'Service area', 'Paver contractor serving Northeast Florida',
-                     f'iTOP Pavers serves homeowners across Northeast Florida from our office in Jacksonville, including {e(towns_inline())}. We build paver patios, driveways, pool decks and outdoor living spaces throughout {e(", ".join(COUNTIES[:-1]))} and {COUNTIES[-1]}.', cls='short', bg=img('driveway-long'))
+                     f'{len(TOWN_NAMES)} communities across Northeast Florida, from our Jacksonville office.', cls='short', bg=img('driveway-long'))
     # Town pages: CITIES in site_data (local permits, ground and coast). TODO(client): which real jobs were in each town -> CITIES 'jobs'.
     main += f'''<section class="sec-tight light" aria-label="Map and towns"><div class="wrap duo">{area_card('h2', more=False)}
       <div class="card"><p class="eyebrow">Not on the list?</p><h2 class="display" style="font-size:clamp(24px,2.6vw,34px)">Call and ask.</h2>
-        <p class="lede">If you are in Northeast Florida but don’t see your town, call {BIZ['phone']}. We’ll tell you straight away whether we can take on your project.</p>
+        <p class="lede">Town not listed? Call {BIZ['phone']}.</p>
         <h3 class="h-sm">Town pages</h3><ul class="ticks">{''.join(f'<li><a href="{city_url(c)}">Pavers in {e(c["name"])}</a></li>' for c in CITIES)}</ul>
         <h3 class="h-sm">Services we offer in every town</h3><ul class="ticks">{''.join(f'<li><a href="{svc_url(s)}">{e(s["name"])}</a></li>' for s in SERVICES)}</ul></div>
     </div></section>{cta_band()}'''
@@ -1009,9 +1013,9 @@ def city_url(c): return f'/service-area/{c["slug"]}/'
 
 def p_city(c):
     crumbs = [('Home', '/'), ('Service area', '/service-area/'), (c['name'], city_url(c))]
-    main = page_hero(crumbs, c['county'], f'Paver contractor in {e(c["name"])}, FL', e(c['lede']), cls='short', bg=img_big(c['img']))
+    main = page_hero(crumbs, c['county'], f'Paver contractor in {e(c["name"])}, FL', f'Patios, driveways and pool decks in {e(c["name"])}. Free on-site estimates.', cls='short', bg=img_big(c['img']))
     pts = ''.join(f'<li><h3>{e(t)}</h3><p>{e(x)}</p></li>' for t, x in c['pts'])
-    main += f'''<section class="sec-tight light" aria-labelledby="loc-pts"><div class="wrap">{sec_head(f'Building in {e(c["name"])}', 'What we plan for here.', f'Every job starts with a free on-site visit. In {e(c["name"])} these are the things we check first.', 'loc-pts')}<ul class="city-pts">{pts}</ul></div></section>'''
+    main += f'''<section class="sec-tight light" aria-labelledby="loc-pts"><div class="wrap">{sec_head(f'Building in {e(c["name"])}', 'What we plan for here.', 'What we check first at your free visit.', 'loc-pts')}<ul class="city-pts">{pts}</ul></div></section>'''
     cards = ''.join(f'<a class="svc4-c" href="{svc_url(s)}"><img src="{img(s["img"], not (R / "assets" / "photos" / (s["img"] + ".webp")).exists())}" alt="{e(s["name"])} by iTOP Pavers" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(s["name"])}</b><small>{e(s["card"])}</small></span>{ic("i-arrow", "go")}</a>' for s in PAVERS if s['slug'] != 'paving-maintenance')
     more = ''.join(f'<a href="{svc_url(s)}">{e(s["name"])}</a>' for s in LIVING + [SVC['paving-maintenance']])
     main += f'''<section class="intro" aria-labelledby="city-svc"><div class="wrap">{sec_head('Services', f'What we build in {e(c["name"])}.', 'Pavers from Tremron and Belgard, laid on a compacted stone base by our own crew.', 'city-svc')}<div class="svc4">{cards}</div><div class="svc-more"><span>Also from our crew</span>{more}</div></div></section>'''
@@ -1037,9 +1041,9 @@ def p_faq():
         return f'<section class="faq-group" id="faq-{i}" aria-labelledby="fg-{i}"><h2 class="display h-md" id="fg-{i}">{e(n)}</h2>{faq_list(qs)}{more}</section>'
     body = ''.join(grp(i, n, qs, s) for i, (n, qs, s) in enumerate(groups))
     main = page_hero(crumbs, 'FAQ', 'Paver & outdoor living questions, answered',
-                     'Straight answers from iTOP Pavers to the questions Northeast Florida homeowners ask most: pavers vs concrete, Florida heat and rain, permits and HOA approval, timing, maintenance, warranty and payment, plus questions about each of our services.', cls='short', bg=img('pool-deck'))
+                     'Straight answers to the questions homeowners ask most.', cls='short', bg=img('pool-deck'))
     main += f'<section class="sec-tight light"><div class="wrap faq-page"><nav class="faq-toc" aria-label="FAQ topics"><p class="eyebrow">Topics</p><ul>{toc}</ul></nav><div>{body}</div></div></section>'
-    main += cta_band('Still have a question?', f'Call {BIZ["phone"]} or ask during your free on-site consultation.')
+    main += cta_band('Still have a question?')
     allq = [qa for _, qs, _ in groups for qa in qs]
     page('/faq/', 'Paver FAQ: Patios, Driveways & Pool Decks | iTOP Pavers',
          'Answers to common questions about paver patios, driveways, pool decks, permits, HOA, maintenance, warranty and financing in Northeast Florida. iTOP Pavers.',
@@ -1117,7 +1121,7 @@ def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]
     # audit BUG-12: the form comes first here (no photo, the hero button jumps to the form instead of reloading the page)
     main = page_hero(crumbs, 'Free estimate', 'Get a free paver estimate',
-                     'Tell iTOP Pavers what you are planning in four quick steps. We call you within one business day to book a free on-site consultation, measure the space and give you a detailed written estimate, with no obligation.', cls='short qhero')
+                     'Four quick steps. We call you within one business day.', cls='short qhero')
     main = main.replace('href="/get-a-quote/">Get a free estimate', 'href="#quote">Start my estimate', 1)
     main += quote_form('h2').replace('class="quote light"', 'class="quote light quote-first"', 1)
     page('/get-a-quote/', 'Free Paver Estimate in Jacksonville, FL | iTOP Pavers',
@@ -1174,7 +1178,7 @@ def p_legal(slug, title_short, title):
 
 def p_thanks(slug, h1):
     main = f'''<section class="phero short center" aria-labelledby="h1"><div class="wrap"><h1 class="display" id="h1">{e(h1)}</h1>
-      <p class="lede">We’ll call you within one business day to book your free on-site visit. Need us sooner? Call or WhatsApp {BIZ['phone']}.</p>
+      <p class="lede">We’ll call you within one business day.</p>
       <div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to home {ARROW}</a><a class="btn btn-ghost" href="/projects/">See our projects</a></div></div></section>
     <section class="sec-tight light" aria-labelledby="next-h"><div class="wrap">{sec_head('What happens next', 'Three simple steps.', 'No pressure and no obligation at any point.', 'next-h')}
       <ol class="steps next-steps"><li class="step"><div class="n">01</div><h3>We call you</h3><p>Within one business day, to book a time that suits you.</p></li><li class="step"><div class="n">02</div><h3>Free on-site visit</h3><p>We measure the space and talk through layout, pavers and colors with you.</p></li><li class="step"><div class="n">03</div><h3>Written estimate</h3><p>A detailed estimate in writing, so you know exactly what is included.</p></li></ol>
