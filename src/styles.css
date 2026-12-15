@@ -706,7 +706,7 @@ main>section:not(.light) .build-stage{background:radial-gradient(80% 70% at 50% 
 footer{background:var(--navy-2);padding:clamp(56px,7vw,88px) 0 calc(28px + env(safe-area-inset-bottom,0px))}
 footer>.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:36px 28px}
 .f-brand p{color:var(--ink-2);font-size:14.5px;margin:16px 0 18px;max-width:34ch}
-.fh{font:600 13px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 16px}
+.fh{font:600 13px/1 var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:6px 0 16px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer ul a{text-decoration:none;font-size:14.5px;color:var(--ink-2)}
 footer ul a:hover{color:var(--orange-text)}
