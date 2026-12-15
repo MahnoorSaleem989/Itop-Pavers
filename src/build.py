@@ -502,8 +502,20 @@ def areas_section():
         <form class="zipchk" id="zipchk" novalidate><label for="zipIn">Do we work in your area?</label>
           <div class="zipchk-row"><input id="zipIn" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code"><button class="btn btn-primary" type="submit">Check</button></div>
           <p class="zipchk-out" id="zipOut" role="status" aria-live="polite">Not listed? Call {BIZ['phone']} and we will tell you whether we can take on your project.</p></form>
-        <p class="areas-office">{ic('i-pin')}<span>Office: {e(ADDRESS_ONE_LINE)}. <a href="https://www.google.com/maps/dir/?api=1&amp;destination={q}" target="_blank" rel="noopener">Directions</a></span></p>
       </div>
+    </div></section>"""
+
+def location_section():
+    """Office + Google map on the home page (user 2026-12-16: keep the office location on the main page)."""
+    import urllib.parse as _up
+    q = _up.quote_plus(f'{BIZ["name"]}, {ADDRESS_ONE_LINE}')
+    return f"""<section class="loc light" id="location" aria-labelledby="loc-h"><div class="wrap loc-in">
+      <div class="loc-copy"><span class="loc-ic">{ic('i-pin')}</span><h2 class="display" id="loc-h">Rooted in <em class="ser">Jacksonville</em>.</h2>
+        <p class="lede">Visit our office or invite us to your property.</p>
+        <address class="loc-addr"><b>{e(BIZ['name'])}</b><span>{e(BIZ['street'])}</span><span>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span><span>{BIZ['days']}</span></address>
+        <div class="ctas"><a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={q}" target="_blank" rel="noopener">Get directions {ARROW}</a></div></div>
+      <div class="loc-map"><iframe title="Map: {e(BIZ['name'])}, {e(ADDRESS_ONE_LINE)}" src="https://www.google.com/maps?q={q}&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="loc-card" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{ic('i-pin')}<span><b>{e(BIZ['name'])}</b><small>{e(BIZ['street'])}, {BIZ['city']}</small></span></a></div>
     </div></section>"""
 
 def towns_list(): return '<ul class="towns" id="towns">' + ''.join(f'<li class="{"hq" if n == "Jacksonville" else ""}" data-town="{e(n)}" tabindex="0">{e(n)}</li>' for n in TOWN_NAMES) + '</ul>'
@@ -855,6 +867,7 @@ def p_home():
   {ba_section() if BA_ON_HOME else ''}
   {process_section(light=True)}
   {areas_section()}
+  {location_section()}
   {faq}
   {quote_form()}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
