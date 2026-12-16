@@ -1375,3 +1375,9 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 /* trust strip text: one line each, readable on phones (old rule hid it) */
 .tcard>span:not(.tic){display:block;font:inherit;color:var(--ink);white-space:normal}
 @media (max-width:640px){.tcard{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:16px 6px}.tcard .tic{width:20px;height:20px;border-radius:0}}
+/* iPhone Safari (user 2026-12-16): the absolutely positioned photo collapsed to a thumbnail inside the stacked grid.
+   Phones/tablets: the photo is a normal block image with its own aspect ratio. */
+@media (max-width:900px){
+  .mem-ph{aspect-ratio:auto!important;height:auto}
+  .mem-ph img{position:static!important;inset:auto;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover}
+}

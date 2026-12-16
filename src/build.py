@@ -496,7 +496,7 @@ def areas_section():
 def memories_section():
     """'Make memories & cherish moments' band from the old site (user 2026-12-16). Old-site staged photo, so it is labelled Example design."""
     return f"""<section class="mem" id="memories" aria-labelledby="mem-h"><div class="mem-in">
-      <figure class="mem-ph"><img src="{img('family-pool-example', False)}" srcset="{img('family-pool-example')} 640w, {img('family-pool-example', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Family relaxing on a paver pool deck" loading="lazy" decoding="async"></figure>
+      <figure class="mem-ph"><img src="{img('family-pool-example', False)}" srcset="{img('family-pool-example')} 640w, {img('family-pool-example', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="900" alt="Family relaxing on a paver pool deck" loading="lazy" decoding="async"></figure>
       <div class="mem-copy"><h2 class="display" id="mem-h">Make memories &amp; cherish <em class="ser">moments</em>.</h2>
         <p class="lede">Outdoor spaces made for laughter, connection and unforgettable days.</p>
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your space {ARROW}</a></div></div>
@@ -507,7 +507,7 @@ def comfort_section():
     return f"""<section class="mem rev light sand" id="comfort" aria-labelledby="cmf-h"><div class="mem-in">
       <div class="mem-copy"><h2 class="display" id="cmf-h">Comfort &amp; <em class="ser">style</em>.</h2>
         <p class="lede">True luxury is having your favorite space at home.</p></div>
-      <figure class="mem-ph"><img src="{img('ex-lounge-around-a-fire-table', False)}" srcset="{img('ex-lounge-around-a-fire-table')} 640w, {img('ex-lounge-around-a-fire-table', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Patio lounge with a sectional around a fire table at dusk" loading="lazy" decoding="async"></figure>
+      <figure class="mem-ph"><img src="{img('ex-lounge-around-a-fire-table', False)}" srcset="{img('ex-lounge-around-a-fire-table')} 640w, {img('ex-lounge-around-a-fire-table', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" width="1600" height="1067" alt="Patio lounge with a sectional around a fire table at dusk" loading="lazy" decoding="async"></figure>
     </div></section>"""
 
 def location_section():
