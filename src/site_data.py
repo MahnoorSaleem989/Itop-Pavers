@@ -651,3 +651,11 @@ SUBS = dict(
     years=['Less than 2 years', '2 to 5 years', '5 to 10 years', '10+ years'],
     note='Applying does not guarantee work. We keep your information confidential and use it only to review subcontractors.',
 )
+
+# ---------------------------------------------------------------- TEMPORARY: intake paused (user 2026-12-17)
+# The client's GoHighLevel chat widget is the ONLY way in. While True: no estimate form, no simulator, no own chat /
+# voice / call-back panel, no subcontractor form, no studio photo upload; no name, email or phone field anywhere.
+# Every "Get a free estimate" button still lands on #quote / /get-a-quote/, which then offers the chat, a call and WhatsApp.
+# REVERT when the user says so: set INTAKE_PAUSED = False (everything comes back as it was), then build.
+INTAKE_PAUSED = True
+GHL_CHAT_WIDGET = '6b23226d18060cdfd52dfed2'
