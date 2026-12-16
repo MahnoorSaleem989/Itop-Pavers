@@ -280,18 +280,6 @@ def consent(fid):
     return (f'<label class="consent" for="{fid}"><input type="checkbox" id="{fid}" name="sms_consent" value="yes" data-consent>'
             f'<span><span data-consent-text>{e(CONSENT)}</span> See our <a href="/privacy-policy/#sms">Privacy Policy</a> and <a href="/terms-of-use/#sms">Terms</a>.</span></label>')
 
-def live_section():
-    L = LIVE; n = len(L['slides'])
-    slides = ''.join(f'''<figure class="lv-slide"><img src="{img(x['img'], False)}" srcset="{img(x['img'])} 720w, {img(x['img'], False)} 1600w" sizes="(max-width:760px) 88vw, 62vw" alt="{e(x['h'])}: {e(x['tag'].lower())} example design" loading="lazy" decoding="async"{f' style="object-position:{x["pos"]}"' if x.get('pos') else ''}>
-        <figcaption><span class="lv-n">{i + 1:02d} / {n:02d}</span><small>{e(x['tag'])} · Example design</small><b>{e(x['h'])}</b><span>{e(x['t'])}</span></figcaption></figure>''' for i, x in enumerate(L['slides']))
-    return f'''<section class="live light" id="live" aria-labelledby="live-h">
-    <div class="wrap">
-      {sec_head(L['eyebrow'], e(L['h2']), e(L['lede']), 'live-h')}
-      <div class="lv-track" data-car>{slides}</div>
-      <div class="lv-foot"><p>{e(L['note'])}</p><a class="btn btn-primary" href="#quote">Plan my space {ARROW}</a></div>
-    </div>
-  </section>'''
-
 def sim_dialog():
     steps = []
     for k, (key, q, kind, data) in enumerate(SIM):
@@ -387,7 +375,7 @@ def trust_bar():
         f'<p class="tcard">{ic(i, "tic")}<span>{e(t)}</span></p>' for i, t in TRUST) + '</div></section>'
 
 def svc_card(s, h='h3'):
-    alt = f'{s["name"]}: example design' if s.get('img_note') else f'{s["name"]} by iTOP Pavers'
+    alt = s['name'] if s.get('img_note') else f'{s["name"]} by iTOP Pavers'
     vis = (f'<span class="svc-ph"><img src="{img(s["img"])}" alt="{e(alt)}" loading="lazy" decoding="async"></span>' if s['img'] else ic(s['icon'], 'ic'))
     return f'<a class="svc" href="{svc_url(s)}">{ic("i-arrow", "go")}{vis}<{h}>{e(s["nav"])}</{h}><p>{e(s["card"])}</p></a>'
 
@@ -402,7 +390,7 @@ def services_section(h2='Built by the space you want to use.', lede='From the dr
 
 def proj_tile(p, i):
     return (f'<button type="button" class="proj{" big" if p.get("big") else ""}" data-i="{i}" data-f="{e(p["t"])}" data-img="{p["img"]}" data-full="{p.get("full", 0)}" data-title="{e(p["title"])}" data-sub="{e(p["sub"])}"{' data-ex="1"' if p.get("ex") else ""} aria-label="View photo: {e(p["title"])}">'
-            f'<img src="{img(p["img"])}" alt="{e(p["title"])}{" (example design)" if p.get("ex") else ": " + e(p["sub"]) + ", by iTOP Pavers"}" loading="lazy" decoding="async">'
+            f'<img src="{img(p["img"])}" alt="{e(p["title"])}{"" if p.get("ex") else ": " + e(p["sub"]) + ", by iTOP Pavers"}" loading="lazy" decoding="async">'
             f'<span class="pc"><small>{e(p["t"])}</small><b>{e(p["title"])}</b><span>{e(p["sub"])}</span></span>{ic("i-arrow", "zoom")}</button>')
 def projects_block(items, filters=True):
     f = ''
@@ -417,7 +405,7 @@ def gtile(src, full, title, sub, cat, dup=False):
 def inspo_items(cats=None):
     sel = [x for x in INSPO if not cats or x['t'] in cats]
     if cats: sel.sort(key=lambda x: cats.index(x['t']))  # the page's own category first
-    return [dict(t=x['t'], img=x['img'], title=x['title'], sub='Example design', full=1, ex=1) for x in sel]
+    return [dict(t=x['t'], img=x['img'], title=x['title'], sub='', full=1, ex=1) for x in sel]
 
 def inspo_block(cats=None, strip=False):
     items = inspo_items(cats)
@@ -508,7 +496,7 @@ def areas_section():
 def memories_section():
     """'Make memories & cherish moments' band from the old site (user 2026-12-16). Old-site staged photo, so it is labelled Example design."""
     return f"""<section class="mem" id="memories" aria-labelledby="mem-h"><div class="mem-in">
-      <figure class="mem-ph"><img src="{img('family-pool-example', False)}" srcset="{img('family-pool-example')} 640w, {img('family-pool-example', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Family relaxing on a paver pool deck" loading="lazy" decoding="async"><figcaption>Example design</figcaption></figure>
+      <figure class="mem-ph"><img src="{img('family-pool-example', False)}" srcset="{img('family-pool-example')} 640w, {img('family-pool-example', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Family relaxing on a paver pool deck" loading="lazy" decoding="async"></figure>
       <div class="mem-copy"><h2 class="display" id="mem-h">Make memories &amp; cherish <em class="ser">moments</em>.</h2>
         <p class="lede">Outdoor spaces made for laughter, connection and unforgettable days.</p>
         <div class="ctas"><a class="btn btn-primary" href="/get-a-quote/">Plan your space {ARROW}</a></div></div>
@@ -519,7 +507,7 @@ def comfort_section():
     return f"""<section class="mem rev light sand" id="comfort" aria-labelledby="cmf-h"><div class="mem-in">
       <div class="mem-copy"><h2 class="display" id="cmf-h">Comfort &amp; <em class="ser">style</em>.</h2>
         <p class="lede">True luxury is having your favorite space at home.</p></div>
-      <figure class="mem-ph"><img src="{img('ex-lounge-around-a-fire-table', False)}" srcset="{img('ex-lounge-around-a-fire-table')} 640w, {img('ex-lounge-around-a-fire-table', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Patio lounge with a sectional around a fire table at dusk" loading="lazy" decoding="async"><figcaption>Example design</figcaption></figure>
+      <figure class="mem-ph"><img src="{img('ex-lounge-around-a-fire-table', False)}" srcset="{img('ex-lounge-around-a-fire-table')} 640w, {img('ex-lounge-around-a-fire-table', False)} 1600w" sizes="(max-width:900px) 100vw, 60vw" alt="Patio lounge with a sectional around a fire table at dusk" loading="lazy" decoding="async"></figure>
     </div></section>"""
 
 def location_section():
@@ -941,8 +929,9 @@ def p_service(s):
     photos = [p for p in PROJ if p['svc'] == s['slug']] or [p for p in PROJ if s['img'] and p['img'] == s['img']]
     big = bool(s['img']) and (R / 'assets' / 'photos' / f"{s['img']}.webp").exists()
     note = s.get('img_note', 'iTOP Pavers project')
-    alt = f'{s["name"]}: example design' if s.get('img_note') else f'{s["name"]} by iTOP Pavers'
-    aside = (f'<figure class="phero-ph"><img src="{img(s["img"], not big)}" alt="{e(alt)}" fetchpriority="high" decoding="async"><figcaption>{e(note)}</figcaption></figure>'
+    alt = s['name'] if s.get('img_note') else f'{s["name"]} by iTOP Pavers'
+    cap = 'Photo: Belgard' if 'Belgard' in note else ('' if s.get('img_note') else note)
+    aside = (f'<figure class="phero-ph"><img src="{img(s["img"], not big)}" alt="{e(alt)}" fetchpriority="high" decoding="async">{f'<figcaption>{e(cap)}</figcaption>' if cap else ''}</figure>'
              if s['img'] else f'<div class="phero-ic">{ic(s["icon"])}<p>{e(s["card"])}</p></div>')
     inc = ''.join(f'<li>{e(x)}</li>' for x in s['included'][:3])  # client 2026-12-15: at most 3 bullets
     proc = PAVER_PROCESS if s['group'] == 'Pavers' else LIVING_PROCESS
@@ -963,7 +952,7 @@ def p_service(s):
     cats = INSPO_FOR.get(s['slug'])
     if cats and inspo_items(cats):
         ideas = (f'<section class="sec-tight{"" if last_light else " light"}" aria-labelledby="idea-h"><div class="wrap">'
-                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Example designs to start from.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
+                 f'{sec_head("Design ideas", e(s["nav"]) + ": ideas to start from.", "Bring a favorite to your free estimate.", "idea-h")}{inspo_block(cats, strip=True)}</div></section>')
     main = page_hero(crumbs, s['group'], e(s['h1']), e(first_sentence(s['answer'])), aside, bg=img(s['img']) if s['img'] else None)
     main += f'''<section class="svc-body light" aria-labelledby="inc-h"><div class="wrap svc-cols">
       <div>
@@ -1018,7 +1007,7 @@ def p_projects():
     main = page_hero(crumbs, 'Projects', 'Paver projects in Northeast Florida',
                      'Real iTOP Pavers jobs, built by our own crew.', cls='short', bg=img('patio-circle', False))
     main += f'<section class="sec-tight light" aria-label="Project gallery"><div class="wrap">{projects_block(PROJ)}</div></section>'
-    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Example designs to start from.", "ideas-h")}{inspo_block()}</div></section>'
+    main += f'<section class="sec-tight" id="ideas" aria-labelledby="ideas-h"><div class="wrap">{sec_head("Design ideas", "Ideas to start from.", "Bring a favorite to your free estimate.", "ideas-h")}{inspo_block()}</div></section>'
     main += cta_band('Planning something similar?')
     gal = {'@type': 'ImageGallery', '@id': U('/projects/#gallery'), 'name': 'iTOP Pavers projects', 'image': [{'@type': 'ImageObject', 'contentUrl': U(img(p['img'], not p.get('full'))), 'name': p['title'], 'description': p['sub']} for p in PROJ]}
     page('/projects/', 'Paver Projects in Jacksonville & NE Florida | iTOP Pavers',

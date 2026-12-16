@@ -266,7 +266,7 @@ let lbOpen=()=>{};
   const lb=$('#lightbox'), lbImg=document.createElement('img'), lbCap=$('#lbCap'); if(!lb)return; lbImg.id='lbImg';lbImg.alt=''; let cur=[], lbI=0, from=null;
   const srcOf=t=>t.dataset.src||`/img/${t.dataset.img}${t.dataset.full==='1'?'':'-sm'}.webp${DATA.imgv?'?v='+DATA.imgv:''}`;
   const show=i=>{lbI=(i+cur.length)%cur.length;const t=cur[lbI];lbImg.src=srcOf(t);if(!lbImg.isConnected)lb.querySelector('figure').appendChild(lbImg);
-    lbImg.alt=t.dataset.ex?`${t.dataset.title} (example design)`:t.dataset.title||'';
+    lbImg.alt=t.dataset.title||'';
     lbCap.innerHTML=`<small>${esc(t.dataset.f||'')} · ${lbI+1} / ${cur.length}</small><b>${esc(t.dataset.title||'')}</b><span>${esc(t.dataset.sub||'')}</span>`;};
   const close=()=>{lb.hidden=true;document.documentElement.classList.remove('lock');from&&from.focus();};
   lbOpen=(list,i)=>{T('gallery_open');from=document.activeElement;cur=list;show(i);lb.hidden=false;document.documentElement.classList.add('lock');$('#lbClose').focus();};
