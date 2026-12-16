@@ -849,7 +849,6 @@ footer .nap{font-size:14.5px}
 @media (max-width:640px){
   .trust-in{grid-template-columns:1fr 1fr}
   .tcard{flex-direction:row;align-items:center;gap:10px;padding:14px 10px}
-  .tcard span:not(.tic){display:none}
   .tcard b{font-size:13.5px}
   .tic{width:34px;height:34px;border-radius:10px}.tic svg{width:18px;height:18px}
   .lab-cams{display:none}
@@ -1358,3 +1357,21 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 .grv-write{color:var(--orange-text);font-weight:600}
 @media (max-width:1000px){.grv{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:640px){.grv{flex-basis:86%;padding:22px 20px 20px}.grv-row{gap:12px}.grv-foot{justify-content:center}.grv-arrows{display:none}.grv-links{justify-content:center}}
+
+/* phone pass 2026-12-16: nothing under 12px, 44px tap targets on touch */
+.rc-sw i,.bel figcaption{font-size:12px}
+.pc small,.lb-cap small,.sx-coll em,.sx-spec dt,.ltag{font-size:12px}
+.sx-view button{min-height:36px}
+@media (max-width:760px),(pointer:coarse){
+  .crumbs ol{align-items:center}.crumbs li{display:inline-flex;align-items:center;min-height:44px}.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .grv-more{padding:12px 0;margin-top:-14px;margin-bottom:-10px}
+  .svc-aside .aside-call{display:inline-flex;align-items:center;min-height:44px}
+  .cinfo dd a{display:inline-flex;align-items:center;min-height:44px}
+  footer .legal a{display:inline-flex;align-items:center;min-height:44px}
+  .sx-view button{min-height:44px}
+  .rc-pat button,.rc-chips button{min-height:44px}
+  .hero-vctl,.lab-zoom button{width:44px;height:44px}
+}
+/* trust strip text: one line each, readable on phones (old rule hid it) */
+.tcard>span:not(.tic){display:block;font:inherit;color:var(--ink);white-space:normal}
+@media (max-width:640px){.tcard{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:16px 6px}.tcard .tic{width:20px;height:20px;border-radius:0}}
