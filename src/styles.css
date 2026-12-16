@@ -1381,3 +1381,9 @@ main>section{padding:clamp(64px,8vw,120px) 0}
   .mem-ph{aspect-ratio:auto!important;height:auto}
   .mem-ph img{position:static!important;inset:auto;display:block;width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover}
 }
+
+/* Older iPhone Safari (iOS 16/17 WebKit): a grid item whose size comes only from aspect-ratio and whose children are all
+   absolutely positioned can take its WIDTH from a stretched row height and shrink to a thumbnail (seen 2026-12-16 on the
+   home photo bands). Every such box gets a definite width and no stretch, so its height always comes from its width. */
+.svc4-c,.hpj,.loc-map,.rooms-stage,.pgrid .gt,.unit figure{align-self:start;height:auto;min-width:0}
+@media (max-width:900px){.build-stage{align-self:start;min-width:0}}
