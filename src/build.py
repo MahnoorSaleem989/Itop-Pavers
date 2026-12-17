@@ -252,7 +252,8 @@ def page(path, title, desc, main, nodes, active='', noindex=False, data=None, pr
 {footer()}
 {LIGHTBOX if 'data-gallery' in main else ''}
 {js_data}
-{intake_widgets()}
+{chat_widget()}
+{sim_dialog()}
 <script src="/assets/analytics.js?v={VER}" defer></script>
 <script src="/assets/app.js?v={VER}" defer></script>
 </body>
@@ -269,7 +270,6 @@ def crumbs_html(crumbs):
     return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
 def eyebrow(t): return f'<p class="eyebrow">{e(t)}</p>'
 def photo_upload(fid):
-    if INTAKE_PAUSED: return ''
     return f'''<div class="upl" data-upl>
       <input type="file" id="{fid}" accept="image/*" multiple class="upl-in" data-upl-in>
       <label for="{fid}" class="upl-drop">{ic('i-camera')}<span><b data-upl-t>Upload photos of your space</b><small data-upl-s>Optional. Add up to 8 photos so we can see the space before we visit.</small></span></label>
@@ -303,13 +303,6 @@ def sim_dialog():
   <div class="sim-nav"><button type="button" class="sim-prev" id="simPrev">Back</button><span class="sim-n" id="simN"></span><button type="submit" form="simForm" class="btn btn-primary" id="simNext">Next {ic('i-right')}</button></div>
   <p class="sim-foot">{ic('i-shield')}<span class="lic">Licensed &amp; insured Florida contractor </span>{BIZ['licence']} · <a href="{e(BIZ['google_reviews'])}" target="_blank" rel="noopener">Read our Google reviews</a></p>
 </dialog>'''
-
-def intake_widgets():
-    """Chat + simulator on every page. TEMPORARY (INTAKE_PAUSED): only the client's GoHighLevel chat widget, as given."""
-    if INTAKE_PAUSED:
-        return (f'<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" '
-                f'data-widget-id="{e(GHL_CHAT_WIDGET)}"></script>')
-    return chat_widget() + '\n' + sim_dialog()
 
 def chat_head():
     """Chat panel header. With the AI agent live (CHAT crm_widget_id + agent_name) it shows the agent: their avatar file
@@ -585,27 +578,7 @@ def quote_proof(reviews=True):
     if rv: out += f'<div class="qrevs"><p class="qrevs-h">From our Google reviews</p>{rv}<a class="more-link" href="{BIZ["google_reviews"]}" target="_blank" rel="noopener">Read all our Google reviews</a></div>'
     return out
 
-def intake_paused_section(h='h2'):
-    """TEMPORARY (INTAKE_PAUSED): stands where the estimate form was. No fields; the chat widget, a call or WhatsApp."""
-    return f"""<section class="quote light" id="quote" aria-labelledby="quote-h">
-    <div class="wrap quote-in">
-      <div class="quote-copy">
-        {eyebrow('Free estimate')}
-        <{h} class="display" id="quote-h">Let’s plan your outdoor space.</{h}>
-        <p class="lede">Chat with us or give us a call for your free estimate.</p>
-        <div class="ctas"><button type="button" class="btn btn-primary" data-chat>Chat with us {ARROW}</button><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a><a class="btn btn-ghost" href="{BIZ['whatsapp']}" target="_blank" rel="noopener">WhatsApp</a></div>
-      </div>
-      <ul class="contact-list">
-        <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
-        <li>{ic('i-pin')}<span>{e(ADDRESS_ONE_LINE)}</span></li>
-        <li>{ic('i-clock')}<span>{BIZ['days']}</span></li>
-        <li>{ic('i-shield')}<span>Licensed & insured Florida contractor <b>{BIZ['licence']}</b></span></li>
-      </ul>
-    </div>
-  </section>"""
-
 def quote_form(h='h2', reviews=True):
-    if INTAKE_PAUSED: return intake_paused_section(h)
     types = ''.join(f'<label class="opt"><input type="radio" name="type" value="{e(t)}"><span>{e(t)}</span></label>' for t in QUOTE_TYPES)
     radios = lambda name, vals: ''.join(f'<label class="opt"><input type="radio" name="{name}" value="{e(v)}"><span>{e(v).replace(' sq ft', '&nbsp;sq&nbsp;ft')}</span></label>' for v in vals)
     return f"""<section class="quote light" id="quote" aria-labelledby="quote-h" data-hook="{e(QUOTE['webhook'])}" data-zips="{SERVICE_ZIPS}">
@@ -732,7 +705,7 @@ def styles_explorer(h='h2', hid='sx-h'):
           <div class="sx-sw sx-bord" id="sxBord" role="radiogroup" aria-label="Border">{bord}</div>
           <div class="summary"><small>Your design</small><b id="sumText">{e(c0['name'])} · {e(col0[1])}</b></div>
           {photo_upload('sx-photo')}
-          <a class="btn btn-primary" href="/get-a-quote/" id="useDesign">{"Get a free estimate" if INTAKE_PAUSED else "Add this design to my estimate"} {ARROW}</a>
+          <a class="btn btn-primary" href="/get-a-quote/" id="useDesign">Add this design to my estimate {ARROW}</a>
           <p class="studio-note">Colors on screen are approximate. We bring real samples.</p>
         </div>
       </div>
@@ -905,7 +878,7 @@ def p_home():
         <p class="rc-l">Pavers <output id="roomPavName"></output></p>
         <div class="rc-pav"><select id="roomColl" aria-label="Tremron paver collection">{copts}</select><div class="rc-pat" id="roomPat" role="radiogroup" aria-label="Laying pattern"></div></div>
         <div class="rc-sw" id="roomSw" role="radiogroup" aria-label="Color"></div>
-        <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">{"Get a free estimate" if INTAKE_PAUSED else "Add this room to my estimate"} {ARROW}</a><a class="btn btn-ghost" href="/design/">Open the full 3D studio</a></div>
+        <div class="ctas"><a class="btn btn-primary" href="#quote" id="roomGo">Add this room to my estimate {ARROW}</a><a class="btn btn-ghost" href="/design/">Open the full 3D studio</a></div>
       </div></div></div></section>"""
     # six large photos of real iTOP jobs (no example designs, no spa "fountain" photo: client found it confusing)
     picks = ['driveway-curved', 'patio-circle', 'driveway-3car', 'driveway-terracotta', 'driveway-long', 'driveway-border']
@@ -1152,18 +1125,6 @@ def p_subs():
     trades = ''.join(f'<label class="opt"><input type="checkbox" name="trades" value="{e(t)}"><span>{e(t)}</span></label>' for t in SUBS['trades'])
     years = ''.join(f'<option>{e(y)}</option>' for y in SUBS['years'])
     yn = lambda n: ''.join(f'<label class="opt"><input type="radio" name="{n}" value="{v}"><span>{v}</span></label>' for v in ('Yes', 'No'))
-    if INTAKE_PAUSED:
-        main = main.replace('href="#apply">Apply now', 'href="#apply">How to apply', 1)
-        main += f"""<section class="sec-tight light sand subs" id="apply" aria-labelledby="apply-h"><div class="wrap subs-in">
-      <aside class="subs-side"><h2 class="display h-md" id="apply-h">How to <em class="ser">apply</em>.</h2>
-        <p>Have these ready:</p><ul class="ticks">{need}</ul>
-        <p class="subs-note">{e(SUBS['note'])}</p></aside>
-      <div class="subs-paused"><p class="lede">Send us a message in the chat or give us a call and tell us about your trade.</p>
-        <div class="ctas"><button type="button" class="btn btn-primary" data-chat>Chat with us {ARROW}</button><a class="btn btn-ghost" href="tel:{BIZ['phone_e164']}">{ic('i-phone')}{BIZ['phone']}</a></div></div>
-    </div></section>"""
-        return page('/subcontractors/', 'Become a Sub Contractor | iTOP Pavers Jacksonville',
-             'Licensed trades in Northeast Florida: work with iTOP Pavers and iTop Builder LLC as a subcontractor. Masonry, paving, landscaping, electrical, plumbing and more.',
-             main, [crumbs_node(crumbs)], active='about', prio='0.4')
     upload = (f'<div class="field"><label for="s-file">Resume or cover letter <span class="opt-l">(optional, PDF, Word or photo, up to 5 MB)</span></label><input id="s-file" name="resume" type="file" accept=".pdf,.doc,.docx,image/*"></div>'
               if SUBS_WEBHOOK else '')
     main += f"""<section class="sec-tight light sand subs" id="apply" aria-labelledby="apply-h"><div class="wrap subs-in">
@@ -1207,7 +1168,7 @@ def p_quote():
     crumbs = [('Home', '/'), ('Free estimate', '/get-a-quote/')]
     # audit BUG-12: the form comes first here (no photo, the hero button jumps to the form instead of reloading the page)
     main = page_hero(crumbs, 'Free estimate', 'Get a free paver estimate',
-                     'Chat with us or call. We reply within one business day.' if INTAKE_PAUSED else 'Four quick steps. We call you within one business day.', cls='short qhero')
+                     'Four quick steps. We call you within one business day.', cls='short qhero')
     main = main.replace('href="/get-a-quote/">Get a free estimate', 'href="#quote">Start my estimate', 1)
     main += quote_form('h2').replace('class="quote light"', 'class="quote light quote-first"', 1)
     page('/get-a-quote/', 'Free Paver Estimate in Jacksonville, FL | iTOP Pavers',

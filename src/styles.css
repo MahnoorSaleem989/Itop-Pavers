@@ -1387,6 +1387,3 @@ main>section{padding:clamp(64px,8vw,120px) 0}
    home photo bands). Every such box gets a definite width and no stretch, so its height always comes from its width. */
 .svc4-c,.hpj,.loc-map,.rooms-stage,.pgrid .gt,.unit figure{align-self:start;height:auto;min-width:0}
 @media (max-width:900px){.build-stage{align-self:start;min-width:0}}
-
-/* TEMPORARY (INTAKE_PAUSED): the CRM chat widget hides behind the open mobile menu, like our own bubble */
-html.lock chat-widget{visibility:hidden}
