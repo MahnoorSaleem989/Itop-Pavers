@@ -431,9 +431,9 @@ LIVE = dict(eyebrow='Made for living', h2='Picture it in your backyard.',
 # Chat widget (2026-11-13, user: "add the chat widget ... on this website too", matching the iTop Pools site).
 # Leave both empty and messages go out as a pre-filled text or email (no lead lost). TODO(client): set one of these.
 CHAT = dict(webhook='',          # URL that accepts a JSON POST {name, first_name, last_name, phone, message, page, source}
-            crm_widget_id='',    # chat widget id from the CRM; when set, the CRM's own widget loads instead of ours
+            crm_widget_id='6b232113012ea944153fb9eb',    # Jessica pavers (GHL AI chat + Voice AI, user 2026-12-17); our orange button opens it, our panel is the backup
             # "Jessica", the AI chat agent (client 2026-12-15). Shown in the chat header only once crm_widget_id is set, so the
-            # name never appears on a panel that a person answers. TODO(Mahnoor): the agent embed/ID (crm_widget_id above) and
+            # name never appears on a panel that a person answers. TODO(Mahnoor):
             # her avatar: put the image in assets/brand/ and set agent_avatar, e.g. '/assets/jessica.webp'. No face is invented:
             # until then the header shows her initial.
             agent_name='Jessica', agent_role='AI assistant, iTOP Pavers', agent_avatar='')
