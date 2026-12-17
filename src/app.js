@@ -600,17 +600,26 @@ if($('#grvRow')){const row=$('#grvRow'),pv=$('#grvPrev'),nx=$('#grvNext'),cards=
   const open=on=>{panel.hidden=!on;box.classList.toggle('open',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat or talk with iTOP Pavers');
     if(on){T('chat_open');if(!touch)setTimeout(()=>first().focus(),60);}};
   /* CRM widget */
-  const G={ok:false},api=()=>window.leadConnector&&window.leadConnector.chatWidget;
-  const sync=()=>{const w=api(),on=!!(w&&w.isActive&&w.isActive());box.classList.toggle('open',on);box.classList.toggle('crm-on',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat or talk with iTOP Pavers');return on;};
+  /* One Jessica (user 2026-12-17): with the CRM widget set, the button only ever opens it. A click before it has loaded
+     starts the load at once and opens it when ready (button shows a spinner); our panel appears only if the widget fails
+     to load (blocked or offline) within ~8 s, and closes itself if the widget turns up later. */
+  const G={ok:false,fail:false,want:false,started:false},api=()=>window.leadConnector&&window.leadConnector.chatWidget;
+  const sync=()=>{const w=api(),on=!!(w&&w.isActive&&w.isActive());if(on&&!panel.hidden)open(false);box.classList.toggle('open',on);box.classList.toggle('crm-on',on);btn.setAttribute('aria-expanded',on);btn.setAttribute('aria-label',on?'Close chat':'Chat or talk with iTOP Pavers');return on;};
   const watch=()=>{clearInterval(G.t);G.t=setInterval(()=>{if(!sync())clearInterval(G.t);},400);};
-  const toggle=()=>{if(G.ok&&panel.hidden){const w=api();if(w.isActive()){w.closeWidget();sync();}else{w.openWidget();T('chat_open',{widget:'crm'});sync();watch();}return;}open(panel.hidden);};
+  const crmOpen=()=>{const w=api();if(w.isActive()){w.closeWidget();sync();}else{if(!panel.hidden)open(false);w.openWidget();T('chat_open',{widget:'crm'});sync();watch();}};
+  const wait=on=>{G.want=on;box.classList.toggle('chat-wait',on);btn.setAttribute('aria-busy',on);};
+  let load=()=>{};
+  const toggle=()=>{if(G.ok){crmOpen();return;}
+    if(crm&&!G.fail){if(G.want){wait(false);return;}wait(true);load();clearTimeout(G.w);G.w=setTimeout(()=>{if(G.want&&!G.ok){wait(false);open(true);}},8000);return;}
+    open(panel.hidden);};
   btn.addEventListener('click',toggle);
   $$('[data-chat]').forEach(b=>b.addEventListener('click',toggle));
-  if(crm){const load=()=>{const s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.dataset.resourcesUrl='https://widgets.leadconnectorhq.com/chat-widget/loader.js';s.dataset.widgetId=crm;document.body.appendChild(s);
+  if(crm){load=()=>{if(G.started)return;G.started=true;const s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.dataset.resourcesUrl='https://widgets.leadconnectorhq.com/chat-widget/loader.js';s.dataset.widgetId=crm;document.body.appendChild(s);
       let n=0;const t=setInterval(()=>{const el=document.querySelector('chat-widget'),sr=el&&el.shadowRoot,w=api();
         if(sr&&sr.querySelector('.lc_text-widget--bubble')&&w&&w.openWidget){clearInterval(t);
           if(!sr.getElementById('itop-hide')){const st=document.createElement('style');st.id='itop-hide';st.textContent='.lc_text-widget--bubble,.lc_text-widget--prompt{display:none!important}';sr.appendChild(st);}
-          G.ok=true;}else if(++n>80)clearInterval(t);},250);};
+          G.ok=true;if(!panel.hidden)open(false);if(G.want){wait(false);clearTimeout(G.w);crmOpen();}else sync();}
+        else if(++n>80){clearInterval(t);G.fail=true;if(G.want){wait(false);open(true);}}},250);};
     setTimeout(()=>{try{'requestIdleCallback' in window?requestIdleCallback(load,{timeout:4000}):load();}catch(_){}},2500);}
   $('#chatClose').addEventListener('click',()=>{open(false);btn.focus();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);btn.focus();}});

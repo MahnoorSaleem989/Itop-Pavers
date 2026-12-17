@@ -1387,3 +1387,8 @@ main>section{padding:clamp(64px,8vw,120px) 0}
    home photo bands). Every such box gets a definite width and no stretch, so its height always comes from its width. */
 .svc4-c,.hpj,.loc-map,.rooms-stage,.pgrid .gt,.unit figure{align-self:start;height:auto;min-width:0}
 @media (max-width:900px){.build-stage{align-self:start;min-width:0}}
+/* chat button while Jessica (CRM widget) is loading after an early click: a thin spinning ring */
+.chat-btn{position:relative}
+.chat.chat-wait .chat-btn::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(234,104,15,.25);border-top-color:var(--orange);animation:chatspin .8s linear infinite}
+@keyframes chatspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.chat.chat-wait .chat-btn::after{animation-duration:2.4s}}
