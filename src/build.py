@@ -314,6 +314,14 @@ def chat_head():
     return f'<span class="chat-av"><img src="/favicon.svg" alt="" width="24" height="24"></span><div><b id="chatTitle">iTOP Pavers</b><small>Our crew replies {e(BIZ["days"])}</small></div>'
 
 def chat_widget():
+    """One assistant (user 2026-12-17): with CHAT['crm_widget_id'] set, ONLY the client's GHL widget (Jessica, with its own
+    bubble) is on the page, embedded exactly as GHL gives it; our panel below is not rendered at all."""
+    if CHAT.get('crm_widget_id'):
+        return (f'<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" '
+                f'data-widget-id="{e(CHAT["crm_widget_id"])}" defer></script>')
+    return own_chat_widget()
+
+def own_chat_widget():
     """Chat & voice, bottom right on every page (2026-12-10, user: same options as the iTop Pools site).
     With CHAT['crm_widget_id'] set, the orange button opens the CRM widget (AI chat + Voice AI) and this panel is the
     backup. Chat sends a message; Voice offers tap-to-call, WhatsApp, or a call-back request (request=callback)."""

@@ -1392,3 +1392,6 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 .chat.chat-wait .chat-btn::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(234,104,15,.25);border-top-color:var(--orange);animation:chatspin .8s linear infinite}
 @keyframes chatspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.chat.chat-wait .chat-btn::after{animation-duration:2.4s}}
+
+/* Jessica (GHL chat widget) hides behind the open mobile menu and the simulator, like our own bubble did */
+html.lock chat-widget,html.lock-sim chat-widget{visibility:hidden}

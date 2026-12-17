@@ -584,6 +584,17 @@ if($('#grvRow')){const row=$('#grvRow'),pv=$('#grvPrev'),nx=$('#grvNext'),cards=
   row.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   addEventListener('resize',()=>{clamp();upd();});if(document.fonts)document.fonts.ready.then(clamp);clamp();upd();}
 
+/* ---------------- Jessica: the GHL chat widget is the only assistant (CHAT crm_widget_id, user 2026-12-17) ----------------
+   Our own panel (#chat) is not on the page then. [data-chat] buttons open the widget (or call if it is blocked); on phones
+   and tablets its bubble sits above our quick bar, and it hides behind the open mobile menu / simulator (CSS). */
+if(!$('#chat')&&document.querySelector('script[src*="leadconnectorhq.com/loader.js"]')){
+  $$('[data-chat]').forEach(b=>b.addEventListener('click',()=>{const w=window.leadConnector&&window.leadConnector.chatWidget;
+    if(w&&w.openWidget){w.openWidget();T('chat_open',{widget:'crm'});}else{const tel=$('a[href^="tel:"]');if(tel)location.href=tel.href;}}));
+  let n=0;const t=setInterval(()=>{const el=document.querySelector('chat-widget'),sr=el&&el.shadowRoot;
+    if(sr&&sr.querySelector('.lc_text-widget')){clearInterval(t);if(!sr.getElementById('itop-pos')){const st=document.createElement('style');st.id='itop-pos';
+      st.textContent='@media (max-width:1100px){.lc_text-widget,.lc_text-widget--bubble{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}@media (max-width:760px){.lc_text-widget,.lc_text-widget--bubble{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;right:10px!important}}';sr.appendChild(st);}}
+    else if(++n>160)clearInterval(t);},250);}
+
 /* ---------------- chat & voice widget (like the iTop Pools site) ----------------
    With CHAT['crm_widget_id'] set, the orange button opens the CRM widget (AI chatbot + Voice AI call); its own bubble and
    automatic pop-up are hidden so there is one button. Until it loads (or if it is blocked), the button opens our panel:
