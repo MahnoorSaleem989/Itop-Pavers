@@ -9,7 +9,7 @@ Rules (see CLAUDE.md / docs/seo/plan.md):
 - Never show the Google review count (user request 2026-11-12).
 """
 
-SITE_URL = 'https://itoppavers.com'          # TODO(client): confirm bare domain vs www (default: bare, www -> 301)
+SITE_URL = 'https://itoppavers.com'          # live 2026-12-19: bare domain; www 308s to it (Vercel)
 
 # Google reviews: one data file, src/content/reviews.json (client 2026-12-15). Rating and count stay unset until real reviews show.
 import json as _json, pathlib as _pl
