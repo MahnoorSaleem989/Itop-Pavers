@@ -140,7 +140,7 @@ def header(active=''):
 <header class="top" id="hdr">
   <div class="bar">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="{BIZ['name']} home"><svg class="logo" role="img" aria-label="{BIZ['name']}"><use href="#logo"/></svg></a>
+      <a class="brand" href="/" aria-label="{BIZ['name']} home"><svg class="logo" role="img" aria-label="{BIZ['name']}"><title>{BIZ['name']} logo</title><use href="#logo"/></svg></a>
       <nav class="mainnav" aria-label="Main">
         <span class="nl-ind" aria-hidden="true"></span>
         <ul class="menu">
@@ -196,7 +196,7 @@ def footer():
     return f'''<footer>
   <div class="wrap">
     <div class="f-brand">
-      <a class="brand" href="/" aria-label="{BIZ['name']} home"><svg class="logo" role="img" aria-label="{BIZ['name']}"><use href="#logo"/></svg></a>
+      <a class="brand" href="/" aria-label="{BIZ['name']} home"><svg class="logo" role="img" aria-label="{BIZ['name']}"><title>{BIZ['name']} logo</title><use href="#logo"/></svg></a>
       <p>Paver driveways, patios, pool decks and outdoor living across Northeast Florida. Licensed & insured Florida contractor {BIZ['licence']}.</p>
       {'<div class="social">' + social() + '</div>' if social() else ''}
     </div>
@@ -766,8 +766,8 @@ def p_product(c):
     units = ''.join(f"""<article class="unit"><figure><img src="{trimg(u['img'])}" alt="{e(u['name'])}" loading="lazy" decoding="async"></figure><div><h3>{e(u['name'])}</h3>
         <dl>{''.join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in u['specs'])}</dl>{''.join(f'<p class="fine">{e(f)}</p>' for f in u['fine'])}</div></article>""" for u in t['units'])
     cols = ''.join(f"""<div class="cgroup"><h3>{e(g['name'])}</h3><div class="cgrid">{''.join(f'<figure class="csw"><img src="{trimg(x["img"])}" alt="Tremron {e(c["name"])} in {e(x["name"])}" loading="lazy" decoding="async"><figcaption><b>{e(x["name"])}</b><small>{e(x["type"])}</small></figcaption></figure>' for x in g['colors'])}</div>{''.join(f'<p class="fine">{e(f)}</p>' for f in g['fine'])}</div>""" for g in t['colors'])
-    pats = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['patterns'])
-    sheets = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['sheets'])
+    pats = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="Tremron {e(c["name"])}: {e(x["name"])} pattern diagram" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['patterns'])
+    sheets = ''.join(f'<a class="doc" href="{x["pdf"]}" target="_blank" rel="noopener"><img src="{trimg(x["img"])}" alt="{e(x["name"])}, Tremron data sheet" loading="lazy"><span>{e(x["name"])}</span></a>' for x in t['sheets'])
     photos = ''.join(gtile(x['th'], x['src'], f'Tremron {c["name"]}', f'{x["color"]} · Photo: Tremron', c['name']) for x in c['ph'])
     try_btn = f'<a class="btn btn-primary" href="/styles/#studio" data-try-coll="{c["id"]}">Design it in 3D {ARROW}</a>'
     main += f"""<section class="sec-tight light" aria-labelledby="spec-h"><div class="wrap">{sec_head('Product specs', 'Sizes, thickness and finish.', 'Published by Tremron.', 'spec-h')}<div class="units">{units}</div></div></section>
@@ -856,9 +856,12 @@ def p_home():
   </section>"""
     tiles = [('Patios', SVC['patios'], 'patio-firepit-lake'), ('Driveways', SVC['driveways'], 'driveway-gated'),
              ('Pool decks', SVC['pool-decks'], 'pool-deck'), ('Outdoor living', None, 'screen-enclosure')]
+    def proj_alt(im):
+        p_ = next((x for x in PROJ if x['img'] == im), None)
+        return f"{p_['title']}: {p_['sub']}, by iTOP Pavers" if p_ else ''
     def svc_tile(t, s_, im):
         href = svc_url(s_) if s_ else '/services/#living'
-        return f'<a class="svc4-c" href="{href}"><img src="{img(im)}" srcset="{img(im)} 640w, {img_big(im)} 1400w" sizes="(max-width:900px) 46vw, 23vw" alt="" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(t)}</b></span>{ic("i-arrow", "go")}</a>'
+        return f'<a class="svc4-c" href="{href}"><img src="{img(im)}" srcset="{img(im)} 640w, {img_big(im)} 1400w" sizes="(max-width:900px) 46vw, 23vw" alt="{e(proj_alt(im))}" loading="lazy" decoding="async"><span class="svc4-t"><b>{e(t)}</b></span>{ic("i-arrow", "go")}</a>'
     h2a, h2b = SVC_HEAD['h2'].rsplit(' ', 1)
     intro = f"""<section class="intro" id="intro" aria-labelledby="intro-h">
     <div class="wrap">
