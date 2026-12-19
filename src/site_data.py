@@ -27,7 +27,7 @@ CONTACT_EMAIL = 'info@itopbuilder.com'
 # An empty value hides the icon and leaves it out of the schema sameAs. TODO(client): send the real Facebook page URL and
 # confirm the iTOP Pavers Instagram account (do not use @itoppaverss: that account does not exist).
 SOCIAL_INSTAGRAM_URL = 'https://www.instagram.com/itoppavers/'   # user 2026-12-18 (back to @itoppavers)
-SOCIAL_FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100063779006372'     # user 2026-12-18 (share link 1EYkr8DCKa resolves here)
+SOCIAL_FACEBOOK_URL = 'https://www.facebook.com/itoppavers1/'     # user 2026-12-19
 
 # Office hours: one source for the contact page, footer, chat panel, llms.txt and the schema openingHoursSpecification.
 # (label, opens, closes, schema days); opens None = closed. Matches itoppools.com. TODO(client): confirm (client 2026-12-15 said the old hours were wrong).
