@@ -1278,11 +1278,14 @@ def write_files():
         'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}, indent=1), encoding='utf-8')
     vercel = {'trailingSlash': True,
               'redirects': [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS],
-              'headers': [{'source': '/(.*)', 'has': [{'type': 'host', 'value': 'itop-pavers.vercel.app'}], 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]},
+              'headers': [{'source': '/(.*)', 'has': [{'type': 'host', 'value': '.*\\.vercel\\.app'}], 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]},
                           {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]},
                           {'source': '/img/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=2592000'}]}]}
     # www -> bare domain: set in Vercel > Domains (redirect www.itoppavers.com to itoppavers.com, 308/301).
     (D / 'vercel.json').write_text(json.dumps(vercel, indent=1), encoding='utf-8')
+    # Repo-root copy for Git deploys (Vercel builds with this script and serves dist/). Generated: don't edit by hand.
+    root_cfg = {'buildCommand': 'python3 src/build.py', 'outputDirectory': 'dist', 'framework': None, **vercel}
+    (D.parent / 'vercel.json').write_text(json.dumps(root_cfg, indent=1) + '\n', encoding='utf-8')
 
 BRAND_ROOT = {'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'}
 def copy_assets():

@@ -1,0 +1,103 @@
+{
+ "buildCommand": "python3 src/build.py",
+ "outputDirectory": "dist",
+ "framework": null,
+ "trailingSlash": true,
+ "redirects": [
+  {
+   "source": "/design/",
+   "destination": "/styles/#studio",
+   "permanent": true
+  },
+  {
+   "source": "/services/outdoor-kitchens-2/",
+   "destination": "/services/outdoor-kitchens/",
+   "permanent": true
+  },
+  {
+   "source": "/home/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/paver-styles/",
+   "destination": "/styles/",
+   "permanent": true
+  },
+  {
+   "source": "/gallery/",
+   "destination": "/projects/",
+   "permanent": true
+  },
+  {
+   "source": "/portfolio/",
+   "destination": "/projects/",
+   "permanent": true
+  },
+  {
+   "source": "/contact-us/",
+   "destination": "/contact/",
+   "permanent": true
+  },
+  {
+   "source": "/about-us/",
+   "destination": "/about/",
+   "permanent": true
+  },
+  {
+   "source": "/cookies-policy/",
+   "destination": "/cookie-policy/",
+   "permanent": true
+  },
+  {
+   "source": "/sitemap_index.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/page-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/wp-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "has": [
+    {
+     "type": "host",
+     "value": ".*\\.vercel\\.app"
+    }
+   ],
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    }
+   ]
+  },
+  {
+   "source": "/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/img/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000"
+    }
+   ]
+  }
+ ]
+}
