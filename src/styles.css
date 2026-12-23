@@ -1395,3 +1395,15 @@ main>section{padding:clamp(64px,8vw,120px) 0}
 
 /* Jessica (GHL chat widget) hides behind the open mobile menu and the simulator, like our own bubble did */
 html.lock chat-widget,html.lock-sim chat-widget{visibility:hidden}
+
+/* Homepage review fixes (Fabio, 2026-12-20) */
+html.nochat chat-widget{visibility:hidden}
+html.lock .top .brand{color:#fff!important}
+@media (max-width:1100px),(pointer:coarse){
+  input,select,textarea{font-size:16px!important}
+  .grv-write,.linkish,.consent a,#quote small a{display:inline-flex;align-items:center;min-height:44px}
+  .consent input{width:28px!important;height:28px!important}
+}
+@media (min-width:761px) and (max-width:1100px){.hero-vctl{bottom:auto;top:calc(var(--hdr) + 16px)}}
+html.lock .top .burger{color:#fff}
+.grv-full{display:inline-flex;align-items:center;min-height:44px;color:var(--orange-text);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}

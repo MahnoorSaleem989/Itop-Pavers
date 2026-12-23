@@ -132,7 +132,7 @@ def social():
 def header(active=''):
     act = lambda k: ' data-active="1" aria-current="page"' if k == active else ''
     # About carries a small dropdown with the subcontractor page (2026-12-14: easier to find, the bar stays the same)
-    dd = lambda: f'<ul class="dd" aria-label="About"><li><a href="/about/">About iTOP Pavers</a></li><li><a href="/subcontractors/">Become a Sub Contractor<small>Join our crew</small></a></li></ul>'
+    dd = lambda: f'<ul class="dd" aria-label="About"><li><a href="/about/">About iTOP Pavers</a></li><li><a href="/subcontractors/">Subcontractors<small>Join our crew</small></a></li></ul>'
     links = ''.join(f'<li class="has-dd"><a class="nl" href="{h}"{act(k)}>{t}{ic("i-chev", "chev")}</a>{dd()}</li>' if k == 'about'
                     else f'<li><a class="nl" href="{h}"{act(k)}>{t}</a></li>' for k, h, t in NAV)
     grp = lambda g: ' data-active="1"' if active == g else ''
@@ -177,7 +177,7 @@ def header(active=''):
     <details class="macc"><summary>Pavers{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in PAVERS)}</ul></details>
     <details class="macc"><summary>Outdoor Living{ic('i-chev')}</summary><ul>{''.join(f'<li><a href="{svc_url(s)}">{e(s["nav"])}</a></li>' for s in LIVING)}</ul></details>
     {''.join(f'<a class="mlink" href="{h}">{t}{ic("i-arrow")}</a>' for k, h, t in NAV)}
-    <a class="mlink" href="/subcontractors/">Become a Sub Contractor{ic('i-arrow')}</a>
+    <a class="mlink" href="/subcontractors/">Subcontractors{ic('i-arrow')}</a>
     <a class="mlink" href="/service-area/">Service Area{ic('i-arrow')}</a>
     <a class="mlink" href="/contact/">Contact{ic('i-arrow')}</a>
     <div class="mnav-foot">
@@ -203,7 +203,7 @@ def footer():
     {col('Pavers', [li(svc_url(s), s['nav']) for s in PAVERS])}
     {col('Outdoor living', [li(svc_url(s), s['nav']) for s in LIVING])}
     <div><p class="fh">Catalogs</p><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in FOOT_CATALOGS)}<li><a href="/styles/">Tremron paver styles</a></li></ul></div>
-    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate'), li('/subcontractors/', 'Become a Sub Contractor')])}
+    {col('Company', [li('/about/', 'About iTOP Pavers'), li('/projects/', 'Projects'), li('/styles/', 'Paver styles'), li('/service-area/', 'Service area'), li('/faq/', 'FAQ'), li('/contact/', 'Contact'), li('/get-a-quote/', 'Free estimate'), li('/subcontractors/', 'Subcontractors')])}
     <div class="f-contact"><p class="fh">Contact</p>
       <address class="nap"><a href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a><a href="{BIZ['whatsapp']}" target="_blank" rel="noopener" aria-label="Message iTOP Pavers on WhatsApp">WhatsApp us</a><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><span>{e(BIZ['street'])}<br>{BIZ['city']}, {BIZ['region']} {BIZ['zip']}</span></address>
       {hours_html()}
@@ -376,7 +376,7 @@ PAVER_EDGE = ''  # brick edge strip removed (read as decorative/AI); sections me
 
 # client 2026-11-21: "Licensed & insured contractor"
 TRUST = [('i-shield', f'Licensed & insured · {BIZ["licence"]}'), ('i-team', 'One crew, start to finish'),
-         ('i-pin', 'Jacksonville & Northeast Florida'), ('i-clock', f'{BIZ["experience"]} building')]
+         ('i-pin', 'Jacksonville & Northeast Florida'), ('i-clock', f'{BIZ["experience"]} in construction')]
 def trust_bar():
     """Four short proof points, one line each; the only place these claims appear on the home page (client 2026-12-15)."""
     return '<section class="trust light" aria-label="Why homeowners choose iTOP Pavers"><div class="wrap trust-in">' + ''.join(
@@ -563,6 +563,7 @@ def reviews_section():
         {stars()}<span class="sr">5 out of 5 stars</span>
         <blockquote class="grv-q"><p>{e(r["text"])}</p></blockquote>
         <button type="button" class="grv-more" hidden aria-expanded="false">Read more</button>
+        {f'<a class="grv-full" href="{e(GBP_REVIEWS_URL)}" target="_blank" rel="noopener">Read the full review on Google</a>' if '…' in r["text"] else ''}
         {f'<figcaption class="grv-tag">{ic("i-pin")}{e(r["project"])}</figcaption>' if r.get("project") else '<figcaption class="grv-tag">Google review</figcaption>'}
       </figure>''' for r in REVIEWS)
     rating = REVIEWS_DATA.get('rating')
@@ -594,7 +595,7 @@ def quote_form(h='h2', reviews=True):
       <div class="quote-copy">
         {eyebrow('Free estimate')}
         <{h} class="display" id="quote-h">Let’s plan your outdoor space.</{h}>
-        <p class="lede">We call you within one business day. <button type="button" class="linkish" data-sim="">Or try the simulator</button>.</p>
+        <p class="lede">We call you within one business day. <button type="button" class="linkish" data-sim="">Or try our estimate simulator.</button></p>
         <ul class="contact-list">
           <li>{ic('i-phone')}<a class="sel" href="tel:{BIZ['phone_e164']}">{BIZ['phone']}</a></li>
           <li>{ic('i-mail')}<a class="sel" href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
@@ -620,7 +621,7 @@ def quote_form(h='h2', reviews=True):
             <div class="frow">
               <div class="field"><label for="f-zip">ZIP code <i>*</i></label><input id="f-zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" aria-describedby="e-zip zipNote"><span class="err" id="e-zip"></span></div>
             </div>
-            <p class="qnote" id="zipNote" hidden>That ZIP looks outside our usual area (Duval, St. Johns, Clay and Nassau). Send it anyway and we’ll let you know if we can help.</p>
+            <p class="qnote" id="zipNote" hidden>That ZIP looks outside our usual area (Duval, St. Johns, Clay, Nassau and Flagler). Send it anyway and we’ll let you know if we can help.</p>
           </fieldset>
           <fieldset data-step="3" hidden>
             <legend>What are we building?</legend>
@@ -841,7 +842,7 @@ def p_home():
              if MONTHLY_OFFER else '')
     hero = f"""<section class="hero" aria-labelledby="h1">
     <div class="hero-media" aria-hidden="true">
-      <picture><source media="(max-width:899px)" srcset="/assets/hero-poster-sm.webp"><img class="hero-poster" src="/assets/hero-poster.webp" alt="" fetchpriority="high" decoding="async"></picture>
+      <picture><source media="(max-width:899px)" srcset="/assets/hero-poster-sm.webp"><img class="hero-poster" src="/assets/hero-poster.webp" alt="Paver patio and pool deck built in Northeast Florida" fetchpriority="high" decoding="async"></picture>
       <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="/assets/hero-poster.webp" data-src="/assets/hero.mp4" data-src-sm="/assets/hero-sm.mp4"></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -876,9 +877,9 @@ def p_home():
     copts = ''.join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in COLLS)
     roomsec = f"""<section class="rooms light sand" id="rooms" aria-labelledby="rooms-h"><div class="wrap">
       <div class="sec-intro center"><h2 class="display" id="rooms-h">See your patio in <em class="ser">3D</em>.</h2>
-        <p class="lede">Pick a room, add what you want and choose your pavers.</p></div>
+        <p class="lede">Pick a sample room, add what you want and choose your pavers. No photo needed.</p></div>
       <div class="rooms-in">
-      <figure class="rooms-stage" id="roomStage"><img class="rooms-poster" src="/assets/rooms-poster.webp" alt="" aria-hidden="true" decoding="async" loading="lazy"><canvas id="roomCanvas" data-3d aria-label="3D preview of your outdoor room. Drag to turn it."></canvas><figcaption id="roomCap"></figcaption><p class="rooms-hint">{ic('i-drag')}Drag to turn</p></figure>
+      <figure class="rooms-stage" id="roomStage"><img class="rooms-poster" src="/assets/rooms-poster.webp" alt="3D preview of a paver patio in a backyard" decoding="async" loading="lazy"><canvas id="roomCanvas" data-3d aria-label="3D preview of your outdoor room. Drag to turn it."></canvas><figcaption id="roomCap"></figcaption><p class="rooms-hint">{ic('i-drag')}Drag to turn</p></figure>
       <div class="rooms-copy" id="roomCfg">
         <p class="rc-l">Start from</p>
         <div class="rooms-opts" id="roomOpts" role="radiogroup" aria-label="Start from a room">{pres}</div>
@@ -922,7 +923,7 @@ def p_home():
   {comfort_section()}
   {quote_form(reviews=False)}"""
     page('/', 'Paver Contractor in Jacksonville, FL | iTOP Pavers',
-         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living in Duval, St. Johns, Clay and Nassau counties. Licensed & insured, CBC 1264958.',
+         'iTOP Pavers builds paver patios, driveways, pool decks and outdoor living in Duval, St. Johns, Clay, Nassau and Flagler counties. Licensed & insured, CBC 1264958.',
          main, [service_node(s) for s in SERVICES] + [faq_node(HOME_FAQ[:6], '/')], data=js_data(True, True), prio='1.0', body='home')
 
 def p_services():
@@ -1171,7 +1172,7 @@ def p_subs():
         </form>
       </div>
     </div></section>"""
-    page('/subcontractors/', 'Become a Sub Contractor | iTOP Pavers Jacksonville',
+    page('/subcontractors/', 'Subcontractors | iTOP Pavers Jacksonville',
          'Licensed trades in Northeast Florida: apply to work with iTOP Pavers and iTop Builder LLC as a subcontractor. Masonry, paving, landscaping, electrical, plumbing and more.',
          main, [crumbs_node(crumbs)], active='about', prio='0.4')
 

@@ -278,7 +278,7 @@ FAQ = [
   ('What is the installation process for a new patio, driveway or pool deck?', 'Our process includes a consultation, site preparation, expert installation and finishing touches: edges secured, joints sealed and every detail inspected.'),
 ]
 FAQ += [
-  ('Why choose iTOP Pavers in Jacksonville?', f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} in construction, building in Florida since 2017. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
+  ('Why choose iTOP Pavers in Jacksonville?', f'iTOP Pavers is a licensed and insured Florida contractor ({BIZ["licence"]}) with an office in Jacksonville and {BIZ["experience"]} in construction, serving Florida since 2017. One local crew designs and installs paver patios, driveways, pool decks and walkways across Northeast Florida, handles HOA and permit approvals, and gives free on-site estimates. Read our Google reviews to hear from homeowners we have worked with.'),
   ('Which paver brands does iTOP Pavers install?', 'We install all 14 Tremron paver collections in every color, from tumbled Olde Towne to smooth Park Plaza slabs and coastal Shellstone. Mega Olde Towne is the collection we install most. Belgard pavers are available on request.'),
   ('Do you put fabric under pavers?', 'No. In Northeast Florida we build on compacted native soil and a compacted crushed-stone base, then a screeded sand bed, the pavers with edge restraint, and polymeric joint sand with an optional sealer. That base is what keeps pavers flat.'),
   ('Can I see my pavers before they are installed?', 'Yes. Our online 3D studio shows your chosen Tremron paver, color and pattern laid in a patio, driveway, pool deck or walkway, and we bring real samples to your free on-site estimate so you can see the color in your own light.'),
@@ -643,7 +643,7 @@ SUBS = dict(
     form='https://docs.google.com/forms/d/e/1FAIpQLSckk6L_eq8TTe0DGrugtjUdeGVXpg58g3AVItNvmKu-_Hx9JQ/viewform',
     entries=dict(name=1781500597, phone=297979220, email=1640447617, company=1850066453, ien=1275820870,
                  workers_comp=1690701577, liability=193525703, trades=1078004677, notes=2040870261),
-    h1='Become a Sub Contractor',
+    h1='Become a subcontractor',
     lede='Join our crew and get paver and outdoor living work in Northeast Florida.',
     need=['Company name and IEN number', 'Workers compensation and liability insurance', 'The trades you work in'],
     trades=['General Construction', 'Masonry & Exterior', 'Carpentry & Woodwork', 'Electrical', 'Plumbing', 'HVAC', 'Drywall', 'Flooring (Tile, Wood, Vinyl, Carpet)',

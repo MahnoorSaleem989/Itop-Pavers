@@ -593,7 +593,13 @@ if(!$('#chat')&&document.querySelector('script[src*="leadconnectorhq.com/loader.
   let n=0;const t=setInterval(()=>{const el=document.querySelector('chat-widget'),sr=el&&el.shadowRoot;
     if(sr&&sr.querySelector('.lc_text-widget')){clearInterval(t);if(!sr.getElementById('itop-pos')){const st=document.createElement('style');st.id='itop-pos';
       st.textContent='@media (max-width:1100px){.lc_text-widget,.lc_text-widget--bubble{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}@media (max-width:760px){.lc_text-widget,.lc_text-widget--bubble{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;right:10px!important}}';sr.appendChild(st);}}
-    else if(++n>160)clearInterval(t);},250);}
+    else if(++n>160)clearInterval(t);},250);
+  /* Phones (homepage review 2026-12-20): Jessica's bubble and greeting stay out of the way while the estimate form,
+     the 3D room options or the review links are on screen, so they never cover a button or the privacy text. */
+  const zones=$$('#quote,#roomCfg,.grv-links'),mq=matchMedia('(max-width:760px)');
+  if(zones.length&&'IntersectionObserver' in window){const vis=new Set(),sync=()=>document.documentElement.classList.toggle('nochat',mq.matches&&vis.size>0);
+    const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));sync();},{rootMargin:'0px 0px -8% 0px'});
+    zones.forEach(z=>io.observe(z));mq.addEventListener&&mq.addEventListener('change',sync);}}
 
 /* ---------------- chat & voice widget (like the iTop Pools site) ----------------
    With CHAT['crm_widget_id'] set, the orange button opens the CRM widget (AI chatbot + Voice AI call); its own bubble and
